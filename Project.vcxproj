@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{44B6A9F1-75D6-4D53-893B-375FD593F7EA}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>Project</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)build\obj\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)include;$(ProjectDir)external\include;$(ProjectDir)external;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\camera\Camera.h" />
+    <ClInclude Include="src\Shader.h" />
+    <ClInclude Include="src\graphics\Mesh.h" />
+    <ClInclude Include="src\graphics\Model.h" />
+    <ClInclude Include="src\world\Scene.h" />
+    <ClInclude Include="src\entities\Player.h" />
+    <ClInclude Include="src\systems\InteractionSystem.h" />
+    <ClInclude Include="src\systems\AnimationController.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="external\glad\glad.c" />
+    <None Include="shaders\model.vert" />
+    <None Include="shaders\model.frag" />
+    <None Include="shaders\light_cube.vert" />
+    <None Include="shaders\light_cube.frag" />
+    <None Include="shaders\ui.vert" />
+    <None Include="shaders\ui.frag" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\Game.h" />
+    <ClCompile Include="src\Game.cpp" />
+    <ClInclude Include="src\Renderer.h" />
+    <ClCompile Include="src\Renderer.cpp" />
+    <ClCompile Include="src\graphics\Model.cpp" />
+    <ClCompile Include="src\graphics\Mesh.cpp" />
+    <ClInclude Include="src\graphics\Texture.h" />
+    <ClCompile Include="src\graphics\Texture.cpp" />
+    <ClCompile Include="src\world\Scene.cpp" />
+    <ClInclude Include="src\world\SceneManager.h" />
+    <ClCompile Include="src\world\SceneManager.cpp" />
+    <ClInclude Include="src\world\Environment.h" />
+    <ClCompile Include="src\world\Environment.cpp" />
+    <ClCompile Include="src\entities\Player.cpp" />
+    <ClInclude Include="src\systems\PlayerController.h" />
+    <ClCompile Include="src\systems\PlayerController.cpp" />
+    <ClInclude Include="src\systems\CollisionSystem.h" />
+    <ClCompile Include="src\systems\CollisionSystem.cpp" />
+    <ClCompile Include="src\systems\InteractionSystem.cpp" />
+    <ClInclude Include="src\entities\InteractiveObject.h" />
+    <ClCompile Include="src\entities\InteractiveObject.cpp" />
+    <ClCompile Include="src\systems\AnimationController.cpp" />
+    <ClCompile Include="src\camera\Camera.cpp" />
+    <ClInclude Include="src\camera\CameraController.h" />
+    <ClCompile Include="src\camera\CameraController.cpp" />
+    <ClInclude Include="src\camera\CameraModes.h" />
+    <ClCompile Include="src\camera\CameraModes.cpp" />
+    <ClInclude Include="src\camera\CameraTransition.h" />
+    <ClCompile Include="src\camera\CameraTransition.cpp" />
+    <ClInclude Include="src\ui\ViewButtons.h" />
+    <ClCompile Include="src\ui\ViewButtons.cpp" />
+    <ClInclude Include="src\ui\UI.h" />
+    <ClCompile Include="src\ui\UI.cpp" />
+    <ClCompile Include="src\Shader.cpp" />
+    <ClInclude Include="src\systems\LightingSystem.h" />
+    <ClCompile Include="src\systems\LightingSystem.cpp" />
+    <ClInclude Include="src\lighting\DirectionalLight.h" />
+    <ClCompile Include="src\lighting\DirectionalLight.cpp" />
+    <ClInclude Include="src\lighting\PointLight.h" />
+    <ClCompile Include="src\lighting\PointLight.cpp" />
+    <ClInclude Include="src\lighting\SpotLight.h" />
+    <ClCompile Include="src\lighting\SpotLight.cpp" />
+    <ClInclude Include="src\systems\HorrorController.h" />
+    <ClCompile Include="src\systems\HorrorController.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\entities\Entity.cpp" />
+    <ClInclude Include="src\entities\Entity.h" />
+    <ClInclude Include="src\utils\Constants.h" />
+    <ClCompile Include="src\utils\ResourceManager.cpp" />
+    <ClInclude Include="src\utils\ResourceManager.h" />
+    <ClInclude Include="src\utils\Types.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

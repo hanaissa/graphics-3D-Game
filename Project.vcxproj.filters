@@ -1,0 +1,216 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Application" />
+    <Filter Include="camera" />
+    <Filter Include="graphics" />
+    <Filter Include="world" />
+    <Filter Include="entities" />
+    <Filter Include="systems" />
+    <Filter Include="external" />
+    <Filter Include="shaders" />
+    <Filter Include="ui" />
+    <Filter Include="lighting" />
+    <Filter Include="utils" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
+    <ClInclude Include="src\camera\Camera.h">
+      <Filter>camera</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Shader.h">
+      <Filter>Application</Filter>
+    </ClInclude>
+    <ClInclude Include="src\graphics\Mesh.h">
+      <Filter>graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="src\graphics\Model.h">
+      <Filter>graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="src\world\Scene.h">
+      <Filter>world</Filter>
+    </ClInclude>
+    <ClInclude Include="src\entities\Player.h">
+      <Filter>entities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\systems\InteractionSystem.h">
+      <Filter>systems</Filter>
+    </ClInclude>
+    <ClInclude Include="src\systems\AnimationController.h">
+      <Filter>systems</Filter>
+    </ClInclude>
+    <None Include="external\glad\glad.c">
+      <Filter>external</Filter>
+    </None>
+    <None Include="shaders\model.vert">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\model.frag">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\light_cube.vert">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\light_cube.frag">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\ui.vert">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\ui.frag">
+      <Filter>shaders</Filter>
+    </None>
+    <ClInclude Include="src\Game.h">
+      <Filter>Application</Filter>
+    </ClInclude>
+    <ClCompile Include="src\Game.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
+    <ClInclude Include="src\Renderer.h">
+      <Filter>Application</Filter>
+    </ClInclude>
+    <ClCompile Include="src\Renderer.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
+    <ClCompile Include="src\graphics\Model.cpp">
+      <Filter>graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="src\graphics\Mesh.cpp">
+      <Filter>graphics</Filter>
+    </ClCompile>
+    <ClInclude Include="src\graphics\Texture.h">
+      <Filter>graphics</Filter>
+    </ClInclude>
+    <ClCompile Include="src\graphics\Texture.cpp">
+      <Filter>graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="src\world\Scene.cpp">
+      <Filter>world</Filter>
+    </ClCompile>
+    <ClInclude Include="src\world\SceneManager.h">
+      <Filter>world</Filter>
+    </ClInclude>
+    <ClCompile Include="src\world\SceneManager.cpp">
+      <Filter>world</Filter>
+    </ClCompile>
+    <ClInclude Include="src\world\Environment.h">
+      <Filter>world</Filter>
+    </ClInclude>
+    <ClCompile Include="src\world\Environment.cpp">
+      <Filter>world</Filter>
+    </ClCompile>
+    <ClCompile Include="src\entities\Player.cpp">
+      <Filter>entities</Filter>
+    </ClCompile>
+    <ClInclude Include="src\systems\PlayerController.h">
+      <Filter>systems</Filter>
+    </ClInclude>
+    <ClCompile Include="src\systems\PlayerController.cpp">
+      <Filter>systems</Filter>
+    </ClCompile>
+    <ClInclude Include="src\systems\CollisionSystem.h">
+      <Filter>systems</Filter>
+    </ClInclude>
+    <ClCompile Include="src\systems\CollisionSystem.cpp">
+      <Filter>systems</Filter>
+    </ClCompile>
+    <ClCompile Include="src\systems\InteractionSystem.cpp">
+      <Filter>systems</Filter>
+    </ClCompile>
+    <ClInclude Include="src\entities\InteractiveObject.h">
+      <Filter>entities</Filter>
+    </ClInclude>
+    <ClCompile Include="src\entities\InteractiveObject.cpp">
+      <Filter>entities</Filter>
+    </ClCompile>
+    <ClCompile Include="src\systems\AnimationController.cpp">
+      <Filter>systems</Filter>
+    </ClCompile>
+    <ClCompile Include="src\camera\Camera.cpp">
+      <Filter>camera</Filter>
+    </ClCompile>
+    <ClInclude Include="src\camera\CameraController.h">
+      <Filter>camera</Filter>
+    </ClInclude>
+    <ClCompile Include="src\camera\CameraController.cpp">
+      <Filter>camera</Filter>
+    </ClCompile>
+    <ClInclude Include="src\camera\CameraModes.h">
+      <Filter>camera</Filter>
+    </ClInclude>
+    <ClCompile Include="src\camera\CameraModes.cpp">
+      <Filter>camera</Filter>
+    </ClCompile>
+    <ClInclude Include="src\camera\CameraTransition.h">
+      <Filter>camera</Filter>
+    </ClInclude>
+    <ClCompile Include="src\camera\CameraTransition.cpp">
+      <Filter>camera</Filter>
+    </ClCompile>
+    <ClInclude Include="src\ui\ViewButtons.h">
+      <Filter>ui</Filter>
+    </ClInclude>
+    <ClCompile Include="src\ui\ViewButtons.cpp">
+      <Filter>ui</Filter>
+    </ClCompile>
+    <ClInclude Include="src\ui\UI.h">
+      <Filter>ui</Filter>
+    </ClInclude>
+    <ClCompile Include="src\ui\UI.cpp">
+      <Filter>ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Shader.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
+    <ClInclude Include="src\systems\LightingSystem.h">
+      <Filter>systems</Filter>
+    </ClInclude>
+    <ClCompile Include="src\systems\LightingSystem.cpp">
+      <Filter>systems</Filter>
+    </ClCompile>
+    <ClInclude Include="src\lighting\DirectionalLight.h">
+      <Filter>lighting</Filter>
+    </ClInclude>
+    <ClCompile Include="src\lighting\DirectionalLight.cpp">
+      <Filter>lighting</Filter>
+    </ClCompile>
+    <ClInclude Include="src\lighting\PointLight.h">
+      <Filter>lighting</Filter>
+    </ClInclude>
+    <ClCompile Include="src\lighting\PointLight.cpp">
+      <Filter>lighting</Filter>
+    </ClCompile>
+    <ClInclude Include="src\lighting\SpotLight.h">
+      <Filter>lighting</Filter>
+    </ClInclude>
+    <ClCompile Include="src\lighting\SpotLight.cpp">
+      <Filter>lighting</Filter>
+    </ClCompile>
+    <ClInclude Include="src\systems\HorrorController.h">
+      <Filter>systems</Filter>
+    </ClInclude>
+    <ClCompile Include="src\systems\HorrorController.cpp">
+      <Filter>systems</Filter>
+    </ClCompile>
+    <ClCompile Include="src\entities\Entity.cpp">
+      <Filter>entities</Filter>
+    </ClCompile>
+    <ClInclude Include="src\entities\Entity.h">
+      <Filter>entities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\Constants.h">
+      <Filter>utils</Filter>
+    </ClInclude>
+    <ClCompile Include="src\utils\ResourceManager.cpp">
+      <Filter>utils</Filter>
+    </ClCompile>
+    <ClInclude Include="src\utils\ResourceManager.h">
+      <Filter>utils</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\Types.h">
+      <Filter>utils</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
