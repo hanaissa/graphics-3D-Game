@@ -1,0 +1,8 @@
+#pragma once
+
+namespace stranger_things {
+class Application {
+public:
+    int run();
+};
+}

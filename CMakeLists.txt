@@ -1,0 +1,36 @@
+cmake_minimum_required(VERSION 3.16)
+project(StrangerThings VERSION 0.1.0 LANGUAGES CXX)
+
+add_executable(StrangerThings
+    src/main.cpp
+    src/engine/Application.cpp
+    src/engine/InputManager.cpp
+    src/graphics/Renderer.cpp
+    src/graphics/Model3D.cpp
+    src/graphics/Mesh.cpp
+    src/graphics/Texture.cpp
+    src/scenes/Scene.cpp
+    src/scenes/SceneManager.cpp
+    src/scenes/Scene1.cpp
+    src/scenes/Scene2.cpp
+    src/navigation/Player.cpp
+    src/navigation/PlayerController.cpp
+    src/interactions/InteractionManager.cpp
+    src/interactions/InteractiveObject.cpp
+    src/camera/Camera.cpp
+    src/camera/CameraController.cpp
+    src/interface/CameraViewPanel.cpp
+    src/lighting/ShaderProgram.cpp
+    src/lighting/LightingManager.cpp
+    src/effects/UpsideDownController.cpp
+)
+target_compile_features(StrangerThings PRIVATE cxx_std_17)
+set_target_properties(StrangerThings PROPERTIES CXX_EXTENSIONS OFF)
+target_include_directories(StrangerThings PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+if(MSVC)
+    target_compile_options(StrangerThings PRIVATE /W4)
+else()
+    target_compile_options(StrangerThings PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+# TODO: Add OpenGL 3.3+, a window/input library, an OpenGL loader,
+# a math library, model importing and texture loading when implemented.
