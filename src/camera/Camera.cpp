@@ -65,13 +65,22 @@ glm::vec3 Camera::calculateDirection(float yaw, float pitch) const {
 }
 
 glm::vec3 Camera::calculateRight(glm::vec3 front, glm::vec3 worldUp) const {
-    return glm::normalize(glm::cross(front, worldUp)); 
+    glm::vec3 result = glm::cross(front, worldUp);
+
+    if (glm::length(result) <= 0.0f)
+        return glm::vec3(0.0f);
+
+    return glm::normalize(result);
 }
 
 glm::vec3 Camera::calculateUp(glm::vec3 right, glm::vec3 front) const {
-    return glm::normalize(glm::cross(right, front));
-}
+    glm::vec3 result = glm::cross(right, front);
 
+    if (glm::length(result) <= 0.0f)
+        return glm::vec3(0.0f);
+
+    return glm::normalize(result);
+}
 void Camera::updateCameraVectors() {
     front = calculateDirection(yaw, pitch);
     right = calculateRight(front, worldUp);
@@ -124,11 +133,15 @@ void Camera::updateThirdPerson(glm::vec3 playerPosition, float distance, float h
 }
 
 void Camera::setTopView(glm::vec3 sceneCenter,float height){
+    if (height <= 0.0f)
+        return;
     position=sceneCenter+ glm::vec3(0.0f,height,0.0f);
     target=sceneCenter;
     front=glm::vec3(0,-1,0);
     right=calculateRight(front,glm::vec3(0.0f, 0.0f, -1.0f));
     up=calculateUp(right,front);
+    yaw = -90.0f;
+    pitch = -90.0f;
 }
 
 void Camera::lookAtTarget(glm::vec3 newTarget){
@@ -137,20 +150,21 @@ void Camera::lookAtTarget(glm::vec3 newTarget){
         return;
     target=newTarget;
     front=glm::normalize(newTarget-position);
-
-    if (std::abs(glm::dot(front, worldUp)) >=1.0f) {
+    right = calculateRight(front, worldUp);
+    if (std::abs(glm::dot(front, worldUp)) >=1.0f) 
         right = calculateRight(front, glm::vec3(0.0f, 0.0f, -1.0f));
-    } else {
-        right = calculateRight(front, worldUp);
-    }
 
     up=calculateUp(right,front);
     synchronizeAngles();
 }
 
-void Camera::synchronizeAngles(){
-    yaw=glm::degrees(std::atan2(front.z, front.x));
-    pitch= glm::degrees(std::asin(front.y));
+void Camera::synchronizeAngles() {
+    if (glm::length(glm::vec2(front.x, front.z)) >= 0.0f)
+        yaw = glm::degrees(std::atan2(front.z, front.x));
+
+    pitch = glm::degrees(
+        std::asin(glm::clamp(front.y, -1.0f, 1.0f))
+    );
 }
 
 void Camera::setFrontView(glm::vec3 sceneCenter,float distance){
