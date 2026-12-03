@@ -18,10 +18,8 @@ public:
     glm::vec3 getTarget() const;
     glm::vec3 getUp() const;
     void setPosition(glm::vec3 pos);
-    void setTarget(glm::vec3 tar);
-    void setUp(glm::vec3 upp);
     glm::vec3 getDirection() const;
-    glm::vec3 getNormalizedDirection();
+    glm::vec3 getNormalizedDirection()const;
     glm::mat4 getViewMatrix() const;
     glm::mat4 getPerspectiveMatrix(float fov, float aspectRatio, float nearPlane, float farPlane) const;
     glm::mat4 getOrthographicMatrix(float left, float right, float bottom, float top, float nearPlane, float farPlane) const;
@@ -35,4 +33,12 @@ public:
     void rotateLeft(float rotationSpeed, float deltaTime);
     void rotateUp(float rotationSpeed, float deltaTime);
     void rotateDown(float rotationSpeed, float deltaTime);
+    void updateFirstPerson(glm::vec3 playerPosition,float eyeHeight);
+    void updateThirdPerson(glm::vec3 playerPosition, float distance, float height,float targetHeight,glm::vec3 playerFront);
+    void lookAtTarget(glm::vec3 newTarget);
+    void synchronizeAngles();
+    void setTopView(glm::vec3 sceneCenter,float height);
+    void setFrontView(glm::vec3 sceneCenter,float distance);
+    void setSideView(glm::vec3 sceneCenter,float distance);
+    glm::vec3 calculateShakeOffset(float deltaTime,float frequency,float intensity)const;
 };
