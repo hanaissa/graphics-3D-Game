@@ -1,0 +1,120 @@
+newmtl Wood
+Ka 0.25 0.25 0.25
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 14
+Ni 1.47
+d 1
+illum 2
+map_Kd Byers_Bookcase_BaseColor.jpg
+norm Byers_Bookcase_Normal.jpg
+map_Pr Byers_Bookcase_Roughness.jpg
+
+newmtl Brass
+Ka 0.25 0.25 0.25
+Kd 1 1 1
+Ks 0.38 0.38 0.38
+Ns 46
+Ni 1.47
+d 1
+illum 2
+map_Kd Byers_Bookcase_BaseColor.jpg
+norm Byers_Bookcase_Normal.jpg
+map_Pr Byers_Bookcase_Roughness.jpg
+
+newmtl Ivory
+Ka 0.25 0.25 0.25
+Kd 1 1 1
+Ks 0.14 0.14 0.14
+Ns 16
+Ni 1.47
+d 1
+illum 2
+map_Kd Byers_Bookcase_BaseColor.jpg
+norm Byers_Bookcase_Normal.jpg
+map_Pr Byers_Bookcase_Roughness.jpg
+
+newmtl Ceramic
+Ka 0.25 0.25 0.25
+Kd 1 1 1
+Ks 0.25 0.25 0.25
+Ns 32
+Ni 1.47
+d 1
+illum 2
+map_Kd Byers_Bookcase_BaseColor.jpg
+norm Byers_Bookcase_Normal.jpg
+map_Pr Byers_Bookcase_Roughness.jpg
+
+newmtl Leaf
+Ka 0.25 0.25 0.25
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 16
+Ni 1.47
+d 1
+illum 2
+map_Kd Byers_Bookcase_BaseColor.jpg
+norm Byers_Bookcase_Normal.jpg
+map_Pr Byers_Bookcase_Roughness.jpg
+
+newmtl Amber
+Ka 0.25 0.25 0.25
+Kd 1 1 1
+Ks 0.4 0.4 0.4
+Ns 56
+Ni 1.47
+d 0.96
+illum 2
+map_Kd Byers_Bookcase_BaseColor.jpg
+norm Byers_Bookcase_Normal.jpg
+map_Pr Byers_Bookcase_Roughness.jpg
+
+newmtl Clear
+Ka 0.25 0.25 0.25
+Kd 1 1 1
+Ks 0.38 0.38 0.38
+Ns 65
+Ni 1.47
+d 0.28
+illum 2
+map_Kd Byers_Bookcase_BaseColor.jpg
+norm Byers_Bookcase_Normal.jpg
+map_Pr Byers_Bookcase_Roughness.jpg
+
+newmtl Book
+Ka 0.25 0.25 0.25
+Kd 1 1 1
+Ks 0.03 0.03 0.03
+Ns 7
+Ni 1.47
+d 1
+illum 1
+map_Kd Byers_Bookcase_BaseColor.jpg
+norm Byers_Bookcase_Normal.jpg
+map_Pr Byers_Bookcase_Roughness.jpg
+
+newmtl Paper
+Ka 0.25 0.25 0.25
+Kd 1 1 1
+Ks 0.01 0.01 0.01
+Ns 5
+Ni 1.47
+d 1
+illum 1
+map_Kd Byers_Bookcase_BaseColor.jpg
+norm Byers_Bookcase_Normal.jpg
+map_Pr Byers_Bookcase_Roughness.jpg
+
+newmtl Willow
+Ka 0.25 0.25 0.25
+Kd 1 1 1
+Ks 0.025 0.025 0.025
+Ns 8
+Ni 1.47
+d 1
+illum 1
+map_Kd Byers_Bookcase_BaseColor.jpg
+norm Byers_Bookcase_Normal.jpg
+map_Pr Byers_Bookcase_Roughness.jpg
+

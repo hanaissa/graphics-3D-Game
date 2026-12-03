@@ -1,0 +1,154 @@
+SOFA STANDALONE VISUAL TEST — 2026-12-04
+
+Scope and files
+Everything created for this task is inside tests/member3/sofa/:
+- CMakeLists.txt: independent C/C++ project; no root CMake dependency.
+- main.cpp: OpenGL 3.3 Core viewer and automated screenshot runner.
+- Build.ps1, Run.ps1: reproducible PowerShell entry points.
+- inspect.mjs, inspection.json: independent source OBJ/MTL/PNG audit and results.
+- build/: separate Release configuration, objects, libraries and executable.
+- build.log, audit.log, interactive.log, run.log: build and runtime evidence.
+- asset-hashes.txt: SHA-256 asset snapshot; inspection.json also records hashes.
+- screenshots/: nine 1280x900 PNG framebuffer captures.
+- REPORT.txt: this report.
+
+No production sources, root CMakeLists, Camera implementation, existing camera
+tests, or original sofa assets were edited. Existing modifications outside this
+folder were already present when work began. No commit or push was made.
+
+Reference and local dependencies
+University lab: C:/Users/hossa/Desktop/semester 7/graphics/lab/lab 4/Template
+Read model.h as reference: Assimp triangulation, FlipUVs, mesh/index extraction,
+material texture lookup, stb_image, repeated texture sampling and mipmaps.
+Reused the lab's External/include/assimp, x64/Debug/assimp-vc143-mt.dll and
+stb_image.h. The viewer dynamically resolves Assimp's C API to avoid passing
+C++ library objects across the MSVC/GCC ABI boundary. No dependency downloads.
+Reused tests/member3/vendor/glfw and glad, GLFW's stb_image_write.h, installed
+UCRT64 GLM, and src/camera/Camera.cpp unchanged. The lab's camera.h is NOT used.
+LAB is an overridable CMake cache path if the reference lab moves.
+This is deliberately an asset-specific test viewer: all meshes must use the
+same atlas material, otherwise it fails explicitly. It is not production Model3D.
+
+Build and execution
+CMake Release build succeeded with requested GCC/G++ and mingw32-make.
+Final compilation produced no warnings under -Wall -Wextra. A warning from the
+unchanged third-party stb writer's zero initializers is locally suppressed.
+Initial configuration failed until C:/msys64/ucrt64/bin was added to PATH;
+both helper scripts now handle that locally and restore PATH on exit.
+Ran on Intel Iris Xe Graphics, OpenGL 3.3.0, driver build 32.0.101.7088.
+Both audit and interactive sessions exited successfully, with GL errors=0.
+Shader compilation/link status, texture loads, Assimp import and per-frame GL
+errors are checked; screenshot readback errors are checked as well.
+See audit.log for the final 180-frame run and its measured elapsed time.
+Interactive retest: 1,666 frames in 28.4468 seconds (~58.6 frames/sec average).
+That includes UI pauses/vsync; it is not an isolated GPU performance benchmark.
+
+Model inspection
+Raw OBJ: 43,150 position records, 38,899 normal records, 30,477 UV records.
+Assimp indexed render vertices after JoinIdenticalVertices: 43,138.
+Triangles: 79,060. Meshes/OBJ objects: 36.
+Materials: 2 imported (Assimp default + Sofa_Fabric); 1 actually used.
+OBJ mtllib correctly names Vintage_Striped_Sofa.mtl; it exists.
+MTL map_Kd correctly names sofa_fabric.png; norm names sofa_threads_normal.png.
+Both files resolve through Assimp material lookup and successfully decode.
+Both textures are 2048x2048 RGB PNGs. Uploaded diffuse as sRGB, normals as linear;
+trilinear mipmap minification, bilinear magnification, repeat wrapping.
+UVs flipped exactly once via Assimp; stb vertical image flip is not enabled.
+Material Kd=(1,1,1), Ks=(0.015,0.015,0.015), Ns=4 are read from the MTL.
+Normal lighting has an ambient term and diffuse key, with very low broad specular.
+Horror lighting has dim cool fill and a warm red side light.
+
+Bounds min=(-1.441035, 0, -0.585806).
+Bounds max=( 1.441098, 1.080165, 0.573125).
+Dimensions X/Y/Z=(2.882133, 1.080165, 1.158931).
+Y-up; front is +Z; X is sofa width. Verified by front/back/top captures.
+Minimum Y is exactly zero; feet align with the ground. The test floor is at
+Y=-0.002 to avoid coplanar contact artifacts. No corrective sofa transform used.
+Grid spacing is 0.5 world unit; scale is consistent with meters per asset notes.
+
+Data quality
+All source indices valid, all faces triangles, positions/normals/UVs finite.
+All imported meshes have normals and UV channel 0; no non-unit imported normals
+outside 0.02 tolerance and no zero-area geometry triangles at cross-length 1e-10.
+UV range U=[0.006836,0.993164], V=[0.124878,0.993164] in the source.
+Important caveats, not a clean topology certification:
+- 67 triangles have geometric face normals opposed to their averaged supplied
+  vertex normals, all in Left/Right_CrochetEdge_0/1/2. This indicates local winding
+  or smooth-normal disagreements. Review those trims before enabling strict
+  back-face culling. The viewer leaves culling disabled to show the complete asset.
+- 3,640 triangles have collapsed UV area at determinant tolerance 1e-12, chiefly
+  cushion side regions, throws, trim and welts (object breakdown in inspection.json).
+  Coordinates are finite/in range, but these triangles cannot form a reliable
+  tangent frame. The shader uses geometric normals when its UV derivative
+  determinant is too small; normal mapping remains active on valid UV regions.
+- These checks do not establish watertightness or absence of self-intersections.
+
+Visual evidence (all nine captures opened and inspected)
+front.png: +Z view; all three seats and pillows, arm covers and feet visible.
+back.png: complete striped rear upholstery; rear feet and arms visible.
+left.png: view from -X; pale diamond-pattern crochet arm cover visible.
+right.png: view from +X; red square-pattern arm cover visible.
+top.png: near-overhead (89 degrees, perspective); seat and arm layout complete.
+three_quarter.png: full model, readable striped fabric and grounded feet.
+fabric_closeup.png: weave, pillow embroidery and cushion piping readable.
+normal_lighting.png: neutral background, matte fabric response; no plastic glare.
+horror_lighting.png: dark cool/warm lighting while retaining visible upholstery.
+No missing textures, major missing geometry, upside-down pillow artwork, large
+black-normal patches, or clipping of the full model in overview presets observed.
+The fabric close-up is intentionally cropped for inspection.
+Close-up caveats: thin piping lines have abrupt texture transitions and partly
+intersect the rounded seat surfaces; crochet edges and rounded corners are visibly
+faceted. These are art-polish issues, not an OpenGL error. No shadow mapping or
+ambient occlusion is implemented, so contact depth appears flatter than in a final
+lit room. Continuous temporal shimmer/z-fighting was not exhaustively assessed.
+
+Interactive checks
+Verified live through the computer-use plugin: front preset, overhead preset,
+H lighting toggle, R camera reset, scroll zoom, arrow orbit, Escape shutdown.
+Arrow orbit was changed to event-based press/repeat handling after short automated
+inputs were missed by the original polling implementation. Mouse dragging was
+inconclusive in automation; final viewer exposes verified keyboard orbit instead.
+Controls:
+Left/Right: orbit azimuth; Up/Down: elevation (press or hold for repeat).
+Mouse wheel: zoom in/out; R: reset camera (preserves current lighting).
+1 front, 2 back, 3 -X side, 4 +X side, 5 overhead, 6 three-quarter, 7 close-up.
+H: normal/horror lighting; N: optional normal-map toggle; Escape: close.
+N is implemented but was not separately verified by a live key test.
+
+Performance and integration recommendation
+79k triangles is reasonable for a single close-view sofa/hero prop on this tested
+machine, but relatively dense for repeated background furniture. This viewer
+issues 36 sofa draw calls per frame. All meshes share one material/atlas, so
+Member 1 can consider batching compatible meshes and authoring lower-detail LODs.
+Geometry is about 2.22 MiB (32-byte vertices + 32-bit triangle indices); two RGBA8
+2048 textures with full mip chains use about 42.7 MiB before driver overhead.
+There is no full-game performance result; test under the real room's lighting,
+shadows and object count before setting the final budget.
+
+Recommended local transform for a Y-up, meter-based game facing +Z:
+translation=(0,0,0), rotation XYZ degrees=(0,0,0), scale=(1,1,1).
+For floor height F and desired room position X,Z: translation=(X,F,Z).
+To face -Z, use yaw=180 degrees around +Y; no pitch/roll correction is needed.
+For centimeter-based game units, use uniform scale=(100,100,100).
+For arbitrary unit convention, scale s=desiredWidth/2.882133 uniformly.
+The horizontal bounding-box center is approximately (0.0000315, -0.0063405)
+in X/Z; optional exact footprint centering adds translation (-0.0000315,0,0.0063405).
+Use model matrix T*Ry*S (column vectors). Do not normalize height to 1 or lift
+by half-height: the asset already has its floor-level origin.
+
+Readiness: ready for provisional visual integration once Member 1 implements
+Model3D and Scene1, with the material/UV-flip conventions above. Not yet an
+unconditional final art sign-off: review collapsed UV side regions, crochet-edge
+winding, close-up trim intersections, and production draw-call/LOD budgets.
+Original asset files were left unchanged for the asset author to review.
+
+Exact PowerShell commands (from any starting directory)
+Set-Location 'C:\Users\hossa\Desktop\graphics-3D-Game'
+& .\tests\member3\sofa\Build.ps1
+& .\tests\member3\sofa\Run.ps1
+
+To rerun the nine screenshot captures and exit automatically:
+& .\tests\member3\sofa\Run.ps1 -Audit
+
+To rerun the source-data inspection (requires local Node.js):
+node .\tests\member3\sofa\inspect.mjs

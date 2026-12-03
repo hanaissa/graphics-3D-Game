@@ -1,0 +1,11 @@
+newmtl Braided_Wool_Matte
+Ka 0.3 0.3 0.3
+Kd 1 1 1
+Ks 0.015 0.015 0.015
+Ns 3
+illum 2
+d 1
+Pr 0.92
+map_Kd carpet_basecolor.jpg
+norm carpet_normal.jpg
+map_Pr carpet_roughness.jpg

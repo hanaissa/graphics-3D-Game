@@ -1,0 +1,227 @@
+# CRT and walnut cabinet. All texture asset names relative to this MTL.
+newmtl AgedPaper
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.065 0.063 0.058
+Ns 19.0
+Pr 0.56
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl AmberPressedGlass
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.065 0.063 0.058
+Ns 19.0
+Pr 0.56
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl BasketWeave
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.065 0.063 0.058
+Ns 19.0
+Pr 0.56
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl ClaretBookCloth
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.065 0.063 0.058
+Ns 19.0
+Pr 0.56
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl CreamStoneware
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.065 0.063 0.058
+Ns 19.0
+Pr 0.56
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl CurvedCRTGlass
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.30 0.30 0.29
+Ns 105.0
+Ni 1.51
+Pr 0.21
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl DarkWalnut
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.065 0.063 0.058
+Ns 19.0
+Pr 0.56
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl DuskBookCloth
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.065 0.063 0.058
+Ns 19.0
+Pr 0.56
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl GraphiteBakelite
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.065 0.063 0.058
+Ns 19.0
+Pr 0.56
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl MutedGoldInk
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.065 0.063 0.058
+Ns 19.0
+Pr 0.56
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl Rubber
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.065 0.063 0.058
+Ns 19.0
+Pr 0.56
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl TarnishedBrass
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.27 0.23 0.12
+Ns 51.0
+Pr 0.34
+Pm 0.8
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl WalnutVeneer
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.065 0.063 0.058
+Ns 19.0
+Pr 0.56
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl WornEdgeWalnut
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.065 0.063 0.058
+Ns 19.0
+Pr 0.56
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+
+newmtl WovenGrilleBacking
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.065 0.063 0.058
+Ns 19.0
+Pr 0.56
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TV_BaseColor.jpg
+norm TV_Normal.jpg
+map_Pr TV_Roughness.jpg
+map_Pm TV_Metallic.png
+map_Ka TV_AO.jpg
+

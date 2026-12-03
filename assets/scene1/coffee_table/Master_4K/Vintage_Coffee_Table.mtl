@@ -1,0 +1,11 @@
+# Texture atlas. Paths are relative to the OBJ/MTL folder.
+newmtl Byers_Coffee_Table_Atlas
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.18 0.17 0.16
+Ns 26
+illum 2
+map_Kd BaseColor.jpg
+norm Normal.png
+map_Pr Roughness.png
+# MicroOcclusion.png is optional material fiber/pore occlusion.

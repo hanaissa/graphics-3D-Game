@@ -1,0 +1,46 @@
+GPU Intel(R) Iris(R) Xe Graphics
+OpenGL 3.3.0 - Build 32.0.101.7088
+MTL diffuse=sofa_fabric.png normal=sofa_threads_normal.png Ks=0.015,0.015,0.015 Ns=4
+Mesh WalnutFoot_LBack vertices=1350 triangles=2352 material=1
+Mesh WalnutFoot_LFront vertices=1350 triangles=2352 material=1
+Mesh WalnutFoot_RBack vertices=1350 triangles=2352 material=1
+Mesh WalnutFoot_RFront vertices=1350 triangles=2352 material=1
+Mesh UpholsteredDeck vertices=1338 triangles=2352 material=1
+Mesh StripedSkirtPanel_1 vertices=1350 triangles=2352 material=1
+Mesh StripedSkirtPanel_2 vertices=1350 triangles=2352 material=1
+Mesh StripedSkirtPanel_3 vertices=1350 triangles=2352 material=1
+Mesh BackFrame vertices=1350 triangles=2352 material=1
+Mesh PaddedStripedBack vertices=1350 triangles=2352 material=1
+Mesh SeatCushion_1 vertices=1350 triangles=2352 material=1
+Mesh SeatCushion_2 vertices=1350 triangles=2352 material=1
+Mesh SeatCushion_3 vertices=1350 triangles=2352 material=1
+Mesh ChocolateArm_Left vertices=1350 triangles=2352 material=1
+Mesh RolledArmTop_Left vertices=1350 triangles=2352 material=1
+Mesh ChocolateArm_Right vertices=1350 triangles=2352 material=1
+Mesh RolledArmTop_Right vertices=1350 triangles=2352 material=1
+Mesh EmbroideredBouquet vertices=1944 triangles=3468 material=1
+Mesh CrochetFlowerSquares vertices=1944 triangles=3468 material=1
+Mesh DarkGreenDaisies vertices=1944 triangles=3468 material=1
+Mesh DrapedCrochetThrow_Left vertices=3096 triangles=6188 material=1
+Mesh Left_CrochetEdge_0 vertices=648 triangles=1292 material=1
+Mesh Left_CrochetEdge_1 vertices=648 triangles=1292 material=1
+Mesh Left_CrochetEdge_2 vertices=648 triangles=1292 material=1
+Mesh Left_CrochetSide_0 vertices=520 triangles=1036 material=1
+Mesh Left_CrochetSide_1 vertices=520 triangles=1036 material=1
+Mesh DrapedCrochetThrow_Right vertices=3096 triangles=6188 material=1
+Mesh Right_CrochetEdge_0 vertices=648 triangles=1292 material=1
+Mesh Right_CrochetEdge_1 vertices=648 triangles=1292 material=1
+Mesh Right_CrochetEdge_2 vertices=648 triangles=1292 material=1
+Mesh Right_CrochetSide_0 vertices=520 triangles=1036 material=1
+Mesh Right_CrochetSide_1 vertices=520 triangles=1036 material=1
+Mesh Seat_Welt_0 vertices=552 triangles=1100 material=1
+Mesh Seat_Welt_1 vertices=552 triangles=1100 material=1
+Mesh Seat_Welt_2 vertices=552 triangles=1100 material=1
+Mesh Back_Upholstery_Welt vertices=552 triangles=1100 material=1
+TOTAL vertices=43138 triangles=79060 meshes=36 materials=2
+Bounds -1.44104,0,-0.585806 to 1.4411,1.08017,0.573125
+Dimensions 2.88213,1.08017,1.15893
+Bad normals=0 bad UV=0 degenerate=0
+sofa_fabric.png 2048x2048 channels=3
+sofa_threads_normal.png 2048x2048 channels=3
+Frames=1666 elapsed=28.4468 seconds; GL errors=0; exit=success

@@ -8,6 +8,7 @@
 #include <array>
 #include <cmath>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -102,7 +103,7 @@ void capture(const std::string& path,int width,int height) {
     file.write(reinterpret_cast<const char*>(pixels.data()),static_cast<std::streamsize>(pixels.size()));
     if(!file) throw std::runtime_error("Cannot write smoke capture: "+path);
 }
-int run(GLFWwindow* window,bool smoke) {
+int run(GLFWwindow* window,bool smoke,bool edgeSmoke) {
     GLuint p=program();glUseProgram(p);
     GLint matrix=glGetUniformLocation(p,"mvp"),tint=glGetUniformLocation(p,"tint");
     Mesh box(cube(),GL_TRIANGLES), lines(grid(),GL_LINES), xyz(axes(),GL_LINES);
@@ -127,8 +128,24 @@ int run(GLFWwindow* window,bool smoke) {
         <<"WASD world-space movement; arrows rotate; 1..5 views; E focus magenta cube; H shake; P projection; R reset; ESC quit.\n"
         <<"1/2 restore saved navigation. Arrows in fixed views exercise raw Camera rotation (including top-view discontinuity).\n";
     double last=glfwGetTime();int frames=0;bool glFailure=false;
+    std::ofstream audit(std::string(AUDIT_DIR)+(edgeSmoke?"/logs/edge.csv":smoke?"/logs/smoke.csv":"/logs/interactive.csv"));
+    audit<<"frame,time,dt,mode,ortho,shake,replay,step,keys,width,height,px,py,pz,cx,cy,cz,dx,dy,dz,ux,uy,uz,rx,ry,rz,finite,focusX,focusY,projX,projY\n";
+    audit<<std::setprecision(9);
+    int shot=0,replayStep=-1; double stageStart=0;
+    std::array<int,9> replayKeys={GLFW_KEY_W,GLFW_KEY_A,GLFW_KEY_S,GLFW_KEY_D,GLFW_KEY_RIGHT,GLFW_KEY_LEFT,GLFW_KEY_UP,GLFW_KEY_DOWN,GLFW_KEY_W};
+    const int monitored[]={GLFW_KEY_W,GLFW_KEY_A,GLFW_KEY_S,GLFW_KEY_D,GLFW_KEY_RIGHT,GLFW_KEY_LEFT,GLFW_KEY_UP,GLFW_KEY_DOWN};
+    std::array<bool,GLFW_KEY_LAST+1> physical{};
+    auto keyDown=[&](int key){return physical[key] || (replayStep>=0 && (key==replayKeys[replayStep%9] || (replayStep%9==8&&key==GLFW_KEY_RIGHT)));};
     while(!glfwWindowShouldClose(window)) {
         glfwPollEvents();double now=glfwGetTime();float dt=static_cast<float>(std::min(now-last,0.1));last=now;
+        for(int key:monitored)physical[key]=glfwGetKey(window,key)==GLFW_PRESS;
+        bool snapshot=pressed(GLFW_KEY_F8);
+        if(pressed(GLFW_KEY_F6)){replayStep=0;stageStart=now;player={0,0,6};navigation=Camera({0,1.6f,6},-90,-12);camera=navigation;select(1);snapshot=true;}
+        if(replayStep>=0 && now-stageStart>(replayStep%9==8?2.0:0.6)) {
+            snapshot=true;++replayStep;stageStart=now;
+            if(replayStep>=54)replayStep=-1;
+            else if(replayStep%9==0){player={0,0,6};navigation=Camera({0,1.6f,6},-90,-12);camera=navigation;select(replayStep/9+1);}
+        }
         if(glfwGetKey(window,GLFW_KEY_ESCAPE)==GLFW_PRESS)glfwSetWindowShouldClose(window,GLFW_TRUE);
         if(pressed(GLFW_KEY_R)) {
             player={0,0,6};facing={0,0,-1};navigation=Camera({0,1.6f,6},-90,-12);camera=navigation;
@@ -138,18 +155,25 @@ int run(GLFWwindow* window,bool smoke) {
         if(pressed(GLFW_KEY_E))select(6);
         if(pressed(GLFW_KEY_H))shake=!shake;
         if(pressed(GLFW_KEY_P))ortho=!ortho;
-        if(smoke && frames%3==0)select(frames/3+1);
+        if(smoke && frames%3==0) {
+            if(!edgeSmoke)select(frames/3+1);
+            else {
+                int stage=frames/3;camera=Camera({0,10,0},-90,0);mode=6;ortho=true;
+                camera.lookAtTarget({stage<2?0.0f:0.001f,0,0});
+                if(stage%2)camera.rotate(0,0);
+            }
+        }
         glm::vec3 travel(0);
-        if(glfwGetKey(window,GLFW_KEY_W)==GLFW_PRESS)travel.z-=1;
-        if(glfwGetKey(window,GLFW_KEY_S)==GLFW_PRESS)travel.z+=1;
-        if(glfwGetKey(window,GLFW_KEY_A)==GLFW_PRESS)travel.x-=1;
-        if(glfwGetKey(window,GLFW_KEY_D)==GLFW_PRESS)travel.x+=1;
+        if(keyDown(GLFW_KEY_W))travel.z-=1;
+        if(keyDown(GLFW_KEY_S))travel.z+=1;
+        if(keyDown(GLFW_KEY_A))travel.x-=1;
+        if(keyDown(GLFW_KEY_D))travel.x+=1;
         if(glm::length(travel)>0){facing=glm::normalize(travel);player+=facing*4.0f*dt;}
         Camera& rotating=(mode<=2 ? navigation : camera);
-        if(glfwGetKey(window,GLFW_KEY_RIGHT)==GLFW_PRESS)rotating.rotateRight(70,dt);
-        if(glfwGetKey(window,GLFW_KEY_LEFT)==GLFW_PRESS)rotating.rotateLeft(70,dt);
-        if(glfwGetKey(window,GLFW_KEY_UP)==GLFW_PRESS)rotating.rotateUp(70,dt);
-        if(glfwGetKey(window,GLFW_KEY_DOWN)==GLFW_PRESS)rotating.rotateDown(70,dt);
+        if(keyDown(GLFW_KEY_RIGHT))rotating.rotateRight(70,dt);
+        if(keyDown(GLFW_KEY_LEFT))rotating.rotateLeft(70,dt);
+        if(keyDown(GLFW_KEY_UP))rotating.rotateUp(70,dt);
+        if(keyDown(GLFW_KEY_DOWN))rotating.rotateDown(70,dt);
         navigation.updateFirstPerson(player,1.6f);
         if(mode==1)camera=navigation;
         if(mode==2) {
@@ -190,17 +214,27 @@ int run(GLFWwindow* window,bool smoke) {
         std::string title=std::string("Camera test | ")+names[mode]+(ortho ? " | ORTHO" : " | PERSPECTIVE")+(shake?" | SHAKE":"")+
             " | WASD move | arrows rotate | 1..5 views | E focus | H shake | P projection | R reset | ESC";
         glfwSetWindowTitle(window,title.c_str());
-        if(smoke&&frames%3==2)capture(std::string(TEST_OUTPUT_DIR)+"/smoke-"+std::to_string(mode)+".bmp",width,height);
+        auto cp=camera.getPosition(),dir=camera.getNormalizedDirection(),up=camera.getUp(),rp=rendered.getPosition();
+        bool allFinite=true;auto view=rendered.getViewMatrix();
+        for(int a=0;a<4;a++)for(int b=0;b<4;b++)allFinite&=std::isfinite(vp[a][b])&&std::isfinite(view[a][b]);
+        auto focusClip=vp*glm::vec4(focus,1); int mask=0;
+        for(int k=0;k<8;k++)if(keyDown(monitored[k]))mask|=1<<k;
+        audit<<frames<<','<<now<<','<<dt<<','<<mode<<','<<ortho<<','<<shake<<','<<(replayStep>=0)<<','<<replayStep<<','<<mask<<','<<width<<','<<height
+          <<','<<player.x<<','<<player.y<<','<<player.z<<','<<cp.x<<','<<cp.y<<','<<cp.z<<','<<dir.x<<','<<dir.y<<','<<dir.z
+          <<','<<up.x<<','<<up.y<<','<<up.z<<','<<rp.x<<','<<rp.y<<','<<rp.z<<','<<allFinite<<','<<focusClip.x/focusClip.w<<','<<focusClip.y/focusClip.w<<','<<projection[0][0]<<','<<projection[1][1]<<'\n';
+        if(snapshot){std::string name=std::string(AUDIT_DIR)+"/screenshots/shot-"+std::to_string(++shot)+"-mode-"+std::to_string(mode)+".bmp";capture(name,width,height);audit.flush();std::cout<<"CAPTURE "<<name<<" frame="<<frames<<" replayStep="<<replayStep<<std::endl;}
+        if(smoke&&frames%3==2)capture(edgeSmoke ? std::string(AUDIT_DIR)+"/screenshots/edge-"+std::to_string(frames/3+1)+".bmp" : std::string(TEST_OUTPUT_DIR)+"/smoke-"+std::to_string(mode)+".bmp",width,height);
         GLenum error=glGetError();if(error!=GL_NO_ERROR){std::cerr<<"OpenGL error "<<error<<'\n';glFailure=true;}
         glfwSwapBuffers(window);++frames;
-        if(smoke&&frames==18)break;
+        if(smoke&&frames==(edgeSmoke?12:18))break;
     }
     glDeleteProgram(p);
-    if(smoke)std::cout<<"Smoke: rendered six modes; captures in "<<TEST_OUTPUT_DIR<<"; GL errors="<<glFailure<<'\n';
+    if(smoke)std::cout<<"Smoke: rendered "<<(edgeSmoke?"four vertical-edge stages":"six modes")<<"; GL errors="<<glFailure<<'\n';
     return glFailure ? 1 : 0;
 }
 int main(int argc,char** argv) {
-    bool smoke=argc>1&&std::string(argv[1])=="--smoke";
+    bool edgeSmoke=argc>1&&std::string(argv[1])=="--edge-smoke";
+    bool smoke=edgeSmoke||(argc>1&&std::string(argv[1])=="--smoke");
     glfwSetErrorCallback([](int code,const char* message){std::cerr<<"GLFW "<<code<<": "<<message<<'\n';});
     if(!glfwInit())return 1;
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR,3);glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR,3);
@@ -208,10 +242,11 @@ int main(int argc,char** argv) {
     if(smoke)glfwWindowHint(GLFW_VISIBLE,GLFW_FALSE);
     GLFWwindow* window=glfwCreateWindow(1280,800,"Member 3 Camera test",nullptr,nullptr);
     if(!window){glfwTerminate();return 1;}glfwMakeContextCurrent(window);glfwSwapInterval(smoke?0:1);
+    glfwSetInputMode(window,GLFW_STICKY_KEYS,GLFW_TRUE);
     if(!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress))||!GLAD_GL_VERSION_3_3){
         std::cerr<<"OpenGL 3.3 loader failed\n";glfwDestroyWindow(window);glfwTerminate();return 1;
     }
     std::cout<<"OpenGL "<<glGetString(GL_VERSION)<<" | "<<glGetString(GL_RENDERER)<<'\n';
-    int result=1;try{result=run(window,smoke);}catch(const std::exception& e){std::cerr<<e.what()<<'\n';}
+    int result=1;try{result=run(window,smoke,edgeSmoke);}catch(const std::exception& e){std::cerr<<e.what()<<'\n';}
     glfwDestroyWindow(window);glfwTerminate();return result;
 }

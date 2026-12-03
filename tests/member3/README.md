@@ -1,5 +1,82 @@
 # Standalone Camera test
 
+## Autonomous audit (latest results)
+
+The original 32 numerical checks still pass unchanged. The added `regression.cpp`
+has 27 passes and 7 failures (59 passes, 7 failures combined). The seven failures
+are related exact/nearly vertical lookAtTarget-to-rotation roll discontinuities,
+not seven independent root causes. Inspect `logs/regression.txt`, `logs/ctest.txt`
+and `screenshots/edge-1.bmp` versus `edge-2.bmp`: rotate(0,0) rotates the scene
+about 90 degrees after an exact vertical lookAtTarget. The related methods are
+lookAtTarget (Camera.cpp:147), synchronizeAngles (161, especially 162), and
+updateCameraVectors (84), called through rotate/setOrientation (97/91).
+
+The actual visible application was operated with Windows Computer Use keyboard
+input. All WASD and arrow key taps were received in all six modes. GLFW sticky
+keys and once-per-frame input sampling were added to the harness so short injected
+taps cannot disappear between polls. This does not replace Camera calculations.
+The API provides presses, not timed key-down/key-up control: physical OS-level
+holds were not verified. F6 instead performs held-key replay through the same
+movement/rotation path: each of the eight inputs for 0.6 seconds, then W+Right for
+2 seconds, in each mode. These are explicitly logged as replay, separate from
+Windows key events. F8 captures the framebuffer. The replay does not assert that
+the camera must stay aimed at an object after the user rotates away from it.
+
+`logs/interactive.csv` contains 15,996 rendered frames, input masks, base/rendered
+positions, directions, up vectors, projection diagonals, framebuffer dimensions,
+focus coordinates and matrix-finiteness checks. `logs/analysis.json` contains
+programmatic results from `analyze.mjs`. All live matrices were finite. First-person
+height was 1.6, orbit-radius error was below 0.000002, and stationary third-person
+drift was zero over 3,100 frame pairs. Movement errors against 4*dt were below
+0.000001. Median sampled frame time was 17.08ms, p99 35.03ms, maximum 100ms
+(the harness clamps dt). These timings do not establish stutter-free presentation.
+
+Shake on/off, projection switches in every mode, repeated view/focus switching,
+saved navigation restore, reset and Escape were exercised. Screenshots and hashes
+show exact restoration after shake off, repeated views and reset. Actual maximize
+and restore changed framebuffer size from 1280x800 to 3456x2001 and back; projection
+aspect error stayed below 0.000001 and square objects remained square. A corner
+drag did not change size, so screenshots named `portrait` do NOT establish a
+portrait resize. Some Windows captures show the underlying editor during a capture
+race and are not valid render evidence (notably 15-third and 14-side); use the
+valid mode captures and telemetry instead. Screenshots were inspected directly,
+and zero OpenGL errors were not treated as visual proof.
+
+Harness limitations found: first-person view shows the temporary player's yellow
+direction marker; third person orbits navigation direction independently of the
+player's travel facing (so is not always behind player facing); fixed top view
+crops the outer grid because its orthographic vertical span is 20 for a 24-unit
+ground. Normal mode changes are instant cuts; interpolation/collision belong to
+future controller policy. Raising orbit pitch can move the camera under the
+ground; Camera does not provide collision handling. The original manual checklist
+below is retained as historical context, not the latest audit result.
+
+The extra regression runner also passed 1,000 view/focus cycles, 100,000 stationary
+follow updates, normalized/nonunit/zero follow inputs, exact/nearly vertical finite
+bases, zero/negative top heights, 357 ordinary angle roundtrips, six simulated hours
+of shake, and rotation at 30/60/144/240 FPS. Nonunit player direction scales follow
+distance as before; infinity positions and aspect=0 yield invalid matrices and are
+invalid caller inputs. Position 1e8 also loses unit target offsets in float precision.
+
+Build and run the extended checks with:
+
+```powershell
+cmake --build tests/member3/build --parallel 4
+.\tests\member3\build\camera_regression.exe
+.\tests\member3\build\camera_visual.exe --edge-smoke
+ctest --test-dir tests/member3/build --output-on-failure
+```
+
+CTest currently fails the extended suite on the documented roll discontinuity.
+No existing tests were weakened. Hashes in `logs/production-hashes-before.json`
+and `logs/production-hashes-after.json` confirm the Camera files and root CMake
+file were unchanged. No production files were edited, committed or pushed.
+
+Integration verdict: basic valid-input Camera operations are usable, but the
+class is not yet ready for unrestricted integration; review the vertical-look roll
+discontinuity first and define controller policies for orientation restoration,
+input normalization, collision, shake lifecycle and transitions.
+
 Everything added for this test is inside this directory. CMake compiles the actual
 `../../src/camera/Camera.cpp` directly; it does not include the production CMake
 project. Camera.h, Camera.cpp, CameraController, CameraViewPanel and other members'

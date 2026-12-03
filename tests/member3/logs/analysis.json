@@ -1,0 +1,264 @@
+{
+  "results": [
+    {
+      "name": "all rendered view/projection matrices finite",
+      "status": "PASS",
+      "detail": {
+        "frames": 15996
+      }
+    },
+    {
+      "name": "mode 1 Windows taps eight input keys",
+      "status": "PASS",
+      "detail": {
+        "mask": 255,
+        "frames": 2542
+      }
+    },
+    {
+      "name": "mode 1 simulated holds eight input keys",
+      "status": "PASS",
+      "detail": {
+        "mask": 255,
+        "frames": 371
+      }
+    },
+    {
+      "name": "mode 2 Windows taps eight input keys",
+      "status": "PASS",
+      "detail": {
+        "mask": 255,
+        "frames": 3132
+      }
+    },
+    {
+      "name": "mode 2 simulated holds eight input keys",
+      "status": "PASS",
+      "detail": {
+        "mask": 255,
+        "frames": 372
+      }
+    },
+    {
+      "name": "mode 3 Windows taps eight input keys",
+      "status": "PASS",
+      "detail": {
+        "mask": 255,
+        "frames": 4542
+      }
+    },
+    {
+      "name": "mode 3 simulated holds eight input keys",
+      "status": "PASS",
+      "detail": {
+        "mask": 255,
+        "frames": 368
+      }
+    },
+    {
+      "name": "mode 4 Windows taps eight input keys",
+      "status": "PASS",
+      "detail": {
+        "mask": 255,
+        "frames": 642
+      }
+    },
+    {
+      "name": "mode 4 simulated holds eight input keys",
+      "status": "PASS",
+      "detail": {
+        "mask": 255,
+        "frames": 358
+      }
+    },
+    {
+      "name": "mode 5 Windows taps eight input keys",
+      "status": "PASS",
+      "detail": {
+        "mask": 255,
+        "frames": 712
+      }
+    },
+    {
+      "name": "mode 5 simulated holds eight input keys",
+      "status": "PASS",
+      "detail": {
+        "mask": 255,
+        "frames": 349
+      }
+    },
+    {
+      "name": "mode 6 Windows taps eight input keys",
+      "status": "PASS",
+      "detail": {
+        "mask": 255,
+        "frames": 2237
+      }
+    },
+    {
+      "name": "mode 6 simulated holds eight input keys",
+      "status": "PASS",
+      "detail": {
+        "mask": 255,
+        "frames": 371
+      }
+    },
+    {
+      "name": "movement is 4 units/sec times sampled dt",
+      "status": "PASS",
+      "detail": {
+        "worstError": 2.4199999988649967e-7,
+        "moveFrames": 1416
+      }
+    },
+    {
+      "name": "first person exact eye height",
+      "status": "PASS",
+      "detail": {
+        "frames": 2913
+      }
+    },
+    {
+      "name": "third person orbit radius stable",
+      "status": "PASS",
+      "detail": {
+        "maxRadiusError": 0.0000013612213640712412,
+        "frames": 3504
+      }
+    },
+    {
+      "name": "third person stationary updates do not drift",
+      "status": "PASS",
+      "detail": {
+        "maxDrift": 0,
+        "stationaryFrames": 3100
+      }
+    },
+    {
+      "name": "focus centers target when mode entered",
+      "status": "PASS",
+      "detail": [
+        {
+          "frame": 3555,
+          "x": -1.47645194e-8,
+          "y": 0
+        },
+        {
+          "frame": 6426,
+          "x": -5.01628179e-8,
+          "y": -2.50814089e-8
+        },
+        {
+          "frame": 8318,
+          "x": -1.47645194e-8,
+          "y": 0
+        },
+        {
+          "frame": 8407,
+          "x": -1.47645194e-8,
+          "y": 0
+        },
+        {
+          "frame": 8505,
+          "x": -1.47645194e-8,
+          "y": 0
+        },
+        {
+          "frame": 8589,
+          "x": -1.47645194e-8,
+          "y": 0
+        },
+        {
+          "frame": 10427,
+          "x": -1.47645194e-8,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "name": "projection follows framebuffer aspect ratio",
+      "status": "PASS",
+      "detail": {
+        "aspectError": 4.0731416905970264e-8,
+        "sizes": [
+          "1280x800",
+          "3456x2001"
+        ]
+      }
+    },
+    {
+      "name": "interactive shake bounded at 0.08",
+      "status": "PASS",
+      "detail": {
+        "frames": 267,
+        "maxOffset": 0.08000056336380353
+      }
+    },
+    {
+      "name": "shake off renders base position",
+      "status": "PASS"
+    },
+    {
+      "name": "08-shake-off-before",
+      "status": "EVIDENCE",
+      "sha256": "e3a0678b5d58794bf06c93dfea6a81a95f436507731c21a08bbd38762f939ad2"
+    },
+    {
+      "name": "09-shake-on-a",
+      "status": "EVIDENCE",
+      "sha256": "c15a8fa0a573bcf61575e4b74a519f94926153f261a3f315ce35f69529e33963"
+    },
+    {
+      "name": "10-shake-on-b",
+      "status": "EVIDENCE",
+      "sha256": "d0f931e9d552c3c755ed2fb04b3daca4f3c64669336bec9333d85ee3c3d8821b"
+    },
+    {
+      "name": "11-shake-off-after",
+      "status": "EVIDENCE",
+      "sha256": "e3a0678b5d58794bf06c93dfea6a81a95f436507731c21a08bbd38762f939ad2"
+    },
+    {
+      "name": "12-before-views",
+      "status": "EVIDENCE",
+      "sha256": "51af5a3cad2bb62979359273d0aff78edf80ab0901564e4e231b023b2c5a933b"
+    },
+    {
+      "name": "13-after-views",
+      "status": "EVIDENCE",
+      "sha256": "51af5a3cad2bb62979359273d0aff78edf80ab0901564e4e231b023b2c5a933b"
+    },
+    {
+      "name": "17-reset",
+      "status": "EVIDENCE",
+      "sha256": "a500a6a23946e12c200b78e1ebbaecd28432d6d03166475dc2e298859e24034b"
+    },
+    {
+      "name": "18-reset-reference",
+      "status": "EVIDENCE",
+      "sha256": "a500a6a23946e12c200b78e1ebbaecd28432d6d03166475dc2e298859e24034b"
+    },
+    {
+      "name": "shake off identical screenshot",
+      "status": "PASS"
+    },
+    {
+      "name": "shake samples visibly change pixels",
+      "status": "PASS"
+    },
+    {
+      "name": "navigation restored identical screenshot",
+      "status": "PASS"
+    },
+    {
+      "name": "reset identical screenshot",
+      "status": "PASS"
+    }
+  ],
+  "timing": {
+    "medianDt": 0.0170807,
+    "p99Dt": 0.0350288004,
+    "maxDt": 0.100000001
+  },
+  "frames": 15996
+}

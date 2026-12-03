@@ -1,0 +1,104 @@
+# Separate named material slots, sharing three packed atlases.
+newmtl Braid
+Ka 0.29 0.29 0.29
+Kd 1.0 1.0 1.0
+Ks 0.032 0.032 0.032
+Ns 1.10
+d 1.0
+illum 2
+Pr 0.820
+Pm 0.000
+map_Kd BaseColor.jpg
+norm Normal.png
+map_Pr Roughness.jpg
+
+newmtl Brass
+Ka 0.29 0.29 0.29
+Kd 1.0 1.0 1.0
+Ks 0.110 0.110 0.110
+Ns 14.85
+d 1.0
+illum 2
+Pr 0.390
+Pm 0.750
+map_Kd BaseColor.jpg
+norm Normal.png
+map_Pr Roughness.jpg
+
+newmtl Cord
+Ka 0.29 0.29 0.29
+Kd 1.0 1.0 1.0
+Ks 0.032 0.032 0.032
+Ns 1.10
+d 1.0
+illum 2
+Pr 0.820
+Pm 0.000
+map_Kd BaseColor.jpg
+norm Normal.png
+map_Pr Roughness.jpg
+
+newmtl Frame
+Ka 0.29 0.29 0.29
+Kd 1.0 1.0 1.0
+Ks 0.032 0.032 0.032
+Ns 7.77
+d 1.0
+illum 2
+Pr 0.490
+Pm 0.000
+map_Kd BaseColor.jpg
+norm Normal.png
+map_Pr Roughness.jpg
+
+newmtl Glaze
+Ka 0.29 0.29 0.29
+Kd 1.0 1.0 1.0
+Ks 0.110 0.110 0.110
+Ns 22.38
+d 1.0
+illum 2
+Pr 0.320
+Pm 0.000
+map_Kd BaseColor.jpg
+norm Normal.png
+map_Pr Roughness.jpg
+
+newmtl Glaze_Grooves
+Ka 0.29 0.29 0.29
+Kd 1.0 1.0 1.0
+Ks 0.110 0.110 0.110
+Ns 18.85
+d 1.0
+illum 2
+Pr 0.350
+Pm 0.000
+map_Kd BaseColor.jpg
+norm Normal.png
+map_Pr Roughness.jpg
+
+newmtl Shade
+Ka 0.29 0.29 0.29
+Kd 1.0 1.0 1.0
+Ks 0.032 0.032 0.032
+Ns 1.01
+d 1.0
+illum 2
+Pr 0.890
+Pm 0.000
+map_Kd BaseColor.jpg
+norm Normal.png
+map_Pr Roughness.jpg
+
+newmtl Wood
+Ka 0.29 0.29 0.29
+Kd 1.0 1.0 1.0
+Ks 0.032 0.032 0.032
+Ns 11.56
+d 1.0
+illum 2
+Pr 0.430
+Pm 0.000
+map_Kd BaseColor.jpg
+norm Normal.png
+map_Pr Roughness.jpg
