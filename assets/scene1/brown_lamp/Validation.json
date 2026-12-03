@@ -1,0 +1,48 @@
+{
+  "Game_2K": {
+    "counts": {
+      "v": 13156,
+      "vt": 13552,
+      "vn": 13132,
+      "f": 26180
+    },
+    "bounds": [
+      [
+        -0.2965,
+        0.0,
+        -0.26908
+      ],
+      [
+        0.2965,
+        1.295,
+        0.232093
+      ]
+    ],
+    "components": 44,
+    "texture_pixels": 2048,
+    "assimp_import_validation": "pass"
+  },
+  "Master_4K": {
+    "counts": {
+      "v": 43014,
+      "vt": 44097,
+      "vn": 41271,
+      "f": 85896
+    },
+    "bounds": [
+      [
+        -0.2965,
+        0.0,
+        -0.269088
+      ],
+      [
+        0.2965,
+        1.295,
+        0.232093
+      ]
+    ],
+    "components": 44,
+    "texture_pixels": 4096,
+    "assimp_import_validation": "pass"
+  }
+}

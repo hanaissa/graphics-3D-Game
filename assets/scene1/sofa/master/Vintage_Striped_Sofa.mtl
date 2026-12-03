@@ -1,0 +1,11 @@
+newmtl Sofa_Fabric
+Ka 0.20 0.20 0.20
+Kd 1.00 1.00 1.00
+Ks 0.018 0.018 0.018
+Ns 4.0
+d 1.0
+illum 2
+Pr 0.96
+map_Kd sofa_fabric.jpg
+norm sofa_threads_normal.jpg
+map_Pr sofa_roughness.png

@@ -1,0 +1,21 @@
+newmtl Woven_Plaid
+Kd 1 1 1
+Ks 0.015 0.015 0.015
+Ns 4
+Pr 0.94
+illum 2
+map_Kd chair_basecolor.jpg
+norm chair_normal.png
+map_Pr chair_roughness.png
+
+newmtl Walnut_Stain
+Kd 0.14 0.077 0.023
+Ks 0.025 0.025 0.025
+Ns 7
+illum 2
+
+newmtl Worn_Thread
+Kd 0.35 0.232 0.12
+Ks 0.005 0.005 0.005
+Ns 2
+illum 2
