@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(StrangerThings VERSION 0.1.0 LANGUAGES CXX)
+project(StrangerThings VERSION 0.1.0 LANGUAGES C CXX)
 
 find_path(GLM_INCLUDE_DIR glm/glm.hpp
     HINTS "C:/msys64/ucrt64/include"
@@ -42,3 +42,7 @@ else()
 endif()
 # TODO: Add OpenGL 3.3+, a window/input library, an OpenGL loader,
 # model importing and texture loading when implemented.
+
+add_library(game_glad STATIC tests/member3/vendor/glad/src/glad.c)
+target_include_directories(game_glad PUBLIC tests/member3/vendor/glad/include)
+target_link_libraries(StrangerThings PRIVATE game_glad)
