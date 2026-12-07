@@ -17,6 +17,7 @@ public:
     glm::vec3 getPosition() const;
     glm::vec3 getTarget() const;
     glm::vec3 getUp() const;
+    float getYaw() const { return yaw; }
     void setPosition(glm::vec3 pos);
     glm::vec3 getDirection() const;
     glm::vec3 getNormalizedDirection()const;

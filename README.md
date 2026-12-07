@@ -17,3 +17,14 @@ pass `-DGLM_INCLUDE_DIR=/path/to/include` when configuring. From the repository 
 cmake -S . -B build
 cmake --build build --config Debug
 ```
+
+
+heba's 
+configure 
+cmake -S . -B build -DGLM_INCLUDE_DIR=/opt/homebrew/include
+
+build 
+cmake --build build
+
+run 
+./build/StrangerThings
