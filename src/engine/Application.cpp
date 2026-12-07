@@ -1,10 +1,185 @@
 #include "Application.h"
+#include "InputManager.h"
+#include "FrameTime.h"
+#include "../graphics/Renderer.h"
+#include "../scenes/SceneManager.h"
+#include "../lighting/ShaderProgram.h"
+#include "../camera/CameraController.h"
+
+#define GLAD_GL_IMPLEMENTATION
+#include <glad/gl.h>
+#include <GLFW/glfw3.h>
+#include <cmath>
 #include <iostream>
+#include <stdexcept>
 
 namespace stranger_things {
-int Application::run() {
-    std::cout << "StrangerThings project scaffold\n"
-              << "OpenGL rendering and gameplay are not implemented yet.\n";
-    return 0;
+int runMember1SmokeTest();
+
+void framebuffer_size_callback(GLFWwindow*, int width, int height)
+{
+    glViewport(0, 0, width, height);
+}
+
+int Application::run(bool windowed, bool smokeTest)
+{
+    if (!glfwInit()) {
+        std::cerr << "Failed to initialize GLFW\n";
+        return -1;
+    }
+    // All current shaders use GLSL 330, so OpenGL 3.3 is enough.
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    if (smokeTest)
+        glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
+
+    GLFWmonitor* monitor = windowed || smokeTest ? nullptr : glfwGetPrimaryMonitor();
+    const GLFWvidmode* mode = monitor ? glfwGetVideoMode(monitor) : nullptr;
+    int width = mode ? mode->width : 1280;
+    int height = mode ? mode->height : 720;
+    GLFWwindow* window = glfwCreateWindow(width, height, "Stranger Things", monitor, nullptr);
+    if (!window) {
+        std::cerr << "Failed to create GLFW window\n";
+        glfwTerminate();
+        return -1;
+    }
+    glfwMakeContextCurrent(window);
+    if (!gladLoadGL(glfwGetProcAddress)) {
+        std::cerr << "Failed to initialize GLAD\n";
+        glfwDestroyWindow(window);
+        glfwTerminate();
+        return -1;
+    }
+    glfwSwapInterval(1);
+    glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
+    glfwGetFramebufferSize(window, &width, &height);
+    glViewport(0, 0, width, height);
+    glEnable(GL_DEPTH_TEST);
+
+    int result = 0;
+    try {
+        if (smokeTest) {
+            result = runMember1SmokeTest();
+        } else {
+            // Like the labs: load once, then update and draw every frame.
+            ShaderProgram shader(PROJECT_ROOT "/shaders/world.vert", PROJECT_ROOT "/shaders/world.frag");
+            SceneManager scenes;
+            scenes.load();
+            Environment environment;
+            Renderer renderer;
+            InputManager input(window);
+            Camera camera(scenes.getActiveScene().spawnPosition + glm::vec3(0,1.7f,0),
+                          scenes.getActiveScene().spawnYaw, -12.0f);
+            CameraController cameraController(camera);
+            cameraController.setCameraMode(CameraMode::FirstPerson);
+            FrameTime time(glfwGetTime());
+            // A lab-style preview position until Member 2 supplies the player.
+            glm::vec3 previewPosition = scenes.getActiveScene().spawnPosition;
+            bool focusing = false;
+            double lastMouseX, lastMouseY;
+            input.getMousePosition(lastMouseX, lastMouseY);
+            bool mouseWasHeld = false;
+
+            std::cout << "1/2: scenes | WASD: preview movement | arrows: look | right mouse: look\n"
+                      << "E: interact nearby | H: horror | C: first/third person | F1/F2/F3: top/front/side\n"
+                      << "Escape: exit\n";
+
+            while (!glfwWindowShouldClose(window)) {
+                glfwPollEvents();
+                input.update();
+                time.update(glfwGetTime());
+                if (input.isKeyPressed(GLFW_KEY_ESCAPE))
+                    glfwSetWindowShouldClose(window, true);
+
+                int requested = scenes.getActiveIndex();
+                if (input.isKeyJustPressed(GLFW_KEY_1)) requested = 0;
+                if (input.isKeyJustPressed(GLFW_KEY_2)) requested = 1;
+                if (scenes.switchScene(requested)) {
+                    cameraController.restoreCamera();
+                    focusing = false;
+                    previewPosition = scenes.getActiveScene().spawnPosition;
+                    camera.setOrientation(scenes.getActiveScene().spawnYaw, -12.0f);
+                }
+                if (input.isKeyJustPressed(GLFW_KEY_H))
+                    scenes.horrorMode = !scenes.horrorMode;
+                if (input.isKeyJustPressed(GLFW_KEY_C)) cameraController.toggleCameraMode();
+                if (input.isKeyJustPressed(GLFW_KEY_F1)) cameraController.setCameraMode(CameraMode::Top);
+                if (input.isKeyJustPressed(GLFW_KEY_F2)) cameraController.setCameraMode(CameraMode::Front);
+                if (input.isKeyJustPressed(GLFW_KEY_F3)) cameraController.setCameraMode(CameraMode::Side);
+
+                Scene& scene = scenes.getActiveScene();
+                double mouseX, mouseY;
+                input.getMousePosition(mouseX, mouseY);
+                bool mouseHeld = input.isMouseButtonPressed(GLFW_MOUSE_BUTTON_RIGHT);
+                if (!focusing) {
+                    float turn = 75.0f * time.deltaTime;
+                    float yaw = 0.0f, pitch = 0.0f;
+                    if (input.isKeyPressed(GLFW_KEY_LEFT)) yaw -= turn;
+                    if (input.isKeyPressed(GLFW_KEY_RIGHT)) yaw += turn;
+                    if (input.isKeyPressed(GLFW_KEY_UP)) pitch += turn;
+                    if (input.isKeyPressed(GLFW_KEY_DOWN)) pitch -= turn;
+                    if (mouseHeld && mouseWasHeld) {
+                        yaw += static_cast<float>(mouseX - lastMouseX) * 0.12f;
+                        pitch += static_cast<float>(lastMouseY - mouseY) * 0.12f;
+                    }
+                    cameraController.rotateCamera(yaw, pitch);
+                    glm::vec3 forward = camera.getNormalizedDirection();
+                    forward.y = 0.0f;
+                    if (glm::length(forward) < 0.001f) forward = {0,0,-1};
+                    forward = glm::normalize(forward);
+                    glm::vec3 right = glm::normalize(glm::cross(forward, glm::vec3(0,1,0)));
+                    glm::vec3 move(0.0f);
+                    if (input.isKeyPressed(GLFW_KEY_W)) move += forward;
+                    if (input.isKeyPressed(GLFW_KEY_S)) move -= forward;
+                    if (input.isKeyPressed(GLFW_KEY_A)) move -= right;
+                    if (input.isKeyPressed(GLFW_KEY_D)) move += right;
+                    if (glm::length(move) > 0.0f)
+                        previewPosition += glm::normalize(move) * 3.0f * time.deltaTime;
+                    previewPosition = scene.bounds.clampPosition(previewPosition);
+                }
+                lastMouseX = mouseX;
+                lastMouseY = mouseY;
+                mouseWasHeld = mouseHeld;
+
+                scene.update(time);
+                if (focusing && !scene.isAnimating()) {
+                    cameraController.restoreCamera();
+                    focusing = false;
+                }
+                cameraController.update(previewPosition, {0,0,-1}, {0,1,0});
+                int target = scene.findInteractiveObject(camera.getPosition(), camera.getNormalizedDirection());
+                if (input.isKeyJustPressed(GLFW_KEY_E) && scene.interact(target)) {
+                    cameraController.focusOnObject(scene.getObjectCenter(target));
+                    focusing = true;
+                }
+                std::string title = "Stranger Things | " + scene.name +
+                    (scenes.horrorMode ? " | HORROR" : " | Normal");
+                if (target >= 0) title += " | E: " + scene.objects[target].name;
+                glfwSetWindowTitle(window, title.c_str());
+
+                glfwGetFramebufferSize(window, &width, &height);
+                if (width > 0 && height > 0) {
+                    glm::mat4 projection = camera.getPerspectiveMatrix(45.0f,
+                        static_cast<float>(width)/height, 0.1f, 100.0f);
+                    glm::vec3 originalEye = camera.getPosition();
+                    camera.setPosition(originalEye + cameraController.applyCameraShake(
+                        scenes.horrorMode, time.elapsedTime, 13.0f, 0.025f));
+                    renderer.clear(scene.backgroundColor);
+                    renderer.draw(scene, shader, environment, time, scenes.horrorMode,
+                                  camera.getViewMatrix(), projection, camera.getPosition());
+                    camera.setPosition(originalEye);
+                    glfwSwapBuffers(window);
+                }
+            }
+        }
+        // Local meshes, textures and shaders are destroyed while the context exists.
+    } catch (const std::exception& error) {
+        std::cerr << error.what() << '\n';
+        result = -1;
+    }
+    glfwDestroyWindow(window);
+    glfwTerminate();
+    return result;
 }
 }
