@@ -23,6 +23,9 @@ public:
     void focusOnObject(glm::vec3 objectPosition);
     void restoreCamera();
     glm::vec3 applyCameraShake(bool horrorMode,float elapsedTime,float frequency,float intensity);
+    glm::mat4 getProjectionMatrix(float aspectRatio, glm::vec3 sceneSize) const;
+    
+    
 
 private:
     Camera& camera;

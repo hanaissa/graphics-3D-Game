@@ -69,6 +69,7 @@ add_executable(StrangerThings
     src/lighting/LightingManager.cpp
 
     src/effects/UpsideDownController.cpp
+    src/common/stb_image.cpp
 )
 
 target_compile_features(StrangerThings PRIVATE cxx_std_17)
@@ -80,11 +81,11 @@ set_target_properties(StrangerThings PROPERTIES
 target_include_directories(StrangerThings PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
     "${CMAKE_CURRENT_SOURCE_DIR}/external/glad/include"
-    "${CMAKE_CURRENT_SOURCE_DIR}/external/stb"
 )
 
 target_include_directories(StrangerThings SYSTEM PRIVATE
     "${GLM_INCLUDE_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/external/stb"
 )
 
 target_link_libraries(StrangerThings PRIVATE
