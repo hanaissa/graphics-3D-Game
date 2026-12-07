@@ -5,6 +5,8 @@
 #include "../scenes/SceneManager.h"
 #include "../lighting/ShaderProgram.h"
 #include "../camera/CameraController.h"
+#include "../interface/CameraViewPanel.h"
+
 
 #define GLAD_GL_IMPLEMENTATION
 #include <glad/gl.h>
@@ -69,10 +71,11 @@ int Application::run(bool windowed, bool smokeTest)
             Environment environment;
             Renderer renderer;
             InputManager input(window);
-            Camera camera(scenes.getActiveScene().spawnPosition + glm::vec3(0,1.7f,0),
-                          scenes.getActiveScene().spawnYaw, -12.0f);
+            Camera camera(scenes.getActiveScene().spawnPosition + glm::vec3(0,1.7f,0),scenes.getActiveScene().spawnYaw, -12.0f);
             CameraController cameraController(camera);
             cameraController.setCameraMode(CameraMode::FirstPerson);
+            CameraViewPanel panel(cameraController);
+            panel.initialize();
             FrameTime time(glfwGetTime());
             // A lab-style preview position until Member 2 supplies the player.
             glm::vec3 previewPosition = scenes.getActiveScene().spawnPosition;
@@ -81,9 +84,9 @@ int Application::run(bool windowed, bool smokeTest)
             input.getMousePosition(lastMouseX, lastMouseY);
             bool mouseWasHeld = false;
 
-            std::cout << "1/2: scenes | WASD: preview movement | arrows: look | right mouse: look\n"
-                      << "E: interact nearby | H: horror | C: first/third person | F1/F2/F3: top/front/side\n"
-                      << "Escape: exit\n";
+            std::cout << "5/6: scenes | WASD: movement | arrows: look\n"
+          << "1: perspective | 2: top | 3: front | 4: side\n"
+          << "E: interact | H: horror | Escape: exit\n";
 
             while (!glfwWindowShouldClose(window)) {
                 glfwPollEvents();
@@ -93,8 +96,8 @@ int Application::run(bool windowed, bool smokeTest)
                     glfwSetWindowShouldClose(window, true);
 
                 int requested = scenes.getActiveIndex();
-                if (input.isKeyJustPressed(GLFW_KEY_1)) requested = 0;
-                if (input.isKeyJustPressed(GLFW_KEY_2)) requested = 1;
+                if (input.isKeyJustPressed(GLFW_KEY_5)) requested = 0;
+                if (input.isKeyJustPressed(GLFW_KEY_6)) requested = 1;
                 if (scenes.switchScene(requested)) {
                     cameraController.restoreCamera();
                     focusing = false;
@@ -103,12 +106,17 @@ int Application::run(bool windowed, bool smokeTest)
                 }
                 if (input.isKeyJustPressed(GLFW_KEY_H))
                     scenes.horrorMode = !scenes.horrorMode;
-                if (input.isKeyJustPressed(GLFW_KEY_C)) cameraController.toggleCameraMode();
-                if (input.isKeyJustPressed(GLFW_KEY_F1)) cameraController.setCameraMode(CameraMode::Top);
-                if (input.isKeyJustPressed(GLFW_KEY_F2)) cameraController.setCameraMode(CameraMode::Front);
-                if (input.isKeyJustPressed(GLFW_KEY_F3)) cameraController.setCameraMode(CameraMode::Side);
+                for (int key = GLFW_KEY_1; key <= GLFW_KEY_4; ++key) {
+                if (input.isKeyJustPressed(key))
+                    panel.handleInput(key);
+}
 
                 Scene& scene = scenes.getActiveScene();
+                float sceneWidth = scene.bounds.maxX - scene.bounds.minX;
+                float sceneDepth = scene.bounds.maxZ - scene.bounds.minZ;
+                float sceneHeight = 6.0f;
+                glm::vec3 sceneSize(sceneWidth, sceneHeight, sceneDepth);
+                glm::vec3 sceneCenter((scene.bounds.minX + scene.bounds.maxX) / 2.0f,sceneHeight / 2.0f,(scene.bounds.minZ + scene.bounds.maxZ) / 2.0f);
                 double mouseX, mouseY;
                 input.getMousePosition(mouseX, mouseY);
                 bool mouseHeld = input.isMouseButtonPressed(GLFW_MOUSE_BUTTON_RIGHT);
@@ -147,7 +155,7 @@ int Application::run(bool windowed, bool smokeTest)
                     cameraController.restoreCamera();
                     focusing = false;
                 }
-                cameraController.update(previewPosition, {0,0,-1}, {0,1,0});
+                cameraController.update(previewPosition, {0,0,-1}, sceneCenter);
                 int target = scene.findInteractiveObject(camera.getPosition(), camera.getNormalizedDirection());
                 if (input.isKeyJustPressed(GLFW_KEY_E) && scene.interact(target)) {
                     cameraController.focusOnObject(scene.getObjectCenter(target));
@@ -160,8 +168,7 @@ int Application::run(bool windowed, bool smokeTest)
 
                 glfwGetFramebufferSize(window, &width, &height);
                 if (width > 0 && height > 0) {
-                    glm::mat4 projection = camera.getPerspectiveMatrix(45.0f,
-                        static_cast<float>(width)/height, 0.1f, 100.0f);
+                    glm::mat4 projection = cameraController.getProjectionMatrix(static_cast<float>(width) / height,sceneSize);
                     glm::vec3 originalEye = camera.getPosition();
                     camera.setPosition(originalEye + cameraController.applyCameraShake(
                         scenes.horrorMode, time.elapsedTime, 13.0f, 0.025f));
@@ -169,6 +176,7 @@ int Application::run(bool windowed, bool smokeTest)
                     renderer.draw(scene, shader, environment, time, scenes.horrorMode,
                                   camera.getViewMatrix(), projection, camera.getPosition());
                     camera.setPosition(originalEye);
+                    panel.render();
                     glfwSwapBuffers(window);
                 }
             }
