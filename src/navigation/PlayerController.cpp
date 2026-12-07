@@ -1,5 +1,6 @@
 #include "PlayerController.h"
 
+
 namespace stranger_things {
 
 PlayerController::PlayerController(Player& player) : player(player) {
@@ -41,6 +42,7 @@ void PlayerController::applyMovement(const MovementInput& in, float dt) {
     glm::vec3 dir = computeMoveDirection(in);
     glm::vec3 oldPos = player.getPosition();
     glm::vec3 wanted = oldPos + dir * player.getMoveSpeed() * dt;
+    wanted = resolveMove(oldPos, wanted, player.getRadius(), this->obstacles);
     glm::vec3 clamped = bounds.clamp(wanted, player.getRadius());
     if (clamped != wanted) {
         this->hitBoundary = true;
@@ -59,4 +61,7 @@ bool PlayerController::isMoving() const {
     return this->moving;
 }
 
+void PlayerController::setObstacles(const std::vector<Obstacle>& obs) {   
+    this->obstacles = obs;    
+}
 }

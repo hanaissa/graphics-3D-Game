@@ -3,6 +3,8 @@
 #include <glm/glm.hpp>
 #include "common/WorldBounds.h"
 #include "navigation/Player.h"
+#include "navigation/Collision.h" 
+#include <vector>  
 
 namespace stranger_things {
 
@@ -23,6 +25,8 @@ public:
 
     bool hitBoundaryThisFrame() const;
     bool isMoving() const;
+    
+    void setObstacles(const std::vector<Obstacle>& obs); 
 
 private:
     void applyMovement(const MovementInput& in, float dt);
@@ -32,6 +36,7 @@ private:
     bool enabled = true;
     bool hitBoundary = false;
     bool moving = false;
+    std::vector<Obstacle> obstacles;
 };
 
 }

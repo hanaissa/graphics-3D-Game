@@ -22,6 +22,7 @@ add_executable(StrangerThings
     src/scenes/Scene2.cpp
     src/navigation/Player.cpp
     src/navigation/PlayerController.cpp
+    src/navigation/Collision.cpp
     src/interactions/InteractionManager.cpp
     src/interactions/InteractiveObject.cpp
     src/camera/Camera.cpp
