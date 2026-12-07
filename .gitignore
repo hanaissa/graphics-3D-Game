@@ -4,7 +4,6 @@
 /.idea/
 *.user
 *.suo
-*.obj
 *.o
 *.exe
 *.pdb
