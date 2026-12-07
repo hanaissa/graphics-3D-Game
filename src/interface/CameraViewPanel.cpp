@@ -1,5 +1,5 @@
 #include "CameraViewPanel.h"
-#include <glad/glad.h>
+#include "../graphics/OpenGL.h"
 #include <glm/gtc/matrix_transform.hpp>
 #include <stb_image.h>
 

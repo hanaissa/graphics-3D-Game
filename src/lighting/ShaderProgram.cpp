@@ -1,6 +1,6 @@
 #include "ShaderProgram.h"
 
-#include <glad/glad.h>
+#include "../graphics/OpenGL.h"
 #include <glm/gtc/type_ptr.hpp>
 
 #include <fstream>

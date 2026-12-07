@@ -1,11 +1,8 @@
 #pragma once
-
+#include "Scene.h"
 namespace stranger_things {
-
-// TODO: Define the Scene2 interface with the owning team member.
-class Scene2 {
+class Scene2 : public Scene {
 public:
-    Scene2() = default;
+    void load() override;
 };
-
-} // namespace stranger_things
+}
