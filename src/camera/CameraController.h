@@ -1,11 +1,36 @@
 #pragma once
-
+#include "Camera.h"
+#include <optional>
 namespace stranger_things {
 
-// TODO: Define the CameraController interface with the owning team member.
-class CameraController {
-public:
-    CameraController() = default;
+
+enum class CameraMode {
+    FirstPerson,
+    ThirdPerson,
+    Top,
+    Front,
+    Side
 };
 
-} // namespace stranger_things
+class CameraController {
+public:
+    void setCameraMode(CameraMode mode );
+    CameraController(Camera& camera);
+    CameraMode getCameraMode() const;
+    void update(glm::vec3 playerPosition,glm::vec3 playerFront,glm::vec3 sceneCenter);
+    void toggleCameraMode();
+    void rotateCamera(float deltaYaw,float deltaPitch);
+    void focusOnObject(glm::vec3 objectPosition);
+    void restoreCamera();
+    glm::vec3 applyCameraShake(bool horrorMode,float elapsedTime,float frequency,float intensity);
+
+private:
+    Camera& camera;
+    CameraMode currentMode;
+    bool isFocusing = false;
+    std::optional<Camera> previousCamera;
+    CameraMode previousMode = CameraMode::ThirdPerson;
+};
+
+
+} 
