@@ -4,7 +4,9 @@
 #include <stb_image.h>
 
 namespace stranger_things {
-
+CameraViewPanel::~CameraViewPanel() {
+    cleanup();
+}
 CameraViewPanel::CameraViewPanel(CameraController& cameraController)
     : cameraController(cameraController)
 {
@@ -59,8 +61,7 @@ void CameraViewPanel::initialize() {
 
     glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &previousVAO);
     glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &previousVBO);
-    shader = std::make_unique<ShaderProgram>("shaders/ui.vert","shaders/ui.frag");
-
+    shader = std::make_unique<ShaderProgram>(std::string(PROJECT_ROOT) + "/shaders/ui.vert",std::string(PROJECT_ROOT) + "/shaders/ui.frag");
     float vertices[] = {
         -0.5f, -0.5f,
          0.5f, -0.5f,
@@ -85,35 +86,25 @@ void CameraViewPanel::initialize() {
 
     glBindVertexArray(previousVAO);
     glBindBuffer(GL_ARRAY_BUFFER, previousVBO);
-    playerTexture = loadTexture("assets/interface/camera/player.png");
-    topTexture = loadTexture("assets/interface/camera/top.png");
-    frontTexture = loadTexture("assets/interface/camera/front.png");
-    sideTexture = loadTexture("assets/interface/camera/side.png");
-}
-
-void CameraViewPanel::renderButton(int key, float x, float y, float width, float height){
-    glm::mat4 transform = glm::mat4(1.0f);
-    transform = glm::translate(transform, glm::vec3(x, y, 0.0f));
-    transform = glm::scale(transform, glm::vec3(width, height, 1.0f));
-    glm::vec3 color;
-    if (isSelected(key)){
-        color=glm::vec3(0.6f, 0.1f, 0.1f);
-    }
-    else{
-        color=glm::vec3(0.15f, 0.15f, 0.15f);
-    }
-    shader->use();
-    shader->setBool("useTexture", false);
-    shader->setMat4("transform", transform);
-    shader->setVec3("color", color);
-    glBindVertexArray(VAO);
-    glDrawArrays(GL_TRIANGLES, 0, 6);
-    glBindVertexArray(0);
+    std::string basePath = std::string(PROJECT_ROOT) + "/assets/interface/camera/";
+    playerTexture = loadTexture(basePath + "player.png");
+    topTexture = loadTexture(basePath + "top.png");
+    frontTexture = loadTexture(basePath + "front.png");
+    sideTexture = loadTexture(basePath + "side.png");
 }
 
 void CameraViewPanel::render() {
+    
     if (!shader || VAO == 0)
         return;
+
+    GLint viewport[4];
+    glGetIntegerv(GL_VIEWPORT, viewport);
+
+    if (viewport[2] <= 0 || viewport[3] <= 0)
+        return;
+
+    float aspectRatio = static_cast<float>(viewport[2]) / viewport[3];
 
     GLboolean depthEnabled = glIsEnabled(GL_DEPTH_TEST);
     GLboolean blendEnabled = glIsEnabled(GL_BLEND);
@@ -140,15 +131,41 @@ void CameraViewPanel::render() {
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-    renderButton('1', -0.7f, -0.8f, 0.4f, 0.18f);
-    renderButton('2', -0.23f, -0.8f, 0.4f, 0.18f);
-    renderButton('3',  0.23f, -0.8f, 0.4f, 0.18f);
-    renderButton('4',  0.7f, -0.8f, 0.4f, 0.18f);
+    float buttonHeight = 0.125f;
+    float buttonWidth = buttonHeight * 3.0f / aspectRatio;
+    float spacing = 0.025f;
+    // Keep all four buttons inside narrow viewports without distorting the artwork.
+    const float maxRowWidth = 1.90f;
+    if (4 * buttonWidth + 3 * spacing > maxRowWidth) {
+        float scale = (maxRowWidth - 3 * spacing) / (4 * buttonWidth);
+        buttonWidth *= scale;
+        buttonHeight *= scale;
+    }
+    float totalWidth = 4 * buttonWidth + 3 * spacing;
 
-    renderLabel(playerTexture, -0.7f, -0.8f, 0.36f, 0.16f);
-    renderLabel(topTexture, -0.23f, -0.8f, 0.36f, 0.16f);
-    renderLabel(frontTexture, 0.23f, -0.8f, 0.36f, 0.16f);
-    renderLabel(sideTexture, 0.7f, -0.8f, 0.36f, 0.16f);
+    float startX = -totalWidth / 2.0f + buttonWidth / 2.0f;
+
+    float y = -0.90f;
+
+    
+    unsigned int textures[] = {
+    playerTexture,
+    topTexture,
+    frontTexture,
+    sideTexture
+};
+
+    for (int i = 0; i < 4; i++) {
+        float x = startX + i * (buttonWidth + spacing);
+
+        // The artwork includes its own rounded background and transparent margins.
+        // Highlight the selected image without drawing an opaque quad behind it.
+        shader->use();
+        shader->setVec3("color", glm::vec3(isSelected('1' + i) ? 1.0f : 0.72f));
+        renderLabel(textures[i], x, y,
+                    buttonWidth * 0.9f,
+                    buttonHeight * 0.9f);
+    }
 
     glBindTexture(GL_TEXTURE_2D, previousTexture);
     glActiveTexture(previousActiveTexture);
@@ -208,6 +225,8 @@ unsigned int CameraViewPanel::loadTexture(const std::string& path) {
 }
 
 void CameraViewPanel::renderLabel(unsigned int texture, float x, float y,float width, float height) {
+    if (texture == 0)
+        return;
     glm::mat4 transform = glm::mat4(1.0f);
 
     transform = glm::translate(transform, glm::vec3(x, y, 0.0f));
