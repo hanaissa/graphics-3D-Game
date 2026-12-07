@@ -76,8 +76,7 @@ void CameraController::focusOnObject(glm::vec3 objectPosition) {
     if (isFocusing)
         return;
 
-    previousPosition = camera.getPosition();
-    previousTarget = camera.getTarget();
+    previousCamera = camera;
     previousMode = currentMode;
 
     isFocusing = true;
@@ -86,14 +85,15 @@ void CameraController::focusOnObject(glm::vec3 objectPosition) {
 }
 
 void CameraController::restoreCamera() {
-    if (!isFocusing)
+    if (!isFocusing || !previousCamera.has_value())
         return;
 
-    camera.setPosition(previousPosition);
-    camera.lookAtTarget(previousTarget);
+    camera = previousCamera.value();
 
     isFocusing = false;
     setCameraMode(previousMode);
+
+    previousCamera.reset();
 }
 
 glm::vec3 CameraController::applyCameraShake(bool horrorMode,float elapsedTime,float frequency,float intensity){

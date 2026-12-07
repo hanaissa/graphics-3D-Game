@@ -1,5 +1,6 @@
 #pragma once
 #include "Camera.h"
+#include <optional>
 namespace stranger_things {
 
 
@@ -27,8 +28,7 @@ private:
     Camera& camera;
     CameraMode currentMode;
     bool isFocusing = false;
-    glm::vec3 previousPosition{0.0f};
-    glm::vec3 previousTarget{0.0f};
+    std::optional<Camera> previousCamera;
     CameraMode previousMode = CameraMode::ThirdPerson;
 };
 
