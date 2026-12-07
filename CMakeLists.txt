@@ -30,11 +30,13 @@ add_executable(StrangerThings
     src/lighting/ShaderProgram.cpp
     src/lighting/LightingManager.cpp
     src/effects/UpsideDownController.cpp
+    src/common/stb_image.cpp
 )
 target_compile_features(StrangerThings PRIVATE cxx_std_17)
 set_target_properties(StrangerThings PROPERTIES CXX_EXTENSIONS OFF)
 target_include_directories(StrangerThings PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_include_directories(StrangerThings SYSTEM PRIVATE "${GLM_INCLUDE_DIR}")
+target_include_directories(StrangerThings SYSTEM PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/external/stb")
 if(MSVC)
     target_compile_options(StrangerThings PRIVATE /W4)
 else()

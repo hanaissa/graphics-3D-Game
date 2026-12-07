@@ -1,0 +1,76 @@
+PASS first selection key 1
+PASS first selection key 2
+PASS first selection key 3
+PASS first selection key 4
+PASS first unknown key not selected
+PASS first input 1
+PASS first input 2
+PASS first input 3
+PASS first input 4
+PASS first unknown input ignored
+PASS first focused input blocked 1
+PASS first focused input blocked 2
+PASS first focused input blocked 3
+PASS first focused input blocked 4
+PASS first mode restored
+PASS third selection key 1
+PASS third selection key 2
+PASS third selection key 3
+PASS third selection key 4
+PASS third unknown key not selected
+PASS third input 1
+PASS third input 2
+PASS third input 3
+PASS third input 4
+PASS third unknown input ignored
+PASS third focused input blocked 1
+PASS third focused input blocked 2
+PASS third focused input blocked 3
+PASS third focused input blocked 4
+PASS third mode restored
+PASS top selection key 1
+PASS top selection key 2
+PASS top selection key 3
+PASS top selection key 4
+PASS top unknown key not selected
+PASS top input 1
+PASS top input 2
+PASS top input 3
+PASS top input 4
+PASS top unknown input ignored
+PASS top focused input blocked 1
+PASS top focused input blocked 2
+PASS top focused input blocked 3
+PASS top focused input blocked 4
+PASS top mode restored
+PASS front selection key 1
+PASS front selection key 2
+PASS front selection key 3
+PASS front selection key 4
+PASS front unknown key not selected
+PASS front input 1
+PASS front input 2
+PASS front input 3
+PASS front input 4
+PASS front unknown input ignored
+PASS front focused input blocked 1
+PASS front focused input blocked 2
+PASS front focused input blocked 3
+PASS front focused input blocked 4
+PASS front mode restored
+PASS side selection key 1
+PASS side selection key 2
+PASS side selection key 3
+PASS side selection key 4
+PASS side unknown key not selected
+PASS side input 1
+PASS side input 2
+PASS side input 3
+PASS side input 4
+PASS side unknown input ignored
+PASS side focused input blocked 1
+PASS side focused input blocked 2
+PASS side focused input blocked 3
+PASS side focused input blocked 4
+PASS side mode restored
+TOTAL passed=75 failed=0

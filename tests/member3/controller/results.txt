@@ -116,6 +116,236 @@ PASS stability no drift or unexpected rotation including restoration
 PASS top restore preserves subsequent first-person rotation (hidden yaw)
 TOP_ROTATION matrix_delta=0 up_delta=0
 PASS custom orientation restore up
+PASS projection first aspect=1.600000 finite
+PASS projection first aspect=1.600000 preserves pixel aspect
+PASS projection first aspect=1.600000 45-degree perspective
+PASS projection first aspect=1.600000 near=.1 far=100 endpoints
+PASS projection first aspect=1.600000 rejects outside clipping planes
+PASS projection first aspect=1.600000 focus perspective
+PASS projection first aspect=1.600000 focused target centered and visible
+PASS projection first aspect=1.600000 focus projection stable under blocked changes
+PASS projection first aspect=1.600000 restores projection and view
+PASS projection first aspect=1.000000 finite
+PASS projection first aspect=1.000000 preserves pixel aspect
+PASS projection first aspect=1.000000 45-degree perspective
+PASS projection first aspect=1.000000 near=.1 far=100 endpoints
+PASS projection first aspect=1.000000 rejects outside clipping planes
+PASS projection first aspect=1.000000 focus perspective
+PASS projection first aspect=1.000000 focused target centered and visible
+PASS projection first aspect=1.000000 focus projection stable under blocked changes
+PASS projection first aspect=1.000000 restores projection and view
+PASS projection first aspect=0.625000 finite
+PASS projection first aspect=0.625000 preserves pixel aspect
+PASS projection first aspect=0.625000 45-degree perspective
+PASS projection first aspect=0.625000 near=.1 far=100 endpoints
+PASS projection first aspect=0.625000 rejects outside clipping planes
+PASS projection first aspect=0.625000 focus perspective
+PASS projection first aspect=0.625000 focused target centered and visible
+PASS projection first aspect=0.625000 focus projection stable under blocked changes
+PASS projection first aspect=0.625000 restores projection and view
+PASS projection third aspect=1.600000 finite
+PASS projection third aspect=1.600000 preserves pixel aspect
+PASS projection third aspect=1.600000 45-degree perspective
+PASS projection third aspect=1.600000 near=.1 far=100 endpoints
+PASS projection third aspect=1.600000 rejects outside clipping planes
+PASS projection third aspect=1.600000 focus perspective
+PASS projection third aspect=1.600000 focused target centered and visible
+PASS projection third aspect=1.600000 focus projection stable under blocked changes
+PASS projection third aspect=1.600000 restores projection and view
+PASS projection third aspect=1.000000 finite
+PASS projection third aspect=1.000000 preserves pixel aspect
+PASS projection third aspect=1.000000 45-degree perspective
+PASS projection third aspect=1.000000 near=.1 far=100 endpoints
+PASS projection third aspect=1.000000 rejects outside clipping planes
+PASS projection third aspect=1.000000 focus perspective
+PASS projection third aspect=1.000000 focused target centered and visible
+PASS projection third aspect=1.000000 focus projection stable under blocked changes
+PASS projection third aspect=1.000000 restores projection and view
+PASS projection third aspect=0.625000 finite
+PASS projection third aspect=0.625000 preserves pixel aspect
+PASS projection third aspect=0.625000 45-degree perspective
+PASS projection third aspect=0.625000 near=.1 far=100 endpoints
+PASS projection third aspect=0.625000 rejects outside clipping planes
+PASS projection third aspect=0.625000 focus perspective
+PASS projection third aspect=0.625000 focused target centered and visible
+PASS projection third aspect=0.625000 focus projection stable under blocked changes
+PASS projection third aspect=0.625000 restores projection and view
+PASS projection top aspect=1.600000 finite
+PASS projection top aspect=1.600000 preserves pixel aspect
+PASS projection top aspect=1.600000 orthographic
+PASS projection top aspect=1.600000 all 8 scene corners size=24.000000,3.000000,24.000000
+PASS projection top aspect=1.600000 10 percent framing margin
+PASS projection top aspect=1.600000 all 8 scene corners size=6.000000,10.000000,4.000000
+PASS projection top aspect=1.600000 10 percent framing margin
+PASS projection top aspect=1.600000 all 8 scene corners size=4.000000,2.000000,28.000000
+PASS projection top aspect=1.600000 10 percent framing margin
+PASS projection top aspect=1.600000 near=.1 far=100 endpoints
+PASS projection top aspect=1.600000 rejects outside clipping planes
+PASS projection top aspect=1.600000 focus perspective
+PASS projection top aspect=1.600000 focused target centered and visible
+PASS projection top aspect=1.600000 focus projection stable under blocked changes
+PASS projection top aspect=1.600000 restores projection and view
+PASS projection top aspect=1.000000 finite
+PASS projection top aspect=1.000000 preserves pixel aspect
+PASS projection top aspect=1.000000 orthographic
+PASS projection top aspect=1.000000 all 8 scene corners size=24.000000,3.000000,24.000000
+PASS projection top aspect=1.000000 10 percent framing margin
+PASS projection top aspect=1.000000 all 8 scene corners size=6.000000,10.000000,4.000000
+PASS projection top aspect=1.000000 10 percent framing margin
+PASS projection top aspect=1.000000 all 8 scene corners size=4.000000,2.000000,28.000000
+PASS projection top aspect=1.000000 10 percent framing margin
+PASS projection top aspect=1.000000 near=.1 far=100 endpoints
+PASS projection top aspect=1.000000 rejects outside clipping planes
+PASS projection top aspect=1.000000 focus perspective
+PASS projection top aspect=1.000000 focused target centered and visible
+PASS projection top aspect=1.000000 focus projection stable under blocked changes
+PASS projection top aspect=1.000000 restores projection and view
+PASS projection top aspect=0.625000 finite
+PASS projection top aspect=0.625000 preserves pixel aspect
+PASS projection top aspect=0.625000 orthographic
+PASS projection top aspect=0.625000 all 8 scene corners size=24.000000,3.000000,24.000000
+PASS projection top aspect=0.625000 10 percent framing margin
+PASS projection top aspect=0.625000 all 8 scene corners size=6.000000,10.000000,4.000000
+PASS projection top aspect=0.625000 10 percent framing margin
+PASS projection top aspect=0.625000 all 8 scene corners size=4.000000,2.000000,28.000000
+PASS projection top aspect=0.625000 10 percent framing margin
+PASS projection top aspect=0.625000 near=.1 far=100 endpoints
+PASS projection top aspect=0.625000 rejects outside clipping planes
+PASS projection top aspect=0.625000 focus perspective
+PASS projection top aspect=0.625000 focused target centered and visible
+PASS projection top aspect=0.625000 focus projection stable under blocked changes
+PASS projection top aspect=0.625000 restores projection and view
+PASS projection front aspect=1.600000 finite
+PASS projection front aspect=1.600000 preserves pixel aspect
+PASS projection front aspect=1.600000 orthographic
+PASS projection front aspect=1.600000 all 8 scene corners size=24.000000,3.000000,24.000000
+PASS projection front aspect=1.600000 10 percent framing margin
+PASS projection front aspect=1.600000 all 8 scene corners size=6.000000,10.000000,4.000000
+PASS projection front aspect=1.600000 10 percent framing margin
+PASS projection front aspect=1.600000 all 8 scene corners size=4.000000,2.000000,28.000000
+PASS projection front aspect=1.600000 10 percent framing margin
+PASS projection front aspect=1.600000 near=.1 far=100 endpoints
+PASS projection front aspect=1.600000 rejects outside clipping planes
+PASS projection front aspect=1.600000 focus perspective
+PASS projection front aspect=1.600000 focused target centered and visible
+PASS projection front aspect=1.600000 focus projection stable under blocked changes
+PASS projection front aspect=1.600000 restores projection and view
+PASS projection front aspect=1.000000 finite
+PASS projection front aspect=1.000000 preserves pixel aspect
+PASS projection front aspect=1.000000 orthographic
+PASS projection front aspect=1.000000 all 8 scene corners size=24.000000,3.000000,24.000000
+PASS projection front aspect=1.000000 10 percent framing margin
+PASS projection front aspect=1.000000 all 8 scene corners size=6.000000,10.000000,4.000000
+PASS projection front aspect=1.000000 10 percent framing margin
+PASS projection front aspect=1.000000 all 8 scene corners size=4.000000,2.000000,28.000000
+PASS projection front aspect=1.000000 10 percent framing margin
+PASS projection front aspect=1.000000 near=.1 far=100 endpoints
+PASS projection front aspect=1.000000 rejects outside clipping planes
+PASS projection front aspect=1.000000 focus perspective
+PASS projection front aspect=1.000000 focused target centered and visible
+PASS projection front aspect=1.000000 focus projection stable under blocked changes
+PASS projection front aspect=1.000000 restores projection and view
+PASS projection front aspect=0.625000 finite
+PASS projection front aspect=0.625000 preserves pixel aspect
+PASS projection front aspect=0.625000 orthographic
+PASS projection front aspect=0.625000 all 8 scene corners size=24.000000,3.000000,24.000000
+PASS projection front aspect=0.625000 10 percent framing margin
+PASS projection front aspect=0.625000 all 8 scene corners size=6.000000,10.000000,4.000000
+PASS projection front aspect=0.625000 10 percent framing margin
+PASS projection front aspect=0.625000 all 8 scene corners size=4.000000,2.000000,28.000000
+PASS projection front aspect=0.625000 10 percent framing margin
+PASS projection front aspect=0.625000 near=.1 far=100 endpoints
+PASS projection front aspect=0.625000 rejects outside clipping planes
+PASS projection front aspect=0.625000 focus perspective
+PASS projection front aspect=0.625000 focused target centered and visible
+PASS projection front aspect=0.625000 focus projection stable under blocked changes
+PASS projection front aspect=0.625000 restores projection and view
+PASS projection side aspect=1.600000 finite
+PASS projection side aspect=1.600000 preserves pixel aspect
+PASS projection side aspect=1.600000 orthographic
+PASS projection side aspect=1.600000 all 8 scene corners size=24.000000,3.000000,24.000000
+PASS projection side aspect=1.600000 10 percent framing margin
+PASS projection side aspect=1.600000 all 8 scene corners size=6.000000,10.000000,4.000000
+PASS projection side aspect=1.600000 10 percent framing margin
+PASS projection side aspect=1.600000 all 8 scene corners size=4.000000,2.000000,28.000000
+PASS projection side aspect=1.600000 10 percent framing margin
+PASS projection side aspect=1.600000 near=.1 far=100 endpoints
+PASS projection side aspect=1.600000 rejects outside clipping planes
+PASS projection side aspect=1.600000 focus perspective
+PASS projection side aspect=1.600000 focused target centered and visible
+PASS projection side aspect=1.600000 focus projection stable under blocked changes
+PASS projection side aspect=1.600000 restores projection and view
+PASS projection side aspect=1.000000 finite
+PASS projection side aspect=1.000000 preserves pixel aspect
+PASS projection side aspect=1.000000 orthographic
+PASS projection side aspect=1.000000 all 8 scene corners size=24.000000,3.000000,24.000000
+PASS projection side aspect=1.000000 10 percent framing margin
+PASS projection side aspect=1.000000 all 8 scene corners size=6.000000,10.000000,4.000000
+PASS projection side aspect=1.000000 10 percent framing margin
+PASS projection side aspect=1.000000 all 8 scene corners size=4.000000,2.000000,28.000000
+PASS projection side aspect=1.000000 10 percent framing margin
+PASS projection side aspect=1.000000 near=.1 far=100 endpoints
+PASS projection side aspect=1.000000 rejects outside clipping planes
+PASS projection side aspect=1.000000 focus perspective
+PASS projection side aspect=1.000000 focused target centered and visible
+PASS projection side aspect=1.000000 focus projection stable under blocked changes
+PASS projection side aspect=1.000000 restores projection and view
+PASS projection side aspect=0.625000 finite
+PASS projection side aspect=0.625000 preserves pixel aspect
+PASS projection side aspect=0.625000 orthographic
+PASS projection side aspect=0.625000 all 8 scene corners size=24.000000,3.000000,24.000000
+PASS projection side aspect=0.625000 10 percent framing margin
+PASS projection side aspect=0.625000 all 8 scene corners size=6.000000,10.000000,4.000000
+PASS projection side aspect=0.625000 10 percent framing margin
+PASS projection side aspect=0.625000 all 8 scene corners size=4.000000,2.000000,28.000000
+PASS projection side aspect=0.625000 10 percent framing margin
+PASS projection side aspect=0.625000 near=.1 far=100 endpoints
+PASS projection side aspect=0.625000 rejects outside clipping planes
+PASS projection side aspect=0.625000 focus perspective
+PASS projection side aspect=0.625000 focused target centered and visible
+PASS projection side aspect=0.625000 focus projection stable under blocked changes
+PASS projection side aspect=0.625000 restores projection and view
+PASS invalid_argument first aspect=0.000000
+PASS invalid_argument first aspect=-1.000000
+PASS invalid_argument first aspect=nan
+PASS invalid_argument first aspect=inf
+PASS perspective ignores scene size first size=0.000000
+PASS perspective ignores scene size first size=-24.000000
+PASS perspective ignores scene size first size=nan
+PASS perspective ignores scene size first size=inf
+PASS invalid_argument third aspect=0.000000
+PASS invalid_argument third aspect=-1.000000
+PASS invalid_argument third aspect=nan
+PASS invalid_argument third aspect=inf
+PASS perspective ignores scene size third size=0.000000
+PASS perspective ignores scene size third size=-24.000000
+PASS perspective ignores scene size third size=nan
+PASS perspective ignores scene size third size=inf
+PASS invalid_argument top aspect=0.000000
+PASS invalid_argument top aspect=-1.000000
+PASS invalid_argument top aspect=nan
+PASS invalid_argument top aspect=inf
+PASS invalid_argument top size=0.000000
+PASS invalid_argument top size=-24.000000
+PASS invalid_argument top size=nan
+PASS invalid_argument top size=inf
+PASS invalid_argument front aspect=0.000000
+PASS invalid_argument front aspect=-1.000000
+PASS invalid_argument front aspect=nan
+PASS invalid_argument front aspect=inf
+PASS invalid_argument front size=0.000000
+PASS invalid_argument front size=-24.000000
+PASS invalid_argument front size=nan
+PASS invalid_argument front size=inf
+PASS invalid_argument side aspect=0.000000
+PASS invalid_argument side aspect=-1.000000
+PASS invalid_argument side aspect=nan
+PASS invalid_argument side aspect=inf
+PASS invalid_argument side size=0.000000
+PASS invalid_argument side size=-24.000000
+PASS invalid_argument side size=nan
+PASS invalid_argument side size=inf
+PROJECTION_TOTAL passed=229 failed=0
 GL 3.3.0 - Build 32.0.101.7088 / Intel(R) Iris(R) Xe Graphics
 PASS first screenshot identical after restore
 PASS first visual matrix identical after restore
@@ -127,14 +357,20 @@ PASS front screenshot identical after restore
 PASS front visual matrix identical after restore
 PASS side screenshot identical after restore
 PASS side visual matrix identical after restore
-FRAMING top 960x600 corners 0/8 (60-degree perspective, scene bounds +/-12, y=0..3)
-FRAMING front 960x600 corners 4/8 (60-degree perspective, scene bounds +/-12, y=0..3)
-FRAMING side 960x600 corners 4/8 (60-degree perspective, scene bounds +/-12, y=0..3)
-FRAMING top 600x960 corners 0/8 (60-degree perspective, scene bounds +/-12, y=0..3)
-FRAMING front 600x960 corners 0/8 (60-degree perspective, scene bounds +/-12, y=0..3)
-FRAMING side 600x960 corners 0/8 (60-degree perspective, scene bounds +/-12, y=0..3)
-FRAMING top 1200x400 corners 0/8 (60-degree perspective, scene bounds +/-12, y=0..3)
-FRAMING front 1200x400 corners 4/8 (60-degree perspective, scene bounds +/-12, y=0..3)
-FRAMING side 1200x400 corners 4/8 (60-degree perspective, scene bounds +/-12, y=0..3)
+FRAMING first 960x600 corners 2/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING third 960x600 corners 4/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING top 960x600 corners 8/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING front 960x600 corners 8/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING side 960x600 corners 8/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING first 600x600 corners 0/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING third 600x600 corners 0/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING top 600x600 corners 8/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING front 600x600 corners 8/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING side 600x600 corners 8/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING first 600x960 corners 0/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING third 600x960 corners 0/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING top 600x960 corners 8/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING front 600x960 corners 8/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING side 600x960 corners 8/8 (controller projection, scene bounds +/-12, y=0..3)
 PASS 3000 OpenGL frames no errors
-TOTAL passed=128 failed=0
+TOTAL passed=357 failed=0
