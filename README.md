@@ -22,6 +22,16 @@ cmake -S . -B build
 cmake --build build --config Debug
 ```
 
+
+heba's 
+configure 
+cmake -S . -B build -DGLM_INCLUDE_DIR=/opt/homebrew/include
+
+build 
+cmake --build build
+
+run 
+./build/StrangerThings
 Run `build/StrangerThings.exe` (Ninja), or `build/Debug/StrangerThings.exe`
 (Visual Studio). The game opens fullscreen. Add `--windowed` for a window.
 Asset and shader paths are based on the configured project directory, so the

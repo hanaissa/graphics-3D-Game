@@ -3,6 +3,8 @@
 #include <assimp/scene.h>
 #include <string>
 #include <vector>
+#include <functional>
+#include <string_view>
 
 namespace stranger_things {
 class ShaderProgram;
@@ -18,7 +20,8 @@ public:
     ~Model3D();
     Model3D(const Model3D&) = delete;
     Model3D& operator=(const Model3D&) = delete;
-    void Draw(const ShaderProgram& shader) const;
+    using EmissionProvider = std::function<MaterialEmission(std::string_view)>;
+    void Draw(const ShaderProgram& shader, const EmissionProvider& emission = {}) const;
 
 private:
     std::string directory;

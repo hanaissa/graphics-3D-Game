@@ -5,6 +5,7 @@
 #include "../lighting/LightingManager.h"
 #include "Environment.h"
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace stranger_things {
@@ -22,7 +23,14 @@ public:
 
     virtual ~Scene() = default;
     virtual void load() = 0;
-    void update(const FrameTime& time);
+    virtual void update(const FrameTime& time);
+    // View-dependent lights are updated after the final camera pose is known.
+    void updateLighting(const FrameTime& time, bool horror, glm::vec3 eye, glm::vec3 direction);
+    LightingManager& lighting() { return lighting_; }
+    const LightingManager& lighting() const { return lighting_; }
+    const LightingManager& normalLighting() const { return normalLighting_; }
+    glm::mat4 objectModelMatrix(const WorldObject& object, const FrameTime& time, bool horror) const;
+    virtual void onLeave() {}
     void draw(const ShaderProgram& shader, const Environment& environment,
               const FrameTime& time, bool horror, glm::vec3 eye) const;
     int findInteractiveObject(glm::vec3 eye, glm::vec3 direction) const;
@@ -34,5 +42,14 @@ public:
                    glm::vec3 position, float height, bool interactive = false,
                    ObjectAnimation animation = ObjectAnimation::Rock,
                    float yaw = 0.0f, bool horrorAnimated = true, float importRotationX = 0.0f);
+protected:
+    LightingManager lighting_;
+    LightingManager normalLighting_;
+    void saveNormalLighting() { normalLighting_ = lighting_; horrorPreview_ = false; }
+    std::size_t reservePointLight(const Light& light);
+    virtual void updateDynamicLights(const FrameTime&, bool, glm::vec3, glm::vec3) {}
+    virtual MaterialEmission materialEmission(const WorldObject&, std::string_view) const { return {}; }
+private:
+    bool horrorPreview_ = false;
 };
 }

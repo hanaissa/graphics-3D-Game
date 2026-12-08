@@ -52,41 +52,56 @@ void Scene::update(const FrameTime& time)
     }
 }
 
+std::size_t Scene::reservePointLight(const Light& light)
+{
+    const auto slot = lighting_.pointLightCount();
+    if (!lighting_.addPointLight(light)) throw std::runtime_error("Scene point-light budget exceeded");
+    return slot;
+}
+
+void Scene::updateLighting(const FrameTime& time, bool horror, glm::vec3 eye, glm::vec3 direction)
+{
+    // Preserve the existing H preview without compounding baseline colors/intensity.
+    if (horror != horrorPreview_) {
+        lighting_ = normalLighting_;
+        horrorPreview_ = horror;
+    }
+    if (horror) {
+        Light sun = normalLighting_.directionalLight();
+        sun.ambient = {0.10f,0.025f,0.035f};
+        sun.diffuse = {0.42f,0.06f,0.08f};
+        lighting_.setDirectionalLight(sun);
+        if (normalLighting_.pointLightCount() > 0) {
+            Light bulb = normalLighting_.pointLight(0);
+            bulb.diffuse = {1.0f,0.05f,0.02f};
+            bulb.intensity *= 0.5f + 0.5f * std::sin(time.elapsedTime * 17.0f);
+            lighting_.updatePointLight(0, bulb);
+        }
+    }
+    updateDynamicLights(time, horror, eye, direction);
+}
+
+glm::mat4 Scene::objectModelMatrix(const WorldObject& object, const FrameTime& time, bool horror) const
+{
+    Transform transform = object.transform;
+    if (horror && object.horrorAnimated) {
+        transform.position.y += 0.12f * (1.0f + std::sin(time.elapsedTime * 3.0f));
+        transform.rotation.z += 4.0f * std::sin(time.elapsedTime * 11.0f);
+    }
+    return glm::translate(transform.getModelMatrix(), object.modelOffset);
+}
+
 void Scene::draw(const ShaderProgram& shader, const Environment& environment,
                  const FrameTime& time, bool horror, glm::vec3 eye) const
 {
-    LightingManager lighting;
-    Light sun;
-    sun.type = LightType::Directional;
-    sun.direction = {-0.3f,-1.0f,-0.4f};
-    sun.ambient = outdoor ? glm::vec3(0.20f,0.23f,0.29f) : glm::vec3(0.30f,0.25f,0.19f);
-    sun.diffuse = outdoor ? glm::vec3(0.45f,0.50f,0.65f) : glm::vec3(0.65f,0.55f,0.40f);
-    if (horror) {
-        sun.ambient = {0.10f,0.025f,0.035f};
-        sun.diffuse = {0.42f,0.06f,0.08f};
-    }
-    lighting.setDirectionalLight(sun);
-    Light bulb;
-    bulb.position = {-2.0f,2.5f,-1.0f};
-    bulb.diffuse = horror ? glm::vec3(1.0f,0.05f,0.02f) : glm::vec3(1.0f,0.75f,0.40f);
-    bulb.intensity = horror ? 0.5f + 0.5f * std::sin(time.elapsedTime * 17.0f) : 1.0f;
-    lighting.addPointLight(bulb);
-    lighting.upload(shader);
+    lighting_.upload(shader);
     shader.setVec3("viewPos", eye);
     shader.setBool("textureOnly", false);
     environment.draw(shader, bounds, outdoor);
     for (const WorldObject& object : objects) {
-        if (!object.visible || !object.model)
-            continue;
-        Transform transform = object.transform;
-        if (horror && object.horrorAnimated) {
-            transform.position.y += 0.12f * (1.0f + std::sin(time.elapsedTime * 3.0f));
-            transform.rotation.z += 4.0f * std::sin(time.elapsedTime * 11.0f);
-        }
-        glm::mat4 model = transform.getModelMatrix();
-        model = glm::translate(model, object.modelOffset);
-        shader.setMat4("model", model);
-        object.model->Draw(shader);
+        if (!object.visible || !object.model) continue;
+        shader.setMat4("model", objectModelMatrix(object, time, horror));
+        object.model->Draw(shader, [&](std::string_view material) { return materialEmission(object, material); });
     }
 }
 

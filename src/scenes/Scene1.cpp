@@ -3,6 +3,8 @@
 namespace stranger_things {
 void Scene1::load()
 {
+    objects.clear();
+    lighting_ = LightingManager{};
     name = "Byers living room";
     bounds = {-3.6f,3.6f,-3.8f,3.8f};
     spawnPosition = {-2.6f,0.0f,3.1f};
@@ -30,6 +32,7 @@ void Scene1::load()
               {-1.65f,0.0f,0.85f}, 0.453f);
     addObject("Wooden bookshelf", PROJECT_ROOT "/assets/scene1/member4/wooden_bookshelf/Wooden_Bookshelf.obj",
               {3.05f,0.0f,2.15f}, 1.67f, false, ObjectAnimation::Rock, -90.0f);
+    alphabetObject_ = objects.size();
     addObject("Alphabet wall", PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Byers_Alphabet_Lights.obj",
               {0.0f,0.0f,-3.64f}, 2.62f, false, ObjectAnimation::Rock, 0.0f, false);
     // Both light assets share an origin. Undo the ceiling model's bounds centering
@@ -38,5 +41,74 @@ void Scene1::load()
               {-0.005f,2.1523f,-2.738f}, 0.470555f, false, ObjectAnimation::Rock, 0.0f, false);
     addObject("Eleven", PROJECT_ROOT "/assets/characters/eleven/dead_by_daylight_-_eleven.glb",
               {1.8f,0.0f,1.55f}, 1.6f, false, ObjectAnimation::Rock, 0.0f, true, 90.0f);
+    // Moonlight fills the room; retain Member 1's useful overhead warm placement.
+    Light moon;
+    moon.type = LightType::Directional;
+    moon.direction = {-0.3f,-1.0f,-0.4f};
+    moon.ambient = {0.075f,0.095f,0.15f};
+    moon.diffuse = {0.20f,0.28f,0.46f};
+    lighting_.setDirectionalLight(moon);
+    Light warm;
+    warm.position = {-2.0f,2.5f,-1.0f};
+    warm.ambient = {0.035f,0.018f,0.006f};
+    warm.diffuse = {1.0f,0.64f,0.28f};
+    warm.intensity = 1.25f;
+    warm.linear = 0.18f; warm.quadratic = 0.10f;
+    reservePointLight(warm);
+    // Lamp shade height measured from the fitted 1.295m lamp/table asset.
+    warm.position = {-2.35f,1.15f,-2.65f};
+    warm.intensity = 0.85f;
+    reservePointLight(warm);
+    Light ceiling;
+    ceiling.type = LightType::Spot;
+    ceiling.position = {0.0f,2.85f,0.0f};
+    ceiling.direction = {0.0f,-1.0f,-0.35f};
+    ceiling.ambient = {0.005f,0.005f,0.007f};
+    ceiling.diffuse = {0.65f,0.72f,0.9f};
+    ceiling.intensity = 1.3f;
+    ceiling.linear = 0.14f; ceiling.quadratic = 0.07f;
+    ceiling.innerAngleDegrees = 28.0f; ceiling.outerAngleDegrees = 43.0f;
+    lighting_.setSpotLight(ceiling);
+    Light reserved; reserved.enabled = false;
+    alphabetPoint_ = reservePointLight(reserved);
+    supernaturalPoint_ = reservePointLight(reserved);
+    alphabet_ = std::make_unique<AlphabetLightController>(
+        PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Bulb_Map.json", 2.5f);
+    saveNormalLighting();
+}
+
+void Scene1::update(const FrameTime& time)
+{
+    Scene::update(time);
+    alphabet_->update(time.deltaTime);
+}
+
+void Scene1::onLeave()
+{
+    alphabet_->stop();
+    Light off; off.enabled = false;
+    lighting_.updatePointLight(alphabetPoint_, off);
+}
+
+void Scene1::updateDynamicLights(const FrameTime& time, bool horror, glm::vec3, glm::vec3)
+{
+    const auto& wall = objects.at(alphabetObject_);
+    auto active = alphabet_->activePointLight(objectModelMatrix(wall, time, horror));
+    Light point;
+    point.enabled = active.has_value() && wall.visible;
+    if (point.enabled) {
+        point = *active;
+        // Short local spill on the wallpaper, independent from lens emission.
+        point.intensity = 3.5f;
+        point.linear = 1.6f; point.quadratic = 6.0f;
+    }
+    lighting_.updatePointLight(alphabetPoint_, point);
+}
+
+MaterialEmission Scene1::materialEmission(const WorldObject& object, std::string_view material) const
+{
+    if (&object != &objects.at(alphabetObject_)) return {};
+    const auto value = alphabet_->emissionFor(material);
+    return {value.color, value.intensity};
 }
 }

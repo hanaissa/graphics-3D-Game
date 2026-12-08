@@ -207,3 +207,199 @@ int runMember1SmokeTest()
     return 0;
 }
 }
+
+
+namespace stranger_things {
+int runProductionLightingAudit()
+{
+    ShaderProgram shader(PROJECT_ROOT "/shaders/world.vert", PROJECT_ROOT "/shaders/world.frag");
+    SceneManager scenes;
+    scenes.load();
+    Environment environment;
+    Renderer renderer;
+    FrameTime time(0);
+    constexpr int width = 1280, height = 720;
+    glViewport(0,0,width,height);
+    glPixelStorei(GL_PACK_ALIGNMENT,1);
+    const auto evidence = std::filesystem::current_path() / "lighting-evidence";
+    std::filesystem::create_directories(evidence);
+    Camera camera({0,2,3},-90,-12);
+    const auto difference = [](const auto& a, const auto& b) {
+        double value = 0;
+        for (std::size_t i=0; i<a.size(); ++i) value += std::abs(int(a[i])-int(b[i]));
+        return value / a.size();
+    };
+    const auto capture = [&](Scene& scene, const std::string& name) {
+        renderer.clear(scene.backgroundColor);
+        renderer.draw(scene,shader,environment,time,false,camera.getViewMatrix(),
+            camera.getPerspectiveMatrix(45,float(width)/height,0.1f,100),camera.getPosition());
+        glFinish();
+        require(glGetError() == GL_NO_ERROR, "Production lighting GL error");
+        std::vector<unsigned char> pixels(width*height*3);
+        glReadPixels(0,0,width,height,GL_RGB,GL_UNSIGNED_BYTE,pixels.data());
+        if (!name.empty()) saveBitmap(evidence / (name+".bmp"),pixels,width,height);
+        return pixels;
+    };
+    const auto disable = [](LightingManager& manager) {
+        Light off; off.enabled = false;
+        manager.setDirectionalLight(off); manager.setSpotLight(off);
+        for (std::size_t i=0; i<manager.pointLightCount(); ++i) manager.updatePointLight(i,off);
+    };
+    for (int index=0; index<2; ++index) {
+        scenes.switchScene(index);
+        Scene& scene = scenes.getActiveScene();
+        camera = Camera(scene.spawnPosition+glm::vec3(0,1.7f,0),scene.spawnYaw,-12);
+        const auto baseline = scene.lighting();
+        const auto count = baseline.pointLightCount();
+        require(count == (index == 0 ? 4u : 3u), "Unexpected reserved point count");
+        require(baseline.directionalLight().enabled && baseline.spotLight().enabled,
+                "Missing scene light types");
+        auto normal = capture(scene,"scene"+std::to_string(index+1)+"_normal");
+        disable(scene.lighting());
+        const auto dark = capture(scene,"");
+        scene.lighting().setDirectionalLight(baseline.directionalLight());
+        require(difference(capture(scene,"scene"+std::to_string(index+1)+"_directional"),dark) > .05,
+                "Directional light has no visible scene contribution");
+        disable(scene.lighting());
+        scene.lighting().updatePointLight(0,baseline.pointLight(0));
+        require(difference(capture(scene,"scene"+std::to_string(index+1)+"_point"),dark) > .05,
+                "Environmental point has no visible scene contribution");
+        Light changed = baseline.pointLight(0);
+        changed.diffuse = {0.1f,1.0f,0.2f}; changed.intensity *= 0.2f;
+        const auto original = capture(scene,"");
+        scene.lighting().updatePointLight(0,changed);
+        require(difference(capture(scene,"scene"+std::to_string(index+1)+"_dynamic_point"),original) > .01,
+                "Dynamic color/intensity did not reach production framebuffer");
+        disable(scene.lighting());
+        scene.lighting().setSpotLight(baseline.spotLight());
+        require(difference(capture(scene,"scene"+std::to_string(index+1)+"_spot"),dark) > .05,
+                "Spotlight has no visible scene contribution");
+        if (index == 1) {
+            const auto expected = camera.getNormalizedDirection();
+            require(glm::distance(scene.lighting().spotLight().position,camera.getPosition())<.0001f &&
+                    glm::distance(scene.lighting().spotLight().direction,expected)<.0001f,
+                    "Flashlight does not follow final camera");
+        }
+        scene.lighting() = baseline;
+        time.deltaTime = 1.0f/60;
+        for (int frame=0; frame<120; ++frame) {
+            scene.update(time);
+            scene.updateLighting(time,false,camera.getPosition(),camera.getNormalizedDirection());
+        }
+        require(scene.lighting().pointLightCount() == count, "Persistent updates appended duplicate lights");
+        require(difference(capture(scene,""),normal)==0, "Normal frame drifted across persistent updates");
+        std::cout << "PASS scene " << index+1 << ": all three types, dynamic changes, stable slots and textures rendered\n";
+    }
+    scenes.switchScene(0);
+    auto& room = dynamic_cast<Scene1&>(scenes.getActiveScene());
+    auto& alphabet = room.alphabet();
+    const auto baseline = room.lighting();
+    const auto slot = room.alphabetPointSlot();
+    const auto wallIndex = room.alphabetObjectIndex();
+    auto& wall = room.objects.at(wallIndex);
+    camera = Camera({0,1.6f,2.8f},-90,0);
+    // Test every lens without furniture occlusion; restore visibility for game captures.
+    std::vector<bool> visibility;
+    for (auto& object : room.objects) { visibility.push_back(object.visible); object.visible = &object == &wall; }
+    disable(room.lighting());
+    alphabet.stop();
+    const auto wallOff = capture(room,"");
+    for (char letter='A'; letter<='Z'; ++letter) {
+        const auto& bulb = alphabet.bulbs()[letter-'A'];
+        require(std::count_if(wall.model->meshes.begin(),wall.model->meshes.end(),
+            [&](const Mesh& mesh){return mesh.materialName==bulb.material;})==1,
+            "Production importer lost a lens material name");
+        alphabet.activateLetter(letter);
+        require(difference(capture(room,letter=='M'?"alphabet_M_wall_spill":""),wallOff)>.001,
+                "Selected production bulb did not change pixels");
+        require(room.lighting().pointLightCount()==4 && room.lighting().pointLight(slot).enabled,
+                "Alphabet reserved slot missing or duplicated");
+        if (letter=='M') {
+            const auto lit = capture(room,"");
+            const auto clip = camera.getPerspectiveMatrix(45,float(width)/height,.1f,100) *
+                camera.getViewMatrix() * glm::vec4(room.lighting().pointLight(slot).position,1);
+            const glm::vec2 center = (glm::vec2(clip)/clip.w*.5f+.5f)*glm::vec2(width,height);
+            int spill=0;
+            for (int y=0;y<height;++y) for (int x=0;x<width;++x) {
+                if (glm::distance(glm::vec2(x,y),center)<14) continue;
+                const auto at=(y*width+x)*3;
+                if (std::abs(int(lit[at])-int(wallOff[at]))+
+                    std::abs(int(lit[at+1])-int(wallOff[at+1]))+
+                    std::abs(int(lit[at+2])-int(wallOff[at+2]))>8) ++spill;
+            }
+            require(spill>30,"Bulb has no visible wallpaper spill outside lens");
+            std::cout << "Wallpaper spill pixels outside M lens: " << spill << '\n';
+        }
+    }
+    const Transform originalTransform = wall.transform;
+    wall.transform.position += glm::vec3(.3f,.2f,.1f);
+    wall.transform.rotation.y += 12;
+    wall.transform.scale *= glm::vec3(.9f,1.1f,1.0f);
+    alphabet.activateLetter('M');
+    room.updateLighting(time,false,camera.getPosition(),camera.getNormalizedDirection());
+    const auto expected = glm::vec3(room.objectModelMatrix(wall,time,false) * glm::vec4(alphabet.bulbs()[12].position,1));
+    require(glm::distance(expected,room.lighting().pointLight(slot).position)<.0001f,
+            "Alphabet point diverges from exact wall matrix including modelOffset");
+    wall.transform = originalTransform;
+    alphabet.stop();
+    require(difference(capture(room,""),wallOff)==0,"Stopped alphabet leaked emission or point light");
+    for (std::size_t i=0; i<visibility.size(); ++i) room.objects[i].visible=visibility[i];
+    room.lighting() = baseline;
+    // Capture actual message playback with the complete game scene visible.
+    camera = Camera(room.spawnPosition+glm::vec3(0,1.7f,0),room.spawnYaw,-12);
+    for (int message=0; message<3; ++message) {
+        const std::string text = message==0?"HELP":message==1?"RUN":"BYERS CASTLE";
+        require(message==0?alphabet.playHelp():message==1?alphabet.playRun():alphabet.playByersCastle(),
+                "Story helper failed");
+        for (std::size_t i=0; i<text.size(); ++i) {
+            if (text[i]==' ') continue;
+            require(alphabet.activeLetter()==text[i],"Incorrect production story letter");
+            capture(room,"alphabet_"+std::to_string(message)+"_"+std::to_string(i)+"_"+text[i]);
+            time.deltaTime=.4f; room.update(time); room.update(time);
+            require(!alphabet.activeLetter(),"Story letter failed to extinguish at .8s");
+            capture(room,"");
+            require(!room.lighting().pointLight(slot).enabled,"Alphabet point enabled during gap");
+            if (i+1<text.size()) {
+                const float gap = text[i+1]==' '?1.2f:.3f;
+                time.deltaTime=gap; room.update(time);
+            }
+        }
+        require(!alphabet.isPlaying(),"Story failed to finish");
+    }
+    // A later ordinary model and procedural geometry must reset both emission uniforms.
+    shader.use();
+    shader.setVec3("material.emissionColor",{1,0,0}); shader.setFloat("material.emissionIntensity",4);
+    room.objects.front().model->Draw(shader);
+    GLint program=0; glGetIntegerv(GL_CURRENT_PROGRAM,&program);
+    float emission=99; float color[3]{};
+    glGetUniformfv(program,glGetUniformLocation(program,"material.emissionIntensity"),&emission);
+    glGetUniformfv(program,glGetUniformLocation(program,"material.emissionColor"),color);
+    require(emission==0 && color[0]==0 && color[1]==0 && color[2]==0,"Ordinary model inherited emission");
+    shader.setFloat("material.emissionIntensity",4);
+    environment.draw(shader,room.bounds,false);
+    glGetUniformfv(program,glGetUniformLocation(program,"material.emissionIntensity"),&emission);
+    require(emission==0,"Procedural environment inherited emission");
+    CameraController cameraController(camera);
+    for (CameraMode mode : {CameraMode::FirstPerson,CameraMode::ThirdPerson,CameraMode::Top,CameraMode::Front,CameraMode::Side}) {
+        cameraController.setCameraMode(mode);
+        cameraController.update({0,0,3},{0,0,-1},{0,1,0});
+        const auto before=camera.getViewMatrix();
+        cameraController.focusOnObject({1,1,-2});
+        cameraController.restoreCamera();
+        const auto after=camera.getViewMatrix();
+        require(cameraController.getCameraMode()==mode,"Camera mode lost after focus");
+        for(int c=0;c<4;++c) for(int r=0;r<4;++r)
+            require(std::abs(before[c][r]-after[c][r])<.00001f,"Camera changed after focus/restore");
+    }
+    alphabet.playHelp(); capture(room,"");
+    const auto envPoint = room.lighting().pointLight(0).position;
+    for (int i=0; i<20; ++i) { scenes.switchScene(1); scenes.switchScene(0); }
+    require(!alphabet.activeLetter() && !room.lighting().pointLight(slot).enabled &&
+            room.lighting().pointLightCount()==4 && room.lighting().pointLight(0).position==envPoint,
+            "Switching scenes leaked alphabet or replaced environmental lights");
+    require(glGetError()==GL_NO_ERROR,"GL error at audit end");
+    std::cout << "PASS production alphabet: 26 materials, transforms, story timing, emission resets and scene switches\n";
+    std::cout << "Production lighting evidence: " << evidence.string() << '\n';
+    return 0;
+}
+}

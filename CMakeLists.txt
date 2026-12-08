@@ -56,10 +56,10 @@ add_executable(StrangerThings
 
     src/navigation/Player.cpp
     src/navigation/PlayerController.cpp
-
+    src/navigation/Collision.cpp
     src/interactions/InteractionManager.cpp
     src/interactions/InteractiveObject.cpp
-
+    src/interactions/ObjectAnimation.cpp
     src/camera/Camera.cpp
     src/camera/CameraController.cpp
 
@@ -67,7 +67,7 @@ add_executable(StrangerThings
 
     src/lighting/ShaderProgram.cpp
     src/lighting/LightingManager.cpp
-
+    src/lighting/AlphabetLightController.cpp
     src/effects/UpsideDownController.cpp
     src/common/stb_image.cpp
 )
@@ -120,3 +120,7 @@ if(MINGW)
         endif()
     endforeach()
 endif()
+
+# Runs the production renderer and loaders, not a separate viewer.
+add_test(NAME production_lighting COMMAND StrangerThings --lighting-audit)
+set_tests_properties(production_lighting PROPERTIES TIMEOUT 120)
