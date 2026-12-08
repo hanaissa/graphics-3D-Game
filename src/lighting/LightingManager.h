@@ -20,6 +20,10 @@ public:
     bool addPointLight(const Light& light);
     bool updatePointLight(std::size_t index, const Light& light);
     void clearPointLights();
+    std::size_t pointLightCount() const { return pointCount_; }
+    const Light& pointLight(std::size_t index) const { return points_.at(index < pointCount_ ? index : MaxPointLights); }
+    const Light& directionalLight() const { return directional_; }
+    const Light& spotLight() const { return spot_; }
 
     // The caller must bind the world shader before uploading lights.
     void upload(const ShaderProgram& shader) const;

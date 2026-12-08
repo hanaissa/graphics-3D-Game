@@ -7,6 +7,11 @@
 namespace stranger_things {
 class ShaderProgram;
 
+struct MaterialEmission {
+    glm::vec3 color{0.0f};
+    float intensity = 0.0f;
+};
+
 struct Vertex {
     glm::vec3 Position{0.0f};
     glm::vec3 Normal{0.0f, 1.0f, 0.0f};
@@ -18,6 +23,7 @@ public:
     std::vector<Vertex> vertices;
     std::vector<unsigned int> indices;
     std::vector<Texture> textures;
+    std::string materialName;
     glm::vec3 diffuseColor{1.0f};
     float shininess = 32.0f;
     unsigned int VAO = 0;
@@ -30,7 +36,7 @@ public:
     Mesh(Mesh&& other) noexcept;
     Mesh& operator=(Mesh&& other) noexcept;
     void Draw() const;
-    void Draw(const ShaderProgram& shader) const;
+    void Draw(const ShaderProgram& shader, MaterialEmission emission = {}) const;
 
 private:
     unsigned int VBO = 0, EBO = 0;

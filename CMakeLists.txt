@@ -120,3 +120,7 @@ if(MINGW)
         endif()
     endforeach()
 endif()
+
+# Runs the production renderer and loaders, not a separate viewer.
+add_test(NAME production_lighting COMMAND StrangerThings --lighting-audit)
+set_tests_properties(production_lighting PROPERTIES TIMEOUT 120)

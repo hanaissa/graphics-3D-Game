@@ -25,10 +25,10 @@ Model3D::~Model3D()
         glDeleteTextures(1, &texture.id);
 }
 
-void Model3D::Draw(const ShaderProgram& shader) const
+void Model3D::Draw(const ShaderProgram& shader, const EmissionProvider& emission) const
 {
     for (const Mesh& mesh : meshes)
-        mesh.Draw(shader);
+        mesh.Draw(shader, emission ? emission(mesh.materialName) : MaterialEmission{});
 }
 
 void Model3D::loadModel(const std::string& path)
@@ -86,6 +86,9 @@ Mesh Model3D::processMesh(aiMesh* source, const aiScene* scene)
     auto specular = loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular", scene);
     textures.insert(textures.end(), specular.begin(), specular.end());
     Mesh mesh(std::move(vertices), std::move(indices), std::move(textures));
+    aiString materialName;
+    material->Get(AI_MATKEY_NAME, materialName);
+    mesh.materialName = materialName.C_Str();
     aiColor3D color(1.0f, 1.0f, 1.0f);
     material->Get(AI_MATKEY_COLOR_DIFFUSE, color);
     mesh.diffuseColor = {color.r, color.g, color.b};
