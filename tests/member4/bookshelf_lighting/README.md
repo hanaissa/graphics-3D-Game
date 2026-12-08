@@ -74,3 +74,18 @@ These framebuffer comparisons support the inspection; they do not establish prod
 - **Sampler adaptation:** use `material.texture_diffuse1` and `material.texture_specular1`. Every mesh explicitly sets both flags and binds both units, binding zero for absent maps. A mesh without a specular map contributes zero specular light; missing diffuse maps use the imported material color. No sampler relies on previous draw state.
 
 Exact archive names: `GUC_312_70_72083_2026-11-11T09_30_43 (1).zip` and `GUC_312_70_70225_2026-10-14T08_16_06 (1).zip`. Original course files remain outside the repository. No course requirements or production acceptance are changed by this independent test.
+
+## Alphabet wall inspection (Stage 4.1)
+
+Run the same executable with `--alphabet`. Select a letter with A-Z and use Space to toggle the selected lens. Key 1 toggles the selected bulb's point light, 2 toggles the test fill, and 3 applies a translated, rotated, nonuniformly scaled wall transform. The source OBJ, MTL, textures and Bulb_Map.json come from assets/scene1/member4/alphabet_lights. CTest also runs `--alphabet-audit` and writes alphabet.log and alphabet PNGs to the same evidence directory.
+
+Production binder contract for Member 1: preserve Assimp material names and upload material.emissionColor (linear RGB) and material.emissionIntensity (float) per mesh draw. Use zero intensity for ordinary and switched-off materials. Texture-only mode displays albedo. The selected bulb's point light is a separate LightingManager entry using the same instance matrix as the wall. Test fill, emission strength and attenuation are viewer settings.
+
+
+## Alphabet message playback (Stage 4.2)
+
+In --alphabet mode, Enter plays the next story message (HELP, RUN, BYERS CASTLE), 0 stops and rewinds the story sequence, and Backspace stops the current message. A-Z selects a letter and Space toggles manual illumination. The number controls retain their Stage 4.1 behavior.
+
+Construct stranger_things::AlphabetLightController with Bulb_Map.json. Member 2 can call startMessage(message, timing), stop(), and replay(). Call update(deltaSeconds) once per frame. Defaults are 0.55 seconds lit, 0.18 seconds between letters, 0.65 seconds between words, and no repeat. ASCII letters are case-insensitive and repeated spaces collapse into one gap. Invalid input returns false, leaving the current playback intact.
+
+Member 1 should call emissionFor(materialName) for each draw and upload both returned values. After advancing playback, call activePointLight(wallModel) with the same model matrix used for drawing. Copy the scene light manager for the frame and append the bulb if a slot is free, or reserve one stable point slot and update only that slot, uploading a disabled Light when no bulb is active. Budget 15 environmental points when reserving one of 16 slots. The returned Light contains the bulb color and position; spill tuning remains with the scene.

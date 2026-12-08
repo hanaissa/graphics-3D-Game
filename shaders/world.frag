@@ -7,6 +7,8 @@ struct Material {
     sampler2D texture_specular1;
     vec3 diffuseColor;
     float shininess;
+    vec3 emissionColor;
+    float emissionIntensity;
 };
 
 struct DirLight {
@@ -136,5 +138,6 @@ void main()
     if (spotEnabled)
         result += CalcSpotLight(spotLight, normal, FragPos, viewDir, albedo, specularMap);
 
-    FragColor = vec4(result, 1.0);
+    vec3 emission = material.emissionColor * max(material.emissionIntensity, 0.0);
+    FragColor = vec4(result + emission, 1.0);
 }

@@ -67,7 +67,7 @@ add_executable(StrangerThings
 
     src/lighting/ShaderProgram.cpp
     src/lighting/LightingManager.cpp
-
+    src/lighting/AlphabetLightController.cpp
     src/effects/UpsideDownController.cpp
     src/common/stb_image.cpp
 )
