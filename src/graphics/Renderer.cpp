@@ -11,10 +11,12 @@ void Renderer::clear(glm::vec3 color)
 
 void Renderer::draw(Mesh& mesh) { mesh.Draw(); }
 
-void Renderer::draw(const Scene& scene, const ShaderProgram& shader,
+void Renderer::draw(Scene& scene, const ShaderProgram& shader,
     const Environment& environment, const FrameTime& time, bool horror,
     const glm::mat4& view, const glm::mat4& projection, glm::vec3 eye)
 {
+    // Inverse view's -Z axis is the final camera forward, including focus/shake.
+    scene.updateLighting(time, horror, eye, -glm::vec3(glm::inverse(view)[2]));
     shader.use();
     shader.setMat4("view", view);
     shader.setMat4("projection", projection);

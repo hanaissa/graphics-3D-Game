@@ -14,6 +14,7 @@ bool SceneManager::switchScene(int index)
         return false;
     // Switching is allowed during interactions. Reset the scene being left.
     getActiveScene().resetAnimations();
+    getActiveScene().onLeave();
     activeIndex = index;
     std::cout << "Scene: " << getActiveScene().name << '\n';
     return true;

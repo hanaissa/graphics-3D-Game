@@ -3,6 +3,8 @@
 namespace stranger_things {
 void Scene2::load()
 {
+    objects.clear();
+    lighting_ = LightingManager{};
     name = "Forest clearing";
     outdoor = true;
     bounds = {-10.0f,10.0f,-8.0f,8.0f};
@@ -17,5 +19,41 @@ void Scene2::load()
     // and convert its coordinates before measuring and placing the model.
     addObject("Will Byers", PROJECT_ROOT "/assets/characters/will_byers/stranger-things-will-byers.stl",
               {2.4f,0.0f,0.8f}, 1.6f, false, ObjectAnimation::Rock, 0.0f, true, -90.0f);
+    Light moon;
+    moon.type = LightType::Directional;
+    moon.direction = {-0.3f,-1.0f,-0.4f};
+    moon.ambient = {0.07f,0.10f,0.17f};
+    moon.diffuse = {0.22f,0.34f,0.56f};
+    lighting_.setDirectionalLight(moon);
+    // Castle interior is not loaded yet: warm lantern at the existing prop cluster.
+    Light lantern;
+    lantern.position = {-2.0f,1.45f,-1.0f};
+    lantern.ambient = {0.02f,0.009f,0.002f};
+    lantern.diffuse = {1.0f,0.55f,0.18f};
+    lantern.intensity = 1.7f;
+    lantern.linear = 0.22f; lantern.quadratic = 0.12f;
+    reservePointLight(lantern);
+    Light off; off.enabled = false;
+    puzzlePoint_ = reservePointLight(off);
+    supernaturalPoint_ = reservePointLight(off);
+    Light flashlight;
+    flashlight.type = LightType::Spot;
+    flashlight.position = spawnPosition + glm::vec3(0,1.7f,0);
+    flashlight.direction = {0,-0.2f,-1};
+    flashlight.ambient = {0,0,0};
+    flashlight.diffuse = {0.82f,0.9f,1.0f};
+    flashlight.intensity = 3.5f;
+    flashlight.linear = 0.09f; flashlight.quadratic = 0.025f;
+    flashlight.innerAngleDegrees = 20.0f; flashlight.outerAngleDegrees = 32.0f;
+    lighting_.setSpotLight(flashlight);
+    saveNormalLighting();
+}
+
+void Scene2::updateDynamicLights(const FrameTime&, bool, glm::vec3 eye, glm::vec3 direction)
+{
+    Light flashlight = lighting_.spotLight();
+    flashlight.position = eye;
+    flashlight.direction = direction;
+    lighting_.setSpotLight(flashlight);
 }
 }

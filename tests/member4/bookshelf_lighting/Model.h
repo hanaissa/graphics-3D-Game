@@ -30,6 +30,9 @@ struct Mesh{
     GLuint VAO=0,VBO=0,EBO=0,diffuse=0,specular=0;
     GLsizei count=0;
     glm::vec3 color{1};float shininess=24;
+    std::string materialName;
+    glm::vec3 emissionColor{0};
+    float emissionIntensity = 0;
     void Draw(const stranger_things::ShaderProgram& shader)const{
         // Set both samplers and flags EVERY draw, even if a prior mesh had maps.
         shader.setInt("material.texture_diffuse1",0);
@@ -38,6 +41,8 @@ struct Mesh{
         shader.setBool("hasSpecularMap",specular!=0);
         shader.setVec3("material.diffuseColor",color);
         shader.setFloat("material.shininess",shininess);
+        shader.setVec3("material.emissionColor", emissionColor);
+        shader.setFloat("material.emissionIntensity", emissionIntensity);
         glActiveTexture(GL_TEXTURE0);glBindTexture(GL_TEXTURE_2D,diffuse);
         glActiveTexture(GL_TEXTURE1);glBindTexture(GL_TEXTURE_2D,specular);
         glActiveTexture(GL_TEXTURE0);
@@ -72,6 +77,7 @@ public:
             auto release=assimpSymbol<decltype(&aiReleaseImport)>(dll,"aiReleaseImport");
             auto getTexture=assimpSymbol<decltype(&aiGetMaterialTexture)>(dll,"aiGetMaterialTexture");
             auto getColor=assimpSymbol<decltype(&aiGetMaterialColor)>(dll,"aiGetMaterialColor");
+            auto getString=assimpSymbol<decltype(&aiGetMaterialString)>(dll,"aiGetMaterialString");
             auto error=assimpSymbol<decltype(&aiGetErrorString)>(dll,"aiGetErrorString");
             // Lab import flags + static node pretransform, as in Member 3's viewer.
             // The shader still applies the instance model matrix exactly once.
@@ -83,13 +89,15 @@ public:
                 for(unsigned j=0;j<scene->mNumMeshes;j++){
                     auto* source=scene->mMeshes[j];Mesh mesh;
                     auto* material=scene->mMaterials[source->mMaterialIndex];
+                    aiString name;
+                    if (getString(material, AI_MATKEY_NAME, &name) == AI_SUCCESS) mesh.materialName = name.C_Str();
                     aiColor4D color(1,1,1,1);getColor(material,AI_MATKEY_COLOR_DIFFUSE,&color);
                     mesh.color={color.r,color.g,color.b};
                     aiString texture;
                     if(getTexture(material,aiTextureType_DIFFUSE,0,&texture,nullptr,nullptr,nullptr,nullptr,nullptr,nullptr)==AI_SUCCESS){mesh.diffuse=TextureFromFile(path.parent_path()/texture.C_Str());textured++;}
                     if(getTexture(material,aiTextureType_SPECULAR,0,&texture,nullptr,nullptr,nullptr,nullptr,nullptr,nullptr)==AI_SUCCESS)mesh.specular=TextureFromFile(path.parent_path()/texture.C_Str());
                     std::vector<Vertex> vertices;std::vector<unsigned> indices;
-                    if(!source->HasNormals()||!source->HasTextureCoords(0))throw std::runtime_error("Bookshelf requires normals and UVs.");
+                    if(!source->HasNormals()||!source->HasTextureCoords(0))throw std::runtime_error("Model requires normals and UVs.");
                     for(unsigned i=0;i<source->mNumVertices;i++){
                         auto v=source->mVertices[i],n=source->mNormals[i],uv=source->mTextureCoords[0][i];
                         vertices.push_back({{v.x,v.y,v.z},{n.x,n.y,n.z},{uv.x,uv.y}});
@@ -118,5 +126,8 @@ public:
     }
     Model(const Model&)=delete;
     Model& operator=(const Model&)=delete;
+    std::string materialName;
+    glm::vec3 emissionColor{0};
+    float emissionIntensity = 0;
     void Draw(const stranger_things::ShaderProgram& shader)const{for(const auto& mesh:meshes)mesh.Draw(shader);glBindVertexArray(0);}
 };

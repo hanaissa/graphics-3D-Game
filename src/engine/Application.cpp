@@ -17,13 +17,14 @@
 
 namespace stranger_things {
 int runMember1SmokeTest();
+int runProductionLightingAudit();
 
 void framebuffer_size_callback(GLFWwindow*, int width, int height)
 {
     glViewport(0, 0, width, height);
 }
 
-int Application::run(bool windowed, bool smokeTest)
+int Application::run(bool windowed, bool smokeTest, bool lightingAudit)
 {
     if (!glfwInit()) {
         std::cerr << "Failed to initialize GLFW\n";
@@ -33,10 +34,10 @@ int Application::run(bool windowed, bool smokeTest)
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-    if (smokeTest)
+    if (smokeTest || lightingAudit)
         glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
 
-    GLFWmonitor* monitor = windowed || smokeTest ? nullptr : glfwGetPrimaryMonitor();
+    GLFWmonitor* monitor = windowed || smokeTest || lightingAudit ? nullptr : glfwGetPrimaryMonitor();
     const GLFWvidmode* mode = monitor ? glfwGetVideoMode(monitor) : nullptr;
     int width = mode ? mode->width : 1280;
     int height = mode ? mode->height : 720;
@@ -61,7 +62,9 @@ int Application::run(bool windowed, bool smokeTest)
 
     int result = 0;
     try {
-        if (smokeTest) {
+        if (lightingAudit) {
+            result = runProductionLightingAudit();
+        } else if (smokeTest) {
             result = runMember1SmokeTest();
         } else {
             // Like the labs: load once, then update and draw every frame.
@@ -86,7 +89,7 @@ int Application::run(bool windowed, bool smokeTest)
 
             std::cout << "5/6: scenes | WASD: movement | arrows: look\n"
           << "1: perspective | 2: top | 3: front | 4: side\n"
-          << "E: interact | H: horror | Escape: exit\n";
+          << "E: interact | H: horror | F7/F8/F9: HELP/RUN/BYERS CASTLE | F10: stop | Escape: exit\n";
 
             while (!glfwWindowShouldClose(window)) {
                 glfwPollEvents();
@@ -150,6 +153,12 @@ int Application::run(bool windowed, bool smokeTest)
                 lastMouseY = mouseY;
                 mouseWasHeld = mouseHeld;
 
+                if (auto* livingRoom = dynamic_cast<Scene1*>(&scene)) {
+                    if (input.isKeyJustPressed(GLFW_KEY_F7)) livingRoom->alphabet().playHelp();
+                    if (input.isKeyJustPressed(GLFW_KEY_F8)) livingRoom->alphabet().playRun();
+                    if (input.isKeyJustPressed(GLFW_KEY_F9)) livingRoom->alphabet().playByersCastle();
+                    if (input.isKeyJustPressed(GLFW_KEY_F10)) livingRoom->alphabet().stop();
+                }
                 scene.update(time);
                 if (focusing && !scene.isAnimating()) {
                     cameraController.restoreCamera();

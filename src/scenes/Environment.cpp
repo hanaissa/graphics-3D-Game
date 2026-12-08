@@ -49,6 +49,12 @@ void Environment::drawBox(const ShaderProgram& shader, glm::vec3 position,
     shader.setBool("hasSpecularMap", false);
     shader.setVec3("material.diffuseColor", color);
     shader.setFloat("material.shininess", 16.0f);
+    shader.setVec3("material.emissionColor", glm::vec3(0.0f));
+    shader.setFloat("material.emissionIntensity", 0.0f);
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, 0);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, 0);
     cube.Draw();
 }
 

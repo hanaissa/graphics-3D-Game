@@ -23,10 +23,11 @@ set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 add_subdirectory(../../member3/vendor/glfw "${CMAKE_CURRENT_BINARY_DIR}/glfw")
 add_library(bookshelf_glad STATIC ../../member3/vendor/glad/src/glad.c)
 target_include_directories(bookshelf_glad PUBLIC ../../member3/vendor/glad/include)
-add_executable(bookshelf_lighting main.cpp ../../../src/camera/Camera.cpp ../../../src/lighting/ShaderProgram.cpp ../../../src/lighting/LightingManager.cpp)
+add_executable(bookshelf_lighting main.cpp ../../../src/camera/Camera.cpp ../../../src/lighting/ShaderProgram.cpp ../../../src/lighting/LightingManager.cpp ../../../src/lighting/AlphabetLightController.cpp)
 target_include_directories(bookshelf_lighting PRIVATE "${LAB_ROOT}/External/include" "${LAB_ROOT}/include" "${LAB_ROOT}" ../../../src/camera ../../../src)
 target_compile_definitions(bookshelf_lighting PRIVATE GLFW_INCLUDE_NONE NOMINMAX
   ASSET_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../../assets/scene1/member4/wooden_bookshelf"
+  ALPHABET_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../../assets/scene1/member4/alphabet_lights"
   SHADER_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../../shaders"
   OUTPUT_DIR="${CMAKE_CURRENT_BINARY_DIR}/evidence"
   ASSIMP_DLL="${LAB_ROOT}/x64/Debug/assimp-vc143-mt.dll")
@@ -50,3 +51,6 @@ if(MINGW)
   endforeach()
 endif()
 set_tests_properties(bookshelf_lighting_audit PROPERTIES TIMEOUT 60)
+
+add_test(NAME alphabet_wall_audit COMMAND bookshelf_lighting --alphabet-audit)
+set_tests_properties(alphabet_wall_audit PROPERTIES TIMEOUT 90)
