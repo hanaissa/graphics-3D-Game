@@ -151,7 +151,7 @@ void Camera::lookAtTarget(glm::vec3 newTarget){
     target=newTarget;
     front=glm::normalize(newTarget-position);
     right = calculateRight(front, worldUp);
-    if (std::abs(glm::dot(front, worldUp)) >=1.0f) 
+    if (std::abs(glm::dot(front, worldUp)) >=0.9999f)
         right = calculateRight(front, glm::vec3(0.0f, 0.0f, -1.0f));
 
     up=calculateUp(right,front);
@@ -159,7 +159,7 @@ void Camera::lookAtTarget(glm::vec3 newTarget){
 }
 
 void Camera::synchronizeAngles() {
-    if (glm::length(glm::vec2(front.x, front.z)) >= 0.0f)
+    if (glm::length(glm::vec2(front.x, front.z)) >0.0001f)
         yaw = glm::degrees(std::atan2(front.z, front.x));
 
     pitch = glm::degrees(
