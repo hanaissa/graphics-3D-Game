@@ -14,15 +14,9 @@ CameraController::CameraController(Camera& camera)
 
 
 void CameraController::setCameraMode(CameraMode mode){
-    if (isFocusing || mode == currentMode)
+    if (isFocusing)
         return;
-    else{
-        if (currentMode== CameraMode::FirstPerson)
-            firstPersonCamera = camera;
-        if (mode == CameraMode::FirstPerson &&firstPersonCamera.has_value()) {
-            camera = firstPersonCamera.value();
-}
-    }
+
     currentMode = mode;
 }
 
@@ -161,12 +155,6 @@ if (!std::isfinite(width) || !std::isfinite(height) ||width <= 0.0f || height <=
         width = height * aspectRatio;
     }
      return camera.getOrthographicMatrix(-width / 2.0f, width / 2.0f, -height / 2.0f,height / 2.0f,0.1f, 100.0f);
-}
-
-
-void CameraController::resetNavigationCamera(float yaw, float pitch) {
-    camera.setOrientation(yaw, pitch);
-    firstPersonCamera = camera;
 }
 
 }

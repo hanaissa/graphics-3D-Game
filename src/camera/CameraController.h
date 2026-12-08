@@ -24,7 +24,6 @@ public:
     void restoreCamera();
     glm::vec3 applyCameraShake(bool horrorMode,float elapsedTime,float frequency,float intensity);
     glm::mat4 getProjectionMatrix(float aspectRatio, glm::vec3 sceneSize) const;
-    void resetNavigationCamera(float yaw, float pitch);
     
     
 
@@ -33,7 +32,6 @@ private:
     CameraMode currentMode;
     bool isFocusing = false;
     std::optional<Camera> previousCamera;
-    std::optional<Camera> firstPersonCamera;
     CameraMode previousMode = CameraMode::ThirdPerson;
 };
 
