@@ -81,16 +81,14 @@ void CameraController::rotateCamera(float deltaYaw,float deltaPitch){
     }
 }
 
-void CameraController::focusOnObject(glm::vec3 objectPosition) {
+void CameraController::focusOnObject(glm::vec3 cameraPosition, glm::vec3 targetPosition) {
     if (isFocusing)
         return;
-
     previousCamera = camera;
     previousMode = currentMode;
-
     isFocusing = true;
-
-    camera.lookAtTarget(objectPosition);
+    camera.setPosition(cameraPosition);
+    camera.lookAtTarget(targetPosition);
 }
 
 void CameraController::restoreCamera() {

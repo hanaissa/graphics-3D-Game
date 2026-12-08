@@ -20,7 +20,7 @@ public:
     void update(glm::vec3 playerPosition,glm::vec3 playerFront,glm::vec3 sceneCenter);
     void toggleCameraMode();
     void rotateCamera(float deltaYaw,float deltaPitch);
-    void focusOnObject(glm::vec3 objectPosition);
+    void focusOnObject(glm::vec3 cameraPosition, glm::vec3 targetPosition);
     void restoreCamera();
     glm::vec3 applyCameraShake(bool horrorMode,float elapsedTime,float frequency,float intensity);
     glm::mat4 getProjectionMatrix(float aspectRatio, glm::vec3 sceneSize) const;

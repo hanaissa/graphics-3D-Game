@@ -95,9 +95,10 @@ void Camera::setOrientation(float newYaw, float newPitch) {
 }
 
 void Camera::rotate(float deltaYaw, float deltaPitch) {
-    yaw += deltaYaw;
-    pitch += deltaPitch;
-    setOrientation(yaw, pitch);
+    if (deltaYaw == 0.0f && deltaPitch == 0.0f)
+        return;
+
+    setOrientation(yaw + deltaYaw, pitch + deltaPitch);
 }
 
 void Camera::rotateRight(float rotationSpeed, float deltaTime) {
@@ -144,27 +145,25 @@ void Camera::setTopView(glm::vec3 sceneCenter,float height){
     pitch = -90.0f;
 }
 
-void Camera::lookAtTarget(glm::vec3 newTarget){
-    
-    if(glm::length(newTarget-position)==0)
+void Camera::lookAtTarget(glm::vec3 newTarget) {
+    if (glm::length(newTarget - position) < 0.0001f)
         return;
-    target=newTarget;
-    front=glm::normalize(newTarget-position);
-    right = calculateRight(front, worldUp);
-    if (std::abs(glm::dot(front, worldUp)) >=0.9999f)
-        right = calculateRight(front, glm::vec3(0.0f, 0.0f, -1.0f));
 
-    up=calculateUp(right,front);
+    target = newTarget;
+    front = glm::normalize(newTarget - position);
     synchronizeAngles();
+    float yawRad = glm::radians(yaw);
+    right = glm::normalize(glm::vec3(-std::sin(yawRad),0.0f,std::cos(yawRad)));
+    up = calculateUp(right, front);
+
 }
 
 void Camera::synchronizeAngles() {
-    if (glm::length(glm::vec2(front.x, front.z)) >0.0001f)
+    float horizontalLength = glm::length(glm::vec2(front.x, front.z));
+    if (horizontalLength > 0.0001f)
         yaw = glm::degrees(std::atan2(front.z, front.x));
 
-    pitch = glm::degrees(
-        std::asin(glm::clamp(front.y, -1.0f, 1.0f))
-    );
+    pitch = glm::degrees(std::atan2(front.y, horizontalLength));
 }
 
 void Camera::setFrontView(glm::vec3 sceneCenter,float distance){

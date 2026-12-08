@@ -38,6 +38,7 @@ public:
     bool isAnimating() const;
     void resetAnimations();
     glm::vec3 getObjectCenter(int index) const;
+    glm::vec3 getInteractionCameraPosition(int index) const;
     void addObject(const std::string& name, const std::string& path,
                    glm::vec3 position, float height, bool interactive = false,
                    ObjectAnimation animation = ObjectAnimation::Rock,
