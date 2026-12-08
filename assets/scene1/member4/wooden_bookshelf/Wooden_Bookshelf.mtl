@@ -1,0 +1,8 @@
+newmtl Walnut
+Ka 0.15 0.15 0.15
+Kd 1 1 1
+Ks 0.10 0.10 0.10
+Ns 24
+d 1
+illum 2
+map_Kd Wooden_Bookshelf_Diffuse.png

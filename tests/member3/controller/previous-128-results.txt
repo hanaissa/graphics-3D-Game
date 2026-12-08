@@ -1,0 +1,140 @@
+PASS default third person
+PASS restore without focus no-op
+PASS first selected
+PASS first valid view
+PASS first position
+PASS first follows player/direction
+PASS first rotation policy
+PASS first focuses object
+PASS first focus survives updates
+PASS first focus blocks rotation and mode changes
+PASS first repeated focus ignored
+PASS first restore position
+PASS first restore target
+PASS first restore up
+PASS first restore matrix
+PASS first restore mode
+PASS first coincident focus finite no-op
+PASS first coincident focus restores
+PASS third selected
+PASS third valid view
+PASS third position
+PASS third follows player/direction
+PASS third rotation policy
+PASS third focuses object
+PASS third focus survives updates
+PASS third focus blocks rotation and mode changes
+PASS third repeated focus ignored
+PASS third restore position
+PASS third restore target
+PASS third restore up
+PASS third restore matrix
+PASS third restore mode
+PASS third coincident focus finite no-op
+PASS third coincident focus restores
+PASS top selected
+PASS top valid view
+PASS top position
+PASS top stationary with moving player
+PASS top rotation policy
+PASS top focuses object
+PASS top focus survives updates
+PASS top focus blocks rotation and mode changes
+PASS top repeated focus ignored
+PASS top restore position
+PASS top restore target
+PASS top restore up
+PASS top restore matrix
+PASS top restore mode
+PASS top coincident focus finite no-op
+PASS top coincident focus restores
+PASS front selected
+PASS front valid view
+PASS front position
+PASS front stationary with moving player
+PASS front rotation policy
+PASS front focuses object
+PASS front focus survives updates
+PASS front focus blocks rotation and mode changes
+PASS front repeated focus ignored
+PASS front restore position
+PASS front restore target
+PASS front restore up
+PASS front restore matrix
+PASS front restore mode
+PASS front coincident focus finite no-op
+PASS front coincident focus restores
+PASS side selected
+PASS side valid view
+PASS side position
+PASS side stationary with moving player
+PASS side rotation policy
+PASS side focuses object
+PASS side focus survives updates
+PASS side focus blocks rotation and mode changes
+PASS side repeated focus ignored
+PASS side restore position
+PASS side restore target
+PASS side restore up
+PASS side restore matrix
+PASS side restore mode
+PASS side coincident focus finite no-op
+PASS side coincident focus restores
+PASS transition 0->0
+PASS transition 0->1
+PASS transition 0->2
+PASS transition 0->3
+PASS transition 0->4
+PASS transition 1->0
+PASS transition 1->1
+PASS transition 1->2
+PASS transition 1->3
+PASS transition 1->4
+PASS transition 2->0
+PASS transition 2->1
+PASS transition 2->2
+PASS transition 2->3
+PASS transition 2->4
+PASS transition 3->0
+PASS transition 3->1
+PASS transition 3->2
+PASS transition 3->3
+PASS transition 3->4
+PASS transition 4->0
+PASS transition 4->1
+PASS transition 4->2
+PASS transition 4->3
+PASS transition 4->4
+PASS toggle third to first
+PASS toggle first to third
+PASS shake bounded by intensity (vector magnitude)
+PASS shake time dependent
+PASS 20000 shakes no mutation or accumulation
+PASS disabled shake immediately zero
+PASS 200000 updates 50000 switches finite rigid matrices
+PASS stability no drift or unexpected rotation including restoration
+PASS top restore preserves subsequent first-person rotation (hidden yaw)
+TOP_ROTATION matrix_delta=0 up_delta=0
+PASS custom orientation restore up
+GL 3.3.0 - Build 32.0.101.7088 / Intel(R) Iris(R) Xe Graphics
+PASS first screenshot identical after restore
+PASS first visual matrix identical after restore
+PASS third screenshot identical after restore
+PASS third visual matrix identical after restore
+PASS top screenshot identical after restore
+PASS top visual matrix identical after restore
+PASS front screenshot identical after restore
+PASS front visual matrix identical after restore
+PASS side screenshot identical after restore
+PASS side visual matrix identical after restore
+FRAMING top 960x600 corners 0/8 (60-degree perspective, scene bounds +/-12, y=0..3)
+FRAMING front 960x600 corners 4/8 (60-degree perspective, scene bounds +/-12, y=0..3)
+FRAMING side 960x600 corners 4/8 (60-degree perspective, scene bounds +/-12, y=0..3)
+FRAMING top 600x960 corners 0/8 (60-degree perspective, scene bounds +/-12, y=0..3)
+FRAMING front 600x960 corners 0/8 (60-degree perspective, scene bounds +/-12, y=0..3)
+FRAMING side 600x960 corners 0/8 (60-degree perspective, scene bounds +/-12, y=0..3)
+FRAMING top 1200x400 corners 0/8 (60-degree perspective, scene bounds +/-12, y=0..3)
+FRAMING front 1200x400 corners 4/8 (60-degree perspective, scene bounds +/-12, y=0..3)
+FRAMING side 1200x400 corners 4/8 (60-degree perspective, scene bounds +/-12, y=0..3)
+PASS 3000 OpenGL frames no errors
+TOTAL passed=128 failed=0

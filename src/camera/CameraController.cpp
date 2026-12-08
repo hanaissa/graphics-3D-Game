@@ -1,4 +1,7 @@
 #include "CameraController.h"
+#include <cmath>
+#include <stdexcept>
+
 
 namespace stranger_things {
 
@@ -104,11 +107,54 @@ glm::vec3 CameraController::applyCameraShake(bool horrorMode,float elapsedTime,f
         elapsedTime, frequency, intensity);
 }
 
+glm::mat4 CameraController::getProjectionMatrix(float aspectRatio, glm::vec3 sceneSize) const{
+    if (!std::isfinite(aspectRatio) || aspectRatio <= 0.0f) {
+    throw std::invalid_argument("Invalid aspect ratio");
 }
 
+    if (currentMode == CameraMode::FirstPerson || currentMode == CameraMode::ThirdPerson || isFocusing){
+        return camera.getPerspectiveMatrix( 45.0f, aspectRatio, 0.1f, 100.0f);
+}
+
+    float width = 1.0f;
+    float height = 1.0f;
+    switch (currentMode) {
+        case CameraMode::Top:
+            width = sceneSize.x;
+            height = sceneSize.z;
+            break;
+
+        case CameraMode::Front:
+            width = sceneSize.x;
+            height = sceneSize.y;
+            break;
+
+        case CameraMode::Side:
+            width = sceneSize.z;
+            height = sceneSize.y;
+            break;
+
+        default:
+            break;
+}
+
+if (!std::isfinite(width) || !std::isfinite(height) ||width <= 0.0f || height <= 0.0f) {
+    throw std::invalid_argument("Invalid scene dimensions");
+}    
+    
+    width *= 1.1f;
+    height *= 1.1f;
+
+    if (width / height > aspectRatio) {
+
+        height = width / aspectRatio;
+    }
 
 
+    else {
+        width = height * aspectRatio;
+    }
+     return camera.getOrthographicMatrix(-width / 2.0f, width / 2.0f, -height / 2.0f,height / 2.0f,0.1f, 100.0f);
+}
 
-
-
-
+}

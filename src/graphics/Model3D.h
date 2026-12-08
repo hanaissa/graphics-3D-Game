@@ -1,11 +1,35 @@
 #pragma once
+#include "Mesh.h"
+#include <assimp/scene.h>
+#include <string>
+#include <vector>
+#include <functional>
+#include <string_view>
 
 namespace stranger_things {
+class ShaderProgram;
 
-// TODO: Define the Model3D interface with the owning team member.
 class Model3D {
 public:
-    Model3D() = default;
-};
+    std::vector<Mesh> meshes;
+    std::vector<Texture> textures_loaded;
+    const std::string sourcePath;
+    glm::vec3 minBounds{0.0f}, maxBounds{0.0f};
 
-} // namespace stranger_things
+    explicit Model3D(const std::string& path, float importRotationX = 0.0f);
+    ~Model3D();
+    Model3D(const Model3D&) = delete;
+    Model3D& operator=(const Model3D&) = delete;
+    using EmissionProvider = std::function<MaterialEmission(std::string_view)>;
+    void Draw(const ShaderProgram& shader, const EmissionProvider& emission = {}) const;
+
+private:
+    std::string directory;
+    glm::mat3 importRotation{1.0f};
+    void loadModel(const std::string& path);
+    void processNode(aiNode* node, const aiScene* scene);
+    Mesh processMesh(aiMesh* mesh, const aiScene* scene);
+    std::vector<Texture> loadMaterialTextures(aiMaterial* material, aiTextureType type,
+                                             const std::string& typeName, const aiScene* scene);
+};
+}

@@ -2,6 +2,9 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp> 
 
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+
 namespace stranger_things {
 struct Transform {
     glm::vec3 position{0.0f}; // vec3 means vector with 3 values all initialized to 0 here 

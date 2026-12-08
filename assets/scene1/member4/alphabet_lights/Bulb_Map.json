@@ -1,0 +1,423 @@
+{
+  "units": "meters",
+  "up": "+Y",
+  "front": "+Z",
+  "bulbs": [
+    {
+      "letter": "A",
+      "mesh": "Bulb_A",
+      "material": "Lens_A",
+      "color": "amber",
+      "linear_RGB": [
+        0.83,
+        0.28,
+        0.022
+      ],
+      "position_m": [
+        -1.34819,
+        2.15569,
+        0.058
+      ]
+    },
+    {
+      "letter": "B",
+      "mesh": "Bulb_B",
+      "material": "Lens_B",
+      "color": "pink",
+      "linear_RGB": [
+        0.59,
+        0.044,
+        0.24
+      ],
+      "position_m": [
+        -0.8966,
+        2.10656,
+        0.061200000000000004
+      ]
+    },
+    {
+      "letter": "C",
+      "mesh": "Bulb_C",
+      "material": "Lens_C",
+      "color": "amber",
+      "linear_RGB": [
+        0.83,
+        0.28,
+        0.022
+      ],
+      "position_m": [
+        -0.52492,
+        2.15528,
+        0.0644
+      ]
+    },
+    {
+      "letter": "D",
+      "mesh": "Bulb_D",
+      "material": "Lens_D",
+      "color": "blue",
+      "linear_RGB": [
+        0.021,
+        0.13,
+        0.73
+      ],
+      "position_m": [
+        -0.22763,
+        2.15386,
+        0.06760000000000001
+      ]
+    },
+    {
+      "letter": "E",
+      "mesh": "Bulb_E",
+      "material": "Lens_E",
+      "color": "teal",
+      "linear_RGB": [
+        0.02,
+        0.42,
+        0.3
+      ],
+      "position_m": [
+        0.1693,
+        2.06002,
+        0.058
+      ]
+    },
+    {
+      "letter": "F",
+      "mesh": "Bulb_F",
+      "material": "Lens_F",
+      "color": "amber",
+      "linear_RGB": [
+        0.83,
+        0.28,
+        0.022
+      ],
+      "position_m": [
+        0.55151,
+        2.03597,
+        0.061200000000000004
+      ]
+    },
+    {
+      "letter": "G",
+      "mesh": "Bulb_G",
+      "material": "Lens_G",
+      "color": "pink",
+      "linear_RGB": [
+        0.59,
+        0.044,
+        0.24
+      ],
+      "position_m": [
+        0.97566,
+        2.07727,
+        0.0644
+      ]
+    },
+    {
+      "letter": "H",
+      "mesh": "Bulb_H",
+      "material": "Lens_H",
+      "color": "teal",
+      "linear_RGB": [
+        0.02,
+        0.42,
+        0.3
+      ],
+      "position_m": [
+        1.32039,
+        2.16335,
+        0.06760000000000001
+      ]
+    },
+    {
+      "letter": "I",
+      "mesh": "Bulb_I",
+      "material": "Lens_I",
+      "color": "teal",
+      "linear_RGB": [
+        0.02,
+        0.42,
+        0.3
+      ],
+      "position_m": [
+        -1.4061,
+        1.62409,
+        0.058
+      ]
+    },
+    {
+      "letter": "J",
+      "mesh": "Bulb_J",
+      "material": "Lens_J",
+      "color": "pink",
+      "linear_RGB": [
+        0.59,
+        0.044,
+        0.24
+      ],
+      "position_m": [
+        -1.09517,
+        1.62411,
+        0.061200000000000004
+      ]
+    },
+    {
+      "letter": "K",
+      "mesh": "Bulb_K",
+      "material": "Lens_K",
+      "color": "blue",
+      "linear_RGB": [
+        0.021,
+        0.13,
+        0.73
+      ],
+      "position_m": [
+        -0.72089,
+        1.64328,
+        0.0644
+      ]
+    },
+    {
+      "letter": "L",
+      "mesh": "Bulb_L",
+      "material": "Lens_L",
+      "color": "lime",
+      "linear_RGB": [
+        0.18,
+        0.41,
+        0.035
+      ],
+      "position_m": [
+        -0.35427,
+        1.60243,
+        0.06760000000000001
+      ]
+    },
+    {
+      "letter": "M",
+      "mesh": "Bulb_M",
+      "material": "Lens_M",
+      "color": "amber",
+      "linear_RGB": [
+        0.83,
+        0.28,
+        0.022
+      ],
+      "position_m": [
+        0.04142,
+        1.54397,
+        0.058
+      ]
+    },
+    {
+      "letter": "N",
+      "mesh": "Bulb_N",
+      "material": "Lens_N",
+      "color": "pink",
+      "linear_RGB": [
+        0.59,
+        0.044,
+        0.24
+      ],
+      "position_m": [
+        0.37315,
+        1.59518,
+        0.061200000000000004
+      ]
+    },
+    {
+      "letter": "O",
+      "mesh": "Bulb_O",
+      "material": "Lens_O",
+      "color": "teal",
+      "linear_RGB": [
+        0.02,
+        0.42,
+        0.3
+      ],
+      "position_m": [
+        0.63233,
+        1.57587,
+        0.0644
+      ]
+    },
+    {
+      "letter": "P",
+      "mesh": "Bulb_P",
+      "material": "Lens_P",
+      "color": "blue",
+      "linear_RGB": [
+        0.021,
+        0.13,
+        0.73
+      ],
+      "position_m": [
+        1.05413,
+        1.63901,
+        0.06760000000000001
+      ]
+    },
+    {
+      "letter": "Q",
+      "mesh": "Bulb_Q",
+      "material": "Lens_Q",
+      "color": "pink",
+      "linear_RGB": [
+        0.59,
+        0.044,
+        0.24
+      ],
+      "position_m": [
+        1.38243,
+        1.68632,
+        0.058
+      ]
+    },
+    {
+      "letter": "R",
+      "mesh": "Bulb_R",
+      "material": "Lens_R",
+      "color": "teal",
+      "linear_RGB": [
+        0.02,
+        0.42,
+        0.3
+      ],
+      "position_m": [
+        -1.4241,
+        1.14984,
+        0.061200000000000004
+      ]
+    },
+    {
+      "letter": "S",
+      "mesh": "Bulb_S",
+      "material": "Lens_S",
+      "color": "amber",
+      "linear_RGB": [
+        0.83,
+        0.28,
+        0.022
+      ],
+      "position_m": [
+        -1.00658,
+        1.16079,
+        0.0644
+      ]
+    },
+    {
+      "letter": "T",
+      "mesh": "Bulb_T",
+      "material": "Lens_T",
+      "color": "amber",
+      "linear_RGB": [
+        0.83,
+        0.28,
+        0.022
+      ],
+      "position_m": [
+        -0.68569,
+        1.0691,
+        0.06760000000000001
+      ]
+    },
+    {
+      "letter": "U",
+      "mesh": "Bulb_U",
+      "material": "Lens_U",
+      "color": "blue",
+      "linear_RGB": [
+        0.021,
+        0.13,
+        0.73
+      ],
+      "position_m": [
+        -0.36602,
+        1.01889,
+        0.058
+      ]
+    },
+    {
+      "letter": "V",
+      "mesh": "Bulb_V",
+      "material": "Lens_V",
+      "color": "pink",
+      "linear_RGB": [
+        0.59,
+        0.044,
+        0.24
+      ],
+      "position_m": [
+        -0.03984,
+        1.08788,
+        0.061200000000000004
+      ]
+    },
+    {
+      "letter": "W",
+      "mesh": "Bulb_W",
+      "material": "Lens_W",
+      "color": "teal",
+      "linear_RGB": [
+        0.02,
+        0.42,
+        0.3
+      ],
+      "position_m": [
+        0.33882,
+        1.1464,
+        0.0644
+      ]
+    },
+    {
+      "letter": "X",
+      "mesh": "Bulb_X",
+      "material": "Lens_X",
+      "color": "amber",
+      "linear_RGB": [
+        0.83,
+        0.28,
+        0.022
+      ],
+      "position_m": [
+        0.66215,
+        1.18628,
+        0.06760000000000001
+      ]
+    },
+    {
+      "letter": "Y",
+      "mesh": "Bulb_Y",
+      "material": "Lens_Y",
+      "color": "pink",
+      "linear_RGB": [
+        0.59,
+        0.044,
+        0.24
+      ],
+      "position_m": [
+        1.01812,
+        1.17096,
+        0.058
+      ]
+    },
+    {
+      "letter": "Z",
+      "mesh": "Bulb_Z",
+      "material": "Lens_Z",
+      "color": "red",
+      "linear_RGB": [
+        0.62,
+        0.013,
+        0.004
+      ],
+      "position_m": [
+        1.39656,
+        1.17188,
+        0.061200000000000004
+      ]
+    }
+  ]
+}
