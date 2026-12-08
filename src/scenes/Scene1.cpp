@@ -6,7 +6,10 @@ void Scene1::load()
     objects.clear();
     lighting_ = LightingManager{};
     name = "Byers living room";
-    bounds = {-3.6f,3.6f,-3.8f,3.8f};
+    bounds.minX = -3.6f;
+    bounds.maxX = 3.6f;
+    bounds.minZ = -3.8f;
+    bounds.maxZ = 3.8f;
     spawnPosition = {-2.6f,0.0f,3.1f};
     spawnYaw = -65.0f;
     backgroundColor = {0.12f,0.10f,0.08f};
@@ -14,6 +17,9 @@ void Scene1::load()
     // Keep the telephone first so the existing interaction smoke test can use it.
     addObject("Telephone", PROJECT_ROOT "/assets/scene1/telephone/game/Vintage_Rotary_Telephone.obj",
               {2.35f,0.0f,-2.65f}, 0.865f, true, ObjectAnimation::Rock);
+    objects.back().cameraOffset = glm::vec3(0.0f, 0.5f, 1.5f);
+    objects.back().interactionRange = 2.0f;
+    objects.back().maxViewAngleDeg = 35.0f;
     addObject("Brown lamp", PROJECT_ROOT "/assets/scene1/brown_lamp/Game_2K/Vintage_Brown_Lamp_Table.obj",
               {-2.35f,0.0f,-2.65f}, 1.295f);
     addObject("Striped sofa", PROJECT_ROOT "/assets/scene1/sofa/game/Vintage_Striped_Sofa.obj",
@@ -34,7 +40,11 @@ void Scene1::load()
               {3.05f,0.0f,2.15f}, 1.67f, false, ObjectAnimation::Rock, -90.0f);
     alphabetObject_ = objects.size();
     addObject("Alphabet wall", PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Byers_Alphabet_Lights.obj",
-              {0.0f,0.0f,-3.64f}, 2.62f, false, ObjectAnimation::Rock, 0.0f, false);
+              {0.0f,0.0f,-3.64f}, 2.62f, true, ObjectAnimation::Rock, 0.0f, false);
+
+    objects.back().cameraOffset = glm::vec3(0.0f, 0.0f, 4.5f);
+    objects.back().interactionRange = 3.0f;
+    objects.back().maxViewAngleDeg = 45.0f;
     // Both light assets share an origin. Undo the ceiling model's bounds centering
     // with this placement so the strings meet the top of the alphabet wall.
     addObject("Ceiling string lights", PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Ceiling_String_Lights.obj",

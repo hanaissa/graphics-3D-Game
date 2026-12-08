@@ -112,23 +112,42 @@ glm::vec3 Scene::getObjectCenter(int index) const
     return object.transform.position + glm::vec3(0.0f, height * 0.5f, 0.0f);
 }
 
-int Scene::findInteractiveObject(glm::vec3 eye, glm::vec3 direction) const
-{
+
+glm::vec3 Scene::getInteractionCameraPosition(int index) const {
+    const WorldObject& object = objects.at(index);
+
+    return getObjectCenter(index) + object.cameraOffset;
+}
+
+int Scene::findInteractiveObject(glm::vec3 eye, glm::vec3 direction) const{
     int nearest = -1;
-    float nearestDistance = 3.0f;
+    float nearestDistance = 1000.0f;
+
     for (std::size_t i = 0; i < objects.size(); ++i) {
         if (!objects[i].interactive || !objects[i].visible)
             continue;
+
         glm::vec3 offset = getObjectCenter(static_cast<int>(i)) - eye;
+        offset.y = 0.0f;
+
+        glm::vec3 flatDirection = direction;
+        flatDirection.y = 0.0f;
+
         float distance = glm::length(offset);
-        if (distance < nearestDistance && (distance < 0.001f ||
-            glm::dot(glm::normalize(offset), glm::normalize(direction)) > 0.65f)) {
+
+        if (distance <= objects[i].interactionRange &&
+            distance < nearestDistance &&
+            (distance < 0.001f ||
+             glm::dot(glm::normalize(offset), glm::normalize(flatDirection)) >=
+             std::cos(glm::radians(objects[i].maxViewAngleDeg)))) {
             nearestDistance = distance;
             nearest = static_cast<int>(i);
         }
     }
+
     return nearest;
 }
+
 
 bool Scene::interact(int index)
 {

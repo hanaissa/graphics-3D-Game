@@ -7,12 +7,18 @@ void Scene2::load()
     lighting_ = LightingManager{};
     name = "Forest clearing";
     outdoor = true;
-    bounds = {-10.0f,10.0f,-8.0f,8.0f};
+    bounds.minX = -10.0f;
+    bounds.maxX = 10.0f;
+    bounds.minZ = -8.0f;
+    bounds.maxZ = 8.0f;
     spawnPosition = {0.0f,0.0f,4.0f};
     backgroundColor = {0.055f,0.08f,0.12f};
     // Reuse furniture until dedicated forest props are added to assets/scene2.
     addObject("Abandoned television", PROJECT_ROOT "/assets/scene1/television/Game_2K/Vintage_CRT_Television.obj",
               {-2.0f,0.0f,-1.0f}, 1.3f, true, ObjectAnimation::Float);
+    objects.back().cameraOffset = glm::vec3(0.0f, 0.8f, 3.5f);
+    objects.back().interactionRange = 3.0f;
+    objects.back().maxViewAngleDeg = 45.0f;
     addObject("Old ottoman", PROJECT_ROOT "/assets/scene1/ottoman/Vintage_Crochet_Ottoman.obj",
               {2.0f,0.0f,-1.5f}, 0.65f);
     // The supplied STL has no texture and uses Z-up. Render its material color

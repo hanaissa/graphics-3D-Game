@@ -39,7 +39,7 @@ bool InteractionManager::tryInteract(const Player& p) {
     }
     this->active = objs;
      objs->startInteraction();
-     this->camera.focusOnObject(objs->getCameraWorldPosition());
+     this->camera.focusOnObject(objs->getCameraWorldPosition(),objs->getCameraWorldTarget());
      this->state = InteractionState::Playing;
      this->startedThisFrame = true;
 

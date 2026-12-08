@@ -1,0 +1,16 @@
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/CMakeFiles/lab_glad.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/CMakeFiles/camera_under_test.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/CMakeFiles/camera_numerical.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/CMakeFiles/camera_regression.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/CMakeFiles/camera_visual.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/CMakeFiles/test.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/CMakeFiles/edit_cache.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/CMakeFiles/rebuild_cache.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/vendor/glfw/CMakeFiles/test.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/vendor/glfw/CMakeFiles/edit_cache.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/vendor/glfw/CMakeFiles/rebuild_cache.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/vendor/glfw/src/CMakeFiles/glfw.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/vendor/glfw/src/CMakeFiles/update_mappings.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/vendor/glfw/src/CMakeFiles/test.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/vendor/glfw/src/CMakeFiles/edit_cache.dir
+C:/Users/hossa/Desktop/graphics-3D-Game/output/camera-review/vendor/glfw/src/CMakeFiles/rebuild_cache.dir

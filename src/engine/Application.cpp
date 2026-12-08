@@ -14,6 +14,10 @@
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
+#include "../navigation/Player.h"
+#include "../navigation/PlayerController.h"
+
+
 
 namespace stranger_things
 {
@@ -91,7 +95,9 @@ namespace stranger_things
                 FrameTime time(glfwGetTime());
                 // A lab-style preview position until Member 2 supplies the player.
                 glm::vec3 previewPosition = scenes.getActiveScene().spawnPosition;
-                glm::vec3 playerFront(0.0f, 0.0f, -1.0f); // to save the direction the player facing
+                glm::vec3 playerFront = camera.getNormalizedDirection();
+                playerFront.y = 0.0f;
+                playerFront = glm::normalize(playerFront); 
                 bool focusing = false;
                 double lastMouseX, lastMouseY;
                 input.getMousePosition(lastMouseX, lastMouseY);
@@ -138,7 +144,7 @@ namespace stranger_things
                             if (oldMode == CameraMode::ThirdPerson && cameraController.getCameraMode() == CameraMode::FirstPerson)
                             {
                                 float yaw = glm::degrees(std::atan2(playerFront.z, playerFront.x));
-                                cameraController.resetNavigationCamera(yaw, -12.0f);
+                                cameraController.resetNavigationCamera(yaw, camera.getPitch());
                             }
                         }
                     }
@@ -219,10 +225,15 @@ namespace stranger_things
                         focusing = false;
                     }
                     cameraController.update(previewPosition, playerFront, sceneCenter);
-                    int target = scene.findInteractiveObject(camera.getPosition(), camera.getNormalizedDirection());
+                    if (cameraController.getCameraMode() == CameraMode::ThirdPerson && !focusing) {
+                        camera.setPosition(scene.bounds.clampPosition(camera.getPosition()));
+
+                        camera.lookAtTarget(previewPosition + glm::vec3(0.0f, 1.0f, 0.0f));
+}
+                    int target = scene.findInteractiveObject(previewPosition,playerFront);
                     if (input.isKeyJustPressed(GLFW_KEY_E) && scene.interact(target))
                     {
-                        cameraController.focusOnObject(scene.getObjectCenter(target));
+                        cameraController.focusOnObject(scene.getInteractionCameraPosition(target),scene.getObjectCenter(target));
                         focusing = true;
                     }
                     std::string title = "Stranger Things | " + scene.name +

@@ -189,7 +189,7 @@ int runMember1SmokeTest()
         controller.setCameraMode(mode);
         controller.update({0,0,3},{0,0,-1},{0,1,0});
         glm::mat4 view = camera.getViewMatrix();
-        controller.focusOnObject({1,1,-2});
+        controller.focusOnObject({1,1,0}, {1,1,-2});
         controller.restoreCamera();
         glm::mat4 restored = camera.getViewMatrix();
         require(controller.getCameraMode() == mode, "Interaction camera mode was not restored");
@@ -384,7 +384,7 @@ int runProductionLightingAudit()
         cameraController.setCameraMode(mode);
         cameraController.update({0,0,3},{0,0,-1},{0,1,0});
         const auto before=camera.getViewMatrix();
-        cameraController.focusOnObject({1,1,-2});
+        cameraController.focusOnObject({1,1,0}, {1,1,-2});
         cameraController.restoreCamera();
         const auto after=camera.getViewMatrix();
         require(cameraController.getCameraMode()==mode,"Camera mode lost after focus");
