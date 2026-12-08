@@ -247,5 +247,7 @@ namespace stranger_things
         glfwDestroyWindow(window);
         glfwTerminate();
         return result;
+
+        int x=0;
     }
 }
