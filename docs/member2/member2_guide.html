@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Member 2 Guide</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  :root {
+    --ink: #1d1f24; --muted: #5d6370; --line: #d9dce3; --soft: #f4f5f8;
+    --accent: #a3171c; --accent-soft: #fbeceb; --ok: #1f6f43; --ok-soft: #e8f4ec;
+    --warn: #8a5a00; --warn-soft: #fdf4e1; --code: #f6f7f9;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink);
+         font-size: 10.2pt; line-height: 1.45; margin: 0; background: #fff; }
+  h1 { font-size: 23pt; margin: 0 0 4px; letter-spacing: -0.3px; }
+  h2 { font-size: 15pt; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--accent);
+       break-after: avoid; }
+  h3 { font-size: 12pt; margin: 16px 0 6px; break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: 12px 0 4px; color: var(--muted); text-transform: uppercase;
+       letter-spacing: .5px; break-after: avoid; }
+  p { margin: 5px 0 7px; }
+  ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.9pt; background: var(--code);
+         padding: 0 3px; border-radius: 3px; }
+  pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.5pt; background: var(--code);
+        border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin: 6px 0 10px;
+        white-space: pre-wrap; line-height: 1.38; break-inside: avoid; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 9.2pt; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  td code { font-size: 8.3pt; }
+  .methods td:first-child { width: 42%; }
+  .cover { border-left: 6px solid var(--accent); padding: 4px 0 4px 16px; margin: 0 0 14px; }
+  .sub { color: var(--muted); font-size: 11pt; margin: 0; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .pill { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px;
+          font-size: 8.8pt; }
+  .pill.red { background: var(--accent-soft); border-color: #efc3c1; color: var(--accent); font-weight: 600; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0 12px;
+         break-inside: avoid; }
+  .box.warn { background: var(--warn-soft); border-color: #efd9a6; }
+  .box.warn strong:first-child { color: var(--warn); }
+  .box.ok { background: var(--ok-soft); border-color: #bfdfca; }
+  .box.ok strong:first-child { color: var(--ok); }
+  .box.red { background: var(--accent-soft); border-color: #efc3c1; }
+  .box.red strong:first-child { color: var(--accent); }
+  .box p:first-child { margin-top: 0; } .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 7.6pt; font-weight: 700; border-radius: 4px; padding: 0 5px;
+         margin-left: 4px; vertical-align: 1px; }
+  .tag.req { background: var(--accent-soft); color: var(--accent); }
+  .tag.opt { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+  .tag.edit { background: var(--warn-soft); color: var(--warn); }
+  .tag.new { background: var(--ok-soft); color: var(--ok); }
+  .check li { list-style: none; margin-left: -16px; }
+  .check li::before { content: "\2610"; margin-right: 7px; color: var(--muted); }
+  .page-break { break-before: page; }
+  .toc ol { columns: 2; column-gap: 28px; }
+  .flow { display: flex; align-items: stretch; gap: 6px; margin: 8px 0 12px; flex-wrap: wrap; }
+  .flow div { flex: 1; min-width: 115px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px;
+              background: var(--soft); font-size: 8.8pt; }
+  .flow div b { display: block; font-size: 9.5pt; margin-bottom: 2px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Member 2 Guide: Player, Navigation &amp; Interactions</h1>
+  <p class="sub">StrangerThings · DMET 502 Computer Graphics, Winter 2026 · Project 2: 3D World Navigation</p>
+  <div class="meta">
+    <span class="pill red">Deadline: Sat 12 Dec 2026, 11:59 PM</span>
+    <span class="pill">Written 7 Dec 2026</span>
+    <span class="pill">Repo: graphics-3D-Game (main)</span>
+  </div>
+</div>
+
+<p>This guide lists everything Member 2 owns: every class and method to write, the models to find, what to agree on with the other three members, how to test it, and a day-by-day plan. It describes <em>what</em> each method must do and the maths it needs, but leaves the code to you. When you finish a class, send me the <code>.h</code> and <code>.cpp</code> (plus test output or a screenshot) and I'll check it against this guide and the brief.</p>
+
+<div class="toc box">
+<strong>Contents</strong>
+<ol>
+  <li>What you own (brief → your code)</li>
+  <li>Models to find and prepare</li>
+  <li>Agreements with M1, M3 and M4</li>
+  <li>Conventions (units, axes, yaw)</li>
+  <li>Files you create or edit</li>
+  <li>Class specs: Transform, WorldBounds</li>
+  <li>Class specs: Player, PlayerController, Collision</li>
+  <li>Class specs: ObjectAnimation</li>
+  <li>Class specs: InteractiveObject</li>
+  <li>Class specs: InteractionManager</li>
+  <li>How it plugs into the frame loop</li>
+  <li>Interactive objects design sheet</li>
+  <li>Tests to write (tests/member2)</li>
+  <li>Day-by-day plan</li>
+  <li>Definition of done</li>
+  <li>How to send work for review</li>
+</ol>
+</div>
+
+<h2>1. What you own</h2>
+<p>Every line of the brief that touches the player, movement or object interaction is yours. The right-hand column shows where it lives in your code.</p>
+<table>
+<tr><th style="width:52%">Requirement in the brief</th><th>Where you implement it</th></tr>
+<tr><td>W/S forward/back, A/D left/right</td><td><code>PlayerController::update</code></td></tr>
+<tr><td>Movement is time-based (same speed at any frame rate)</td><td>Multiply by <code>deltaTime</code> in <code>PlayerController</code></td></tr>
+<tr><td>Arrow keys turn the view left/right <span class="muted small">(up/down is Member 3's camera pitch)</span></td><td><code>Player::turn</code> via <code>PlayerController</code></td></tr>
+<tr><td>Player can't leave the scene (left, right, forward, back)</td><td><code>WorldBounds::clamp</code> + <code>PlayerController</code></td></tr>
+<tr><td>A model for the player is required</td><td><code>Player</code> + your character model</td></tr>
+<tr><td>E interacts with the nearest object</td><td><code>InteractionManager::tryInteract</code></td></tr>
+<tr><td>Each object has its own distance and viewing angle; E outside them does nothing</td><td><code>InteractiveObject::isWithinRange / isWithinViewAngle</code></td></tr>
+<tr><td>Each object has its own camera position; camera moves there and the object fills the view</td><td><code>InteractionConfig</code> → Member 3's <code>focusOnObject</code></td></tr>
+<tr><td>Object visibly responds; more than one type of animation</td><td><code>ObjectAnimation</code> (rotate / translate / scale / colour)</td></tr>
+<tr><td>Afterwards the camera returns and the object resets</td><td><code>InteractionManager::finishInteraction</code></td></tr>
+<tr><td>Horror mode: objects animate on their own</td><td><code>InteractiveObject::setHorrorMode</code> (for your own objects)</td></tr>
+<tr><td>Player can move normally in every camera view</td><td>Movement depends only on the player's yaw, never on the camera mode</td></tr>
+<tr><td>All 8 interactive objects (4 per scene), each with its own model matrix and at least two animation types</td><td><code>InteractiveObject</code> + section 12 design sheet</td></tr>
+</table>
+
+<h2>2. Models to find and prepare</h2>
+<p>You own <strong>all 8 interactive objects</strong> (4 per scene) and the characters. Scene 1's models are already in the repo (checked 7 Dec). What's still missing is below.</p>
+
+<table>
+<tr><th style="width:24%">Item</th><th style="width:20%">State</th><th>What you need to do</th></tr>
+<tr><td>Scene 1: telephone, television, coffee table</td><td>In repo, textured, moving parts are separate</td><td>Nothing to find. Use the <code>game/</code> or <code>Game_2K/</code> versions. Coffee table: the shell reliefs (<code>Shellwork_Individual_Shell_Reliefs</code>) cover both the box and its lid, so in Blender move the lid's reliefs (above Y ≈ 0.504) into <code>Shellwork_Box_Separate_Lid</code>, or the lid opens and leaves them behind.</td></tr>
+<tr><td>Scene 1: <strong>secret book</strong> (new)</td><td><strong>Missing</strong></td><td>The bookshelf's books are merged per shelf, so one can't slide out. Download one textured hardcover book, <strong>write your message on its cover texture</strong> in an image editor, and save it to <code>assets/scene1/secret_book/</code>. Size ≈ 0.22 × 0.16 × 0.04 m.</td></tr>
+<tr><td>Scene 1: static models</td><td>In repo</td><td>Sofa, armchair, ottoman, bookshelf, brown lamp and carpet are static. With the book, Scene 1 has 10 models (minimum 8).</td></tr>
+<tr><td>Scene 2: 4 interactive + 4 static castle models</td><td><strong>Missing</strong></td><td>Agree the list with the team. Each interactive one needs a separate moving part, or must look good animated as a whole.</td></tr>
+<tr><td>Player: Eleven; Will as a static model</td><td>In Drive, <strong>not usable yet</strong></td><td>Will's <code>.stl</code> has no textures, and Eleven is extracted from a commercial game. Replace both with free, textured fan models.</td></tr>
+</table>
+
+<h4>Where to look (free, legal)</h4>
+<ul>
+  <li><strong>Sketchfab</strong>: tick "Downloadable", read the licence (CC-BY means you credit the author in the video).</li>
+  <li><strong>Quaternius</strong> and <strong>Kenney</strong>: CC0 packs (characters, castle/dungeon props). No credit required.</li>
+  <li><strong>Poly Pizza</strong>: CC0/CC-BY low-poly models.</li>
+  <li><strong>Mixamo</strong>: free rigged humans for the player (needs an Adobe account; export as FBX, convert to OBJ in Blender if M1's loader is OBJ-only).</li>
+</ul>
+
+<h4>Pick a model only if</h4>
+<ul>
+  <li>It comes with <strong>image textures</strong> (base colour at least). Flat colours fail the brief.</li>
+  <li>It's under ~50k triangles (the existing telephone "game" version is 23k, which is a good size).</li>
+  <li>For the door: it's a single piece you can rotate as a whole. For anything with moving parts, the moving part must be a <em>separate file</em> or mesh.</li>
+  <li>Its complexity is comparable to the other members' models (team rule 5).</li>
+</ul>
+
+<h4>Prepare each model in Blender (≈20 min per model)</h4>
+<ol>
+  <li>Import, then check the size in metres (door ≈ 2.1 m tall, person ≈ 1.7 m, phone ≈ 0.25 m). Scale and <strong>Apply → All Transforms</strong>.</li>
+  <li>Put the origin at the <strong>bottom centre</strong> (feet on Y = 0). For the door, put it on the <strong>hinge edge</strong> instead, which makes the swing trivial.</li>
+  <li>Make the model face <strong>+Z</strong> (the same as the existing assets, see their README.txt).</li>
+  <li>Export <strong>OBJ + MTL</strong>, Y-up, "Triangulate faces" on, textures with <strong>relative</strong> paths.</li>
+  <li>Save to <code>assets/scene1/&lt;name&gt;/</code>, <code>assets/scene2/&lt;name&gt;/</code> or <code>assets/characters/player/</code>, next to their textures.</li>
+  <li>Write down the real height and any offset; you'll need them for <code>Transform</code> and the camera position.</li>
+</ol>
+
+<div class="box red">
+<p><strong>Repo clean-up (team).</strong> The Scene 1 meshes are now committed, but <code>*.obj</code> was removed from <code>.gitignore</code> completely, so about 24 Windows compiler files in <code>tests/member3/sofa/build/</code> were committed too. Put <code>*.obj</code> back, add <code>!assets/**/*.obj</code> under it, and run <code>git rm -r --cached tests/member3/sofa/build</code>. New models (book, castle, characters) must go under <code>assets/</code> so the exception covers them.</p>
+</div>
+
+<h2>3. Agreements with the other members</h2>
+<p>Settle these on day 1 in the group chat. Each one changes a signature in your code.</p>
+
+<h3>With Member 1 (engine, scenes, integration)</h3>
+<table>
+<tr><th style="width:38%">Ask</th><th>Why you need it</th></tr>
+<tr><td>Which model formats the loader reads (Assimp: OBJ/FBX/GLB; tinyobjloader: OBJ only)</td><td>Decides what you export from Blender.</td></tr>
+<tr><td>The draw call: e.g. <code>model.draw(shader, modelMatrix)</code></td><td><code>Player::draw</code> calls it.</td></tr>
+<tr><td><strong>Per-part drawing:</strong> <code>Model3D</code> keeps each OBJ <code>o</code> object as its own mesh with its name, and offers <code>meshCount()</code>, <code>meshName(i)</code> and <code>drawMesh(i, shader)</code></td><td>The handset, TV doors and box lid move on their own. Assimp keeps the names by default, so it's a small addition. <strong>Ask this first: all of section 12 depends on it.</strong></td></tr>
+<tr><td>Whether M1 writes <code>Transform::toMatrix()</code> (in the split M1 owns "reusable model transformation functions")</td><td>If not, you write it (section 6). Don't write it twice.</td></tr>
+<tr><td>Input API, e.g. <code>isKeyDown(key)</code> and <code>wasKeyPressed(key)</code> (true only on the frame the key goes down)</td><td>You need held keys for WASD and a single press for E.</td></tr>
+<tr><td>Each scene exposes its <code>WorldBounds</code>, spawn point/yaw and a list of <code>InteractiveObject*</code></td><td>You reset bounds and objects on scene switch.</td></tr>
+<tr><td>The scene-switch call invokes <code>interactionManager.onSceneChanged(...)</code> and <code>player.respawn(...)</code></td><td>Switching mid-interaction must not leave the camera stuck.</td></tr>
+<tr><td>Where <code>deltaTime</code> comes from (one value per frame, clamped to ~0.1 s)</td><td>All movement and animation use it.</td></tr>
+</table>
+
+<h3>With Member 3 (camera)</h3>
+<table>
+<tr><th style="width:38%">Ask</th><th>Why</th></tr>
+<tr><td>Change <code>focusOnObject(glm::vec3 objectPosition)</code> to <code>focusOnObject(glm::vec3 cameraPosition, glm::vec3 target)</code></td><td>Today it only turns the camera towards the object from wherever it is. The brief requires moving to a <em>predefined position</em> per object so the object fills the view.</td></tr>
+<tr><td><strong>The player owns yaw.</strong> Left/right arrows turn the player (you). Up/down arrows are camera pitch (M3). In first person the camera copies <code>player.getYaw()</code> every frame, e.g. <code>camera.setOrientation(player.getYaw(), pitch)</code>.</td><td>Today first-person yaw lives only in the camera. If both of you turn, "forward" and "where I look" drift apart.</td></tr>
+<tr><td>Use <code>player.getEyeHeight()</code> instead of the hard-coded <code>1.7f</code>, and <code>bounds.center()</code> as <code>sceneCenter</code></td><td>One source of truth per scene.</td></tr>
+<tr><td>Who hides the player model in first person: you expose <code>Player::setVisible</code>, M3 or M1 calls it when the mode changes</td><td>Otherwise the camera is inside the head.</td></tr>
+<tr><td>A way to read whether the camera is focusing (e.g. <code>isFocusing()</code>)</td><td>Useful for tests and to block the view buttons during an interaction (already done in <code>setCameraMode</code>).</td></tr>
+</table>
+
+<h3>With Member 4 (shaders, horror)</h3>
+<table>
+<tr><th style="width:38%">Ask</th><th>Why</th></tr>
+<tr><td>A <code>uniform vec3 uTint</code> in the fragment shader that multiplies the texture colour (default white), plus optionally <code>uEmissive</code> for a glow</td><td>Your colour-change animation sets it per object.</td></tr>
+<tr><td>How horror on/off is broadcast (callback or a bool you read each frame)</td><td>You forward it to <code>InteractionManager::setHorrorMode</code>.</td></tr>
+<tr><td>Uniform name for the model matrix (e.g. <code>uModel</code>)</td><td>Used in your draw calls.</td></tr>
+</table>
+
+<h2>4. Conventions (use these everywhere)</h2>
+<ul>
+  <li><strong>Units</strong>: 1 unit = 1 metre. Ground is the plane Y = 0. Walking speed ≈ 3 m/s, turning ≈ 90°/s.</li>
+  <li><strong>Up</strong> is +Y. Movement happens only in X and Z. The player's Y stays at 0 (feet on the floor).</li>
+  <li><strong>Yaw</strong> is in degrees and uses <em>the same formula as Camera.cpp</em>:<br>
+      <code>front = normalize( (cos(yaw), 0, sin(yaw)) )</code>, so yaw −90° faces −Z, yaw 0° faces +X and yaw 90° faces +Z.</li>
+  <li><strong>Right</strong> = <code>normalize(cross(front, (0,1,0)))</code>, the same as <code>Camera::calculateRight</code>.</li>
+  <li><strong>Angles</strong>: store degrees, convert with <code>glm::radians</code> right before <code>cos/sin/rotate</code>. Mixing them up is the #1 bug.</li>
+  <li><strong>Time</strong>: every speed is "per second" and is multiplied by <code>deltaTime</code> (seconds).</li>
+  <li><strong>Namespace</strong>: everything in <code>stranger_things</code>, like the existing headers.</li>
+</ul>
+
+<h2>5. Files you create or edit</h2>
+<table>
+<tr><th style="width:44%">File</th><th>Status</th></tr>
+<tr><td><code>src/common/Transform.h</code></td><td><span class="tag edit">EDIT</span> only if M1 isn't writing it</td></tr>
+<tr><td><code>src/common/WorldBounds.h</code></td><td><span class="tag edit">EDIT</span> you already added the four fields; add the methods</td></tr>
+<tr><td><code>src/navigation/Player.h / .cpp</code></td><td><span class="tag edit">EDIT</span> currently empty stubs</td></tr>
+<tr><td><code>src/navigation/PlayerController.h / .cpp</code></td><td><span class="tag edit">EDIT</span> currently empty stubs</td></tr>
+<tr><td><code>src/navigation/Collision.h / .cpp</code></td><td><span class="tag new">NEW</span> <span class="tag opt">OPTIONAL</span> furniture collision</td></tr>
+<tr><td><code>src/interactions/ObjectAnimation.h / .cpp</code></td><td><span class="tag new">NEW</span> (the "AnimationController" from the split)</td></tr>
+<tr><td><code>src/interactions/InteractiveObject.h / .cpp</code></td><td><span class="tag edit">EDIT</span> currently empty stubs</td></tr>
+<tr><td><code>src/interactions/InteractionManager.h / .cpp</code></td><td><span class="tag edit">EDIT</span> currently empty stubs</td></tr>
+<tr><td><code>CMakeLists.txt</code></td><td><span class="tag edit">EDIT</span> add each new <code>.cpp</code> to <code>add_executable</code></td></tr>
+<tr><td><code>tests/member2/</code></td><td><span class="tag new">NEW</span> standalone GLM-only tests (like <code>tests/member3</code>)</td></tr>
+</table>
+
+<h2>6. Class specs: shared types</h2>
+
+<h3>Transform <span class="tag edit">src/common/Transform.h</span></h3>
+<p>Where a model sits in the world. Every model gets its own one, which is the brief's "own model matrix".</p>
+<pre><code>struct Transform {
+    glm::vec3 position{0.0f};
+    glm::vec3 rotationDeg{0.0f};   // x = pitch, y = yaw, z = roll, in degrees
+    glm::vec3 scale{1.0f};
+    glm::mat4 toMatrix() const;
+};</code></pre>
+<table class="methods">
+<tr><th>Method</th><th>What it must do</th></tr>
+<tr><td><code>glm::mat4 toMatrix() const</code></td><td>Return <code>T · Ry · Rx · Rz · S</code>: start from identity, translate, then rotate Y, X, Z (each with <code>glm::radians</code>), then scale. Read right-to-left: the model is scaled first, rotated, and moved last. If you scale after translating, the position gets scaled too.</td></tr>
+</table>
+
+<h3>WorldBounds <span class="tag edit">src/common/WorldBounds.h</span></h3>
+<p>The rectangle (in X/Z) the player must stay inside. Give the four fields default values (e.g. <code>-5</code> and <code>5</code>) so an uninitialised struct can't trap the player at random coordinates.</p>
+<table class="methods">
+<tr><th>Method</th><th>What it must do</th></tr>
+<tr><td><code>bool contains(const glm::vec3&amp; p, float margin = 0.0f) const</code></td><td>True if <code>minX+margin ≤ p.x ≤ maxX−margin</code> and the same for Z. Ignore Y.</td></tr>
+<tr><td><code>glm::vec3 clamp(const glm::vec3&amp; p, float margin = 0.0f) const</code></td><td>Clamp X and Z <em>separately</em> into <code>[min+margin, max−margin]</code>; keep Y unchanged. Clamping each axis on its own is what makes the player slide along a wall instead of sticking to it.</td></tr>
+<tr><td><code>glm::vec3 center() const</code></td><td><code>((minX+maxX)/2, 0, (minZ+maxZ)/2)</code>. Member 3 uses it for the top/front/side views.</td></tr>
+<tr><td><code>float width() const</code>, <code>float depth() const</code></td><td><code>maxX−minX</code> and <code>maxZ−minZ</code>. M3 needs them to frame the whole scene.</td></tr>
+</table>
+<p class="small muted">Include <code>&lt;glm/glm.hpp&gt;</code> in this header now that it uses <code>glm::vec3</code>. Set the bounds a little inside the walls so the camera in third person doesn't poke through them.</p>
+
+<h2>7. Class specs: navigation</h2>
+
+<h3>Player <span class="tag edit">src/navigation/Player.h/.cpp</span></h3>
+<p>Pure state: where the player is, where they face, and how to draw them. No keyboard code here.</p>
+<pre><code>class Player {
+public:
+    Player(glm::vec3 spawnPosition = glm::vec3(0.0f), float spawnYawDeg = -90.0f);
+    // ...methods below...
+private:
+    glm::vec3 position;
+    float yawDeg;
+    float moveSpeed   = 3.0f;    // metres per second
+    float turnSpeed   = 90.0f;   // degrees per second
+    float radius      = 0.3f;    // body size for bounds/collision
+    float eyeHeight   = 1.6f;
+    Model3D*  model   = nullptr; // owned by M1's resource loader, not by Player
+    Transform modelCorrection;   // scale + yaw offset so the mesh faces 'front'
+    bool visible      = true;
+};</code></pre>
+<table class="methods">
+<tr><th>Method</th><th>What it must do</th></tr>
+<tr><td><code>glm::vec3 getPosition() const</code><br><code>void setPosition(const glm::vec3&amp; p)</code></td><td>Getter/setter. Force <code>y = 0</code> in the setter.</td></tr>
+<tr><td><code>float getYaw() const</code><br><code>void setYaw(float deg)</code></td><td>Store degrees. Wrap into <code>[-180, 180)</code> or <code>[0, 360)</code> so the number never grows forever (use <code>std::fmod</code>).</td></tr>
+<tr><td><code>void turn(float deltaYawDeg)</code></td><td><code>setYaw(yaw + delta)</code>.</td></tr>
+<tr><td><code>glm::vec3 getFront() const</code></td><td><code>normalize((cos(rad(yaw)), 0, sin(rad(yaw))))</code>. Y must be exactly 0, so looking up/down never changes walking direction.</td></tr>
+<tr><td><code>glm::vec3 getRight() const</code></td><td><code>normalize(cross(getFront(), (0,1,0)))</code>.</td></tr>
+<tr><td><code>float getMoveSpeed() const</code>, <code>getTurnSpeed()</code>, <code>getRadius()</code>, <code>getEyeHeight()</code></td><td>Getters. Optionally setters for speeds, to tune per scene.</td></tr>
+<tr><td><code>void setModel(Model3D* m, const Transform&amp; correction)</code></td><td>Remember the mesh and its correction (e.g. scale 0.01 for a centimetre model, or a yaw offset if it doesn't face +Z).</td></tr>
+<tr><td><code>glm::mat4 getModelMatrix() const</code></td><td><code>translate(position) · rotateY(radians(90 − yaw)) · modelCorrection.toMatrix()</code>.<br><span class="small">Why <code>90 − yaw</code>: <code>rotateY(θ)</code> turns +Z into <code>(sin θ, 0, cos θ)</code>. You want that to equal <code>(cos yaw, 0, sin yaw)</code>, so θ = 90° − yaw. Test it: at yaw 90 the model must still face +Z.</span></td></tr>
+<tr><td><code>void setVisible(bool v)</code>, <code>bool isVisible() const</code></td><td>Hidden in first person.</td></tr>
+<tr><td><code>void draw(ShaderProgram&amp; shader) const</code></td><td>If visible and the model is set, draw with <code>getModelMatrix()</code> using M1's draw call.</td></tr>
+<tr><td><code>void respawn(const glm::vec3&amp; pos, float yawDeg)</code></td><td>Used on scene switch.</td></tr>
+</table>
+
+<h3>PlayerController <span class="tag edit">src/navigation/PlayerController.h/.cpp</span></h3>
+<p>Turns key states into movement. It takes plain booleans, not GLFW, so you can unit-test it without a window.</p>
+<pre><code>struct MovementInput {
+    bool forward = false, backward = false, left = false, right = false;  // W S A D
+    bool turnLeft = false, turnRight = false;                             // Left / Right arrows
+};
+
+class PlayerController {
+public:
+    explicit PlayerController(Player&amp; player);
+    // ...methods below...
+private:
+    Player&amp;     player;
+    WorldBounds bounds;
+    bool enabled          = true;
+    bool hitBoundary      = false;   // this frame only
+    bool moving           = false;   // this frame only
+};</code></pre>
+<table class="methods">
+<tr><th>Method</th><th>What it must do</th></tr>
+<tr><td><code>void setBounds(const WorldBounds&amp; b)</code></td><td>Called on scene load/switch.</td></tr>
+<tr><td><code>void setEnabled(bool e)</code>, <code>bool isEnabled() const</code></td><td>Disabled while an interaction plays, so the player can't walk away while the camera is framing an object.</td></tr>
+<tr><td><code>void update(const MovementInput&amp; in, float dt)</code></td><td>Reset the per-frame flags, return if disabled or <code>dt ≤ 0</code>, then call <code>applyRotation</code> before <code>applyMovement</code> (so you walk in the new direction this frame).</td></tr>
+<tr><td><code>void applyRotation(const MovementInput&amp; in, float dt)</code></td><td><code>turn(±turnSpeed · dt)</code>. Right arrow = clockwise when seen from above. With this yaw formula that's <strong>+yaw</strong> (−90 → 0 goes from −Z to +X, which is to the right). Check it in the running game.</td></tr>
+<tr><td><code>glm::vec3 computeMoveDirection(const MovementInput&amp; in) const</code></td><td><code>dir = front·(W−S) + right·(D−A)</code>. If <code>length(dir) &gt; 0</code>, normalise it; otherwise return zero. Without the normalise, diagonal walking is 41% faster.</td></tr>
+<tr><td><code>void applyMovement(const MovementInput&amp; in, float dt)</code></td><td><code>wanted = pos + dir · speed · dt</code>, then <code>clamped = bounds.clamp(wanted, radius)</code>. If <code>clamped != wanted</code>, set <code>hitBoundary</code>. Set <code>moving</code> if the position changed. Then <code>player.setPosition(clamped)</code>.</td></tr>
+<tr><td><code>bool hitBoundaryThisFrame() const</code>, <code>bool isMoving() const</code></td><td>For the bonus sounds (footsteps, bump) and for debugging.</td></tr>
+</table>
+<div class="box warn"><p><strong>Movement works in every view.</strong> Movement only uses the player's yaw, never the camera, so top/front/side views need no special code. In the top view, W moves the character the way it's facing, which is what the brief means by "move the player normally".</p></div>
+
+<h3>Collision <span class="tag new">src/navigation/Collision.h/.cpp</span> <span class="tag opt">OPTIONAL: do last</span></h3>
+<p>Stops the player walking through the sofa. Not in the brief, but it makes the scene feel real. Skip it if you're short on time.</p>
+<table class="methods">
+<tr><th>Item</th><th>What it must do</th></tr>
+<tr><td><code>struct Obstacle { glm::vec2 min, max; };</code></td><td>A footprint rectangle (X, Z) around one piece of furniture.</td></tr>
+<tr><td><code>bool circleHitsBox(glm::vec2 c, float r, const Obstacle&amp; b)</code></td><td>Clamp <code>c</code> into the box to get the closest point; hit if the distance from <code>c</code> to it is less than <code>r</code>.</td></tr>
+<tr><td><code>glm::vec3 resolveMove(glm::vec3 from, glm::vec3 to, float r, const std::vector&lt;Obstacle&gt;&amp; obs)</code></td><td>Try moving X only; if it hits, keep the old X. Then the same for Z. This gives sliding along furniture.</td></tr>
+<tr><td><code>PlayerController::setObstacles(std::vector&lt;Obstacle&gt;)</code></td><td>Call <code>resolveMove</code> before <code>bounds.clamp</code>.</td></tr>
+</table>
+
+<h2>8. Class specs: ObjectAnimation</h2>
+<p><span class="tag new">src/interactions/ObjectAnimation.h/.cpp</span> One animation track: how an object, or one named part of it, moves or changes over time. Every interactive object holds <strong>at least two tracks of different types</strong> (see the rule box below). A <code>delay</code> lets tracks play one after another (rattle, <em>then</em> the lid opens), and <code>part</code> lets a track move only the handset, a door or a lid.</p>
+<pre><code>enum class AnimationType { Rotate, Translate, Scale, ColorChange };
+
+struct AnimationSpec {
+    AnimationType type    = AnimationType::Rotate;
+    std::string part;                           // "" = whole object, else mesh-name prefix, e.g. "Handset_"
+    float     delay       = 0.0f;               // seconds to wait after E before this track starts
+    float     duration    = 2.0f;               // seconds
+    bool      returnToStart = false;            // true: goes 0 -&gt; 1 -&gt; 0 within duration
+    int       cycles      = 0;                  // &gt;0: oscillates (ringing / shaking)
+    glm::vec3 pivot{0.0f};                      // rotate/scale around this local point (hinge)
+    glm::vec3 axis{0.0f, 1.0f, 0.0f};           // Rotate
+    float     angleDeg    = 90.0f;              // Rotate
+    glm::vec3 offset{0.0f};                     // Translate, local units
+    glm::vec3 targetScale{1.0f};                // Scale
+    glm::vec3 targetColor{1.0f};                // ColorChange (multiplies the texture)
+};</code></pre>
+<table class="methods">
+<tr><th>Method</th><th>What it must do</th></tr>
+<tr><td><code>explicit ObjectAnimation(const AnimationSpec&amp; spec)</code></td><td>Store the spec; start stopped at time 0.</td></tr>
+<tr><td><code>void play()</code></td><td><code>elapsed = 0; playing = true; finished = false;</code></td></tr>
+<tr><td><code>void update(float dt)</code></td><td>If playing, <code>elapsed += dt</code>. When <code>elapsed ≥ delay + duration</code>, set <code>elapsed = delay + duration</code>, <code>playing = false</code>, <code>finished = true</code>.</td></tr>
+<tr><td><code>bool appliesTo(const std::string&amp; meshName) const</code></td><td><code>part.empty() || meshName.rfind(part, 0) == 0</code> (the mesh name starts with the prefix). This is how one track moves all 34 <code>Handset_*</code> pieces together.</td></tr>
+<tr><td><code>AnimationType getType() const</code></td><td>Getter, used by the "two different types" check.</td></tr>
+<tr><td><code>void reset()</code></td><td>Back to time 0, not playing, not finished. After this, <code>getTransform()</code> is the identity and <code>getColorTint()</code> is white.</td></tr>
+<tr><td><code>bool isPlaying() const</code>, <code>bool isFinished() const</code></td><td>Getters.</td></tr>
+<tr><td><code>float getProgress() const</code></td><td><code>clamp((elapsed − delay) / duration, 0, 1)</code>. It stays 0 during the delay. Guard <code>duration ≤ 0</code>.</td></tr>
+<tr><td><code>float getAmount() const</code></td><td>The 0..1 "how far along" value, after shaping. Let <code>t = getProgress()</code>.<br>
+• <code>cycles &gt; 0</code>: <code>sin(2π · cycles · t) · (1 − t)</code> (shakes, then dies out)<br>
+• <code>returnToStart</code>: <code>sin(π · t)</code> (out and back)<br>
+• otherwise: smoothstep <code>t·t·(3 − 2t)</code> (eases in and out)</td></tr>
+<tr><td><code>glm::mat4 getTransform() const</code></td><td>A <em>local</em> matrix, using <code>a = getAmount()</code>:<br>
+• Rotate: <code>T(pivot) · R(a · angleDeg, axis) · T(−pivot)</code><br>
+• Translate: <code>T(a · offset)</code><br>
+• Scale: <code>T(pivot) · S(mix(1, targetScale, a)) · T(−pivot)</code><br>
+• ColorChange: identity</td></tr>
+<tr><td><code>glm::vec3 getColorTint() const</code></td><td>ColorChange: <code>max(mix(vec3(1), targetColor, a), vec3(0))</code>. With <code>cycles</code>, <code>a</code> goes negative, which makes a nice dark/bright flicker, and the <code>max</code> stops it going below black. Other types: white <code>(1,1,1)</code>.</td></tr>
+</table>
+<div class="box red"><p><strong>Rule: every interactive object has at least two animation types.</strong> Two Rotate tracks don't count; the types must differ (e.g. Translate + Rotate). Make the code enforce it: <code>InteractiveObject::hasMultipleAnimationTypes()</code> returns true only if its tracks contain two or more different <code>AnimationType</code>s. Check it for all 8 objects when the scene loads (print a warning or <code>assert</code>), and in a test.</p></div>
+<div class="box"><p><strong>Pivot trick:</strong> <code>T(p)·R·T(−p)</code> moves the hinge to the origin, rotates, then moves it back. Without it, a door spins around its centre instead of its hinge. If you put the origin on the hinge in Blender, the pivot is just <code>(0,0,0)</code>.</p></div>
+
+<h2>9. Class specs: InteractiveObject</h2>
+<p><span class="tag edit">src/interactions/InteractiveObject.h/.cpp</span> One model the player can use: its resting place, its own range, view angle and camera position, its animations and its horror idle motion. Every member's interactive objects use this class, so keep it general.</p>
+<pre><code>struct InteractionConfig {
+    float     range          = 2.0f;   // metres, measured on the floor (X/Z)
+    float     maxViewAngleDeg = 35.0f; // half-angle of the cone in front of the player
+    glm::vec3 cameraOffset{0.0f};      // where the camera flies to, in the MODEL's local space
+    glm::vec3 targetOffset{0.0f};      // what it looks at, in local space (the part's middle)
+    float     holdTime       = 0.5f;   // pause after the animation before returning
+};
+
+struct HorrorIdleSpec {               // what this object does by itself in horror mode
+    std::string part;                 // "" = whole object, else mesh-name prefix
+    glm::vec3 axis{0.0f, 1.0f, 0.0f};
+    glm::vec3 pivot{0.0f};
+    float angleDeg = 5.0f;            // amplitude
+    float speed    = 1.0f;            // cycles per second
+};
+
+class InteractiveObject {
+public:
+    InteractiveObject(std::string name, Model3D* model,
+                      const Transform&amp; base, const InteractionConfig&amp; config);
+    // ...methods below...
+private:
+    std::string name;
+    Model3D* model;
+    Transform base;                    // resting state, never modified
+    InteractionConfig config;
+    std::vector&lt;ObjectAnimation&gt; animations;
+    HorrorIdleSpec horror;
+    bool  horrorOn = false;
+    float horrorTime = 0.0f;
+    bool  interacting = false;
+    float holdTimer = 0.0f;
+};</code></pre>
+<table class="methods">
+<tr><th>Method</th><th>What it must do</th></tr>
+<tr><td><code>void addAnimation(const AnimationSpec&amp; spec)</code></td><td>Push an <code>ObjectAnimation</code>.</td></tr>
+<tr><td><code>bool hasMultipleAnimationTypes() const</code></td><td>Collect the tracks' types (e.g. into a <code>std::set</code>) and return <code>size ≥ 2</code>. Enforces the rule above.</td></tr>
+<tr><td><code>glm::vec3 getCameraWorldPosition() const</code><br><code>glm::vec3 getCameraWorldTarget() const</code></td><td><code>glm::vec3(base.toMatrix() * glm::vec4(offset, 1.0f))</code>. Because the offsets are local, the camera spot moves with the object if M1 moves or turns it, so you never re-tune it by hand.</td></tr>
+<tr><td><code>void setHorrorIdle(const HorrorIdleSpec&amp; spec)</code></td><td>Store the horror wobble.</td></tr>
+<tr><td><code>const std::string&amp; getName() const</code>, <code>const InteractionConfig&amp; getConfig() const</code></td><td>Getters.</td></tr>
+<tr><td><code>glm::vec3 getPosition() const</code></td><td><code>base.position</code> (where it stands on the floor).</td></tr>
+<tr><td><code>float horizontalDistanceTo(const glm::vec3&amp; p) const</code></td><td><code>length(vec2(p.x − pos.x, p.z − pos.z))</code>. Use X/Z only, so a tall object or chandelier isn't "out of range" because of height.</td></tr>
+<tr><td><code>bool isWithinRange(const glm::vec3&amp; playerPos) const</code></td><td><code>horizontalDistanceTo(playerPos) ≤ config.range</code>.</td></tr>
+<tr><td><code>bool isWithinViewAngle(const glm::vec3&amp; playerPos, const glm::vec3&amp; playerFront) const</code></td><td>
+1. <code>toObj = position − playerPos</code>, then set <code>y = 0</code>. If its length is ~0 (standing on it), return true.<br>
+2. Normalise <code>toObj</code> and the front (also with y = 0).<br>
+3. Return <code>dot(front, toObj) ≥ cos(radians(maxViewAngleDeg))</code>.<br>
+<span class="small">Comparing cosines avoids calling <code>acos</code>. Remember the bigger dot is the <em>smaller</em> angle.</span></td></tr>
+<tr><td><code>bool canInteract(const glm::vec3&amp; pos, const glm::vec3&amp; front) const</code></td><td><code>!interacting &amp;&amp; isWithinRange(pos) &amp;&amp; isWithinViewAngle(pos, front)</code>.</td></tr>
+<tr><td><code>void startInteraction()</code></td><td>Set <code>interacting</code>, zero <code>holdTimer</code>, <code>play()</code> every animation.</td></tr>
+<tr><td><code>void update(float dt)</code></td><td>Always: if <code>horrorOn</code>, <code>horrorTime += dt</code>. If interacting: update every animation; once all are finished, count <code>holdTimer</code> up.</td></tr>
+<tr><td><code>bool isInteractionFinished() const</code></td><td>True when interacting, all animations finished and <code>holdTimer ≥ config.holdTime</code>.</td></tr>
+<tr><td><code>void resetToInitialState()</code></td><td><code>reset()</code> every animation, <code>interacting = false</code>. The model must snap back to <code>base</code> with a white tint. This is the brief's "return to its initial state".</td></tr>
+<tr><td><code>void setHorrorMode(bool on)</code></td><td>Store it. When turned off, set <code>horrorTime = 0</code> so the wobble ends at rest.</td></tr>
+<tr><td><code>glm::mat4 getMeshMatrix(const std::string&amp; meshName) const</code></td><td><code>base.toMatrix() · horrorMatrix · anim₁ · anim₂ · …</code>, using only the tracks where <code>appliesTo(meshName)</code> is true. <code>horrorMatrix</code> is <code>T(pivot) · R(angleDeg · sin(2π · speed · horrorTime), axis) · T(−pivot)</code> if horror is on and the horror spec's part matches, otherwise identity. Animations sit <em>after</em> <code>base</code>, so pivots and offsets are in the model's own local units (the README sizes and the numbers in section 12).</td></tr>
+<tr><td><code>glm::vec3 getMeshTint(const std::string&amp; meshName) const</code></td><td>Multiply the tints of the matching tracks (white if none).</td></tr>
+<tr><td><code>void draw(ShaderProgram&amp; shader) const</code></td><td>For each mesh in the model: set <code>uModel</code> to <code>getMeshMatrix(name)</code> and <code>uTint</code> to <code>getMeshTint(name)</code>, then draw that mesh. Set <code>uTint</code> back to white at the end. <span class="small">Needs M1's <code>Model3D</code> to keep each OBJ <code>o</code> object as a named mesh and draw them one at a time (see section 3).</span></td></tr>
+</table>
+
+<h2>10. Class specs: InteractionManager</h2>
+<p><span class="tag edit">src/interactions/InteractionManager.h/.cpp</span> Decides <em>which</em> object reacts to E, runs exactly one interaction at a time, and talks to the camera.</p>
+<pre><code>enum class InteractionState { Idle, Playing };
+
+class InteractionManager {
+public:
+    explicit InteractionManager(CameraController&amp; camera);
+    // ...methods below...
+private:
+    CameraController&amp; camera;
+    std::vector&lt;InteractiveObject*&gt; objects;   // owned by the Scene (M1), not by you
+    InteractiveObject* active = nullptr;
+    InteractionState state = InteractionState::Idle;
+    bool horrorOn = false;
+    bool startedThisFrame = false;
+    std::function&lt;void(const std::string&amp;)&gt; onComplete;  // optional puzzle hook
+};</code></pre>
+<table class="methods">
+<tr><th>Method</th><th>What it must do</th></tr>
+<tr><td><code>void setObjects(std::vector&lt;InteractiveObject*&gt; objs)</code></td><td>Replace the list. Pass the current horror state to each new object.</td></tr>
+<tr><td><code>InteractiveObject* findNearestInteractable(const Player&amp; p) const</code></td><td>Loop over the objects, keep those where <code>canInteract(p.getPosition(), p.getFront())</code>, and return the one with the smallest <code>horizontalDistanceTo</code>. Return <code>nullptr</code> if none. <span class="small">An object that is closer but behind you must lose to one that is farther but in view.</span></td></tr>
+<tr><td><code>bool tryInteract(const Player&amp; p)</code></td><td>Call only on the frame E goes down (<code>wasKeyPressed</code>), or holding E would retrigger. If not Idle, return false. Find the nearest; if <code>nullptr</code>, return false and do <strong>nothing else</strong> (brief: "must not trigger any action"). Otherwise: <code>active = obj</code>, <code>obj-&gt;startInteraction()</code>, <code>camera.focusOnObject(obj-&gt;getCameraWorldPosition(), obj-&gt;getCameraWorldTarget())</code>, <code>state = Playing</code>, <code>startedThisFrame = true</code>, return true.</td></tr>
+<tr><td><code>void update(float dt)</code></td><td>Clear <code>startedThisFrame</code>. Call <code>update(dt)</code> on <em>every</em> object (horror idle runs even when nobody interacts). If Playing and <code>active-&gt;isInteractionFinished()</code>, call <code>finishInteraction()</code>.</td></tr>
+<tr><td><code>void finishInteraction()</code></td><td>Remember the name, then <code>active-&gt;resetToInitialState()</code>, <code>camera.restoreCamera()</code>, <code>active = nullptr</code>, <code>state = Idle</code>, then call <code>onComplete(name)</code> if it is set.</td></tr>
+<tr><td><code>void cancelInteraction()</code></td><td>Same as finish but without the callback. Used on scene switch.</td></tr>
+<tr><td><code>void onSceneChanged(std::vector&lt;InteractiveObject*&gt; newObjs)</code></td><td><code>cancelInteraction()</code> if busy, then <code>setObjects(newObjs)</code>. Otherwise switching scenes mid-interaction leaves the camera locked.</td></tr>
+<tr><td><code>bool isBusy() const</code></td><td><code>state != Idle</code>. The loop uses it to disable <code>PlayerController</code>.</td></tr>
+<tr><td><code>InteractiveObject* getActiveObject() const</code></td><td>Getter.</td></tr>
+<tr><td><code>void setHorrorMode(bool on)</code></td><td>Store it and forward it to every object.</td></tr>
+<tr><td><code>void setOnInteractionComplete(std::function&lt;void(const std::string&amp;)&gt; cb)</code></td><td>Optional. Lets the scene's puzzle logic know "telephone done", so the story can progress.</td></tr>
+<tr><td><code>bool interactionStartedThisFrame() const</code></td><td>For the bonus interaction sound.</td></tr>
+</table>
+
+<h4>Interaction lifecycle</h4>
+<div class="flow">
+  <div><b>Idle</b>Player walks. Each frame, objects update their horror idle.</div>
+  <div><b>E pressed</b>Find the nearest object in range <em>and</em> in view. None → nothing happens.</div>
+  <div><b>Playing</b>Player locked. Camera at the object's position. Animations run, then hold.</div>
+  <div><b>Finish</b>Object reset to base. Camera restored. Player unlocked. Back to Idle.</div>
+</div>
+
+<div class="box warn"><p><strong>Pointer safety.</strong> You store raw pointers to objects owned by the Scene. If M1 keeps them in a <code>std::vector&lt;InteractiveObject&gt;</code> and later pushes more, the pointers dangle. Ask M1 to use <code>std::vector&lt;std::unique_ptr&lt;InteractiveObject&gt;&gt;</code> or to fill the vector completely before calling <code>setObjects</code>.</p></div>
+
+<h2>11. How it plugs into the frame loop</h2>
+<p>Member 1 owns the loop, but this order is what your classes need. Give M1 this snippet.</p>
+<pre><code>// once, after loading a scene (and again on every scene switch)
+player.respawn(scene.spawnPosition(), scene.spawnYaw());
+playerController.setBounds(scene.bounds());
+interactionManager.onSceneChanged(scene.interactiveObjects());
+
+// every frame
+float dt = timer.deltaTime();                              // M1, clamped to ~0.1 s
+
+if (input.wasKeyPressed(KEY_E)) interactionManager.tryInteract(player);
+
+MovementInput in;
+in.forward  = input.isKeyDown(KEY_W);   in.backward  = input.isKeyDown(KEY_S);
+in.left     = input.isKeyDown(KEY_A);   in.right     = input.isKeyDown(KEY_D);
+in.turnLeft = input.isKeyDown(KEY_LEFT); in.turnRight = input.isKeyDown(KEY_RIGHT);
+
+playerController.setEnabled(!interactionManager.isBusy());
+playerController.update(in, dt);
+interactionManager.setHorrorMode(horror.isOn());           // M4's state
+interactionManager.update(dt);
+
+cameraController.update(player.getPosition(), player.getFront(), scene.bounds().center());  // M3
+
+// draw: player.draw(shader); for each object: obj-&gt;draw(shader);</code></pre>
+
+<h2>12. Interactive objects design sheet</h2>
+<p>Every number below is in the model's <strong>own local space</strong> (metres, Y up, +Z front, origin on the floor at the centre). They're measured from the actual <code>.obj</code> files, so they're right wherever M1 places the object. Treat angles and timings as starting values and tune them by eye. Every object has <strong>at least two animation types</strong>, and the tracks play in order using <code>delay</code>.</p>
+
+<h3>Scene 1: living room</h3>
+<table>
+<tr><th style="width:15%"></th><th>Telephone<br><span class="small muted">phone on its own little table</span></th><th>Television<br><span class="small muted">CRT on a cabinet</span></th></tr>
+<tr><td>What happens</td><td>The phone rings and rattles, the handset lifts off the cradle, the dial spins and springs back.</td><td>The cabinet doors swing open, then the screen flickers with static.</td></tr>
+<tr><td>Track 1</td><td><b>Translate</b>, part <code>""</code> (whole), offset (0, 0.01, 0), cycles 10, 0–0.6 s</td><td><b>Rotate</b>, part <code>Left_cabinet_door</code>, axis Y, <b>−100°</b>, pivot (−0.526, 0.35, 0.23), 0–1.2 s</td></tr>
+<tr><td>Track 2</td><td><b>Translate</b>, part <code>Handset_</code>, offset (0, 0.12, 0.06), delay 0.6, 0.8 s</td><td><b>Rotate</b>, part <code>Right_cabinet_door</code>, axis Y, <b>+100°</b>, pivot (0.526, 0.35, 0.23), 0–1.2 s</td></tr>
+<tr><td>Track 3</td><td><b>Rotate</b>, part <code>Acrylic_Perforated_Dial_Finger_Wheel</code>, pivot (0.020, 0.79, 0.016), axis ≈ the dial's face normal (start with (0, 1, 0.35)), 300°, <code>returnToStart</code>, delay 1.4, 1.2 s</td><td><b>ColorChange</b>, part <code>TV_Curved_Glass</code>, target (1.8, 1.8, 2.2), cycles 10, delay 1.2, 1.5 s</td></tr>
+<tr><td>Types</td><td>Translate + Rotate ✓</td><td>Rotate + ColorChange ✓</td></tr>
+<tr><td>Range / angle</td><td>1.5 m / 30°</td><td>2.0 m / 35°</td></tr>
+<tr><td>Camera offset → target</td><td>(0.02, 1.25, 0.75) → (0.02, 0.80, 0.0)</td><td>(0, 1.0, 1.9) → (0, 0.7, 0.25)</td></tr>
+<tr><td>Hold</td><td>0.8 s</td><td>1.0 s</td></tr>
+<tr><td>Horror idle</td><td>Part <code>Handset_</code>, axis Z, 4°, speed 5 (nervous rattle)</td><td>Part <code>Left_cabinet_door</code>, pivot as track 1, axis Y, 15°, speed 0.4 (creaks)</td></tr>
+</table>
+
+<table>
+<tr><th style="width:15%"></th><th>Coffee table: shell box<br><span class="small muted">small box at x ≈ −0.49, z ≈ 0.10</span></th><th>Secret book<br><span class="small muted">new model on the bookshelf's clock shelf</span></th></tr>
+<tr><td>What happens</td><td>The box trembles, the lid flips open, and the inside glows.</td><td>The book slides out of the shelf, turns to face you, and the cover text lights up so it's readable.</td></tr>
+<tr><td>Track 1</td><td><b>Translate</b>, part <code>Shellwork_</code>, offset (0, 0.008, 0), cycles 8, 0–0.8 s</td><td><b>Translate</b>, part <code>""</code>, offset (0, 0.02, 0.28), 0–1.0 s</td></tr>
+<tr><td>Track 2</td><td><b>Rotate</b>, part <code>Shellwork_Box_Separate_Lid</code>, axis X, <b>−110°</b>, pivot (−0.487, 0.51, 0.038) (the back edge), delay 0.8, 1.0 s</td><td><b>Rotate</b>, part <code>""</code>, axis Y, ±90° (whichever turns the cover forward), pivot at the book's centre, delay 1.0, 0.8 s</td></tr>
+<tr><td>Track 3</td><td><b>ColorChange</b>, part <code>Shellwork_Box_Body</code>, target (1.8, 1.3, 0.6), delay 1.4, 1.0 s</td><td><b>ColorChange</b>, part <code>""</code>, target (1.3, 1.25, 1.1), delay 1.6, 0.6 s (so the text stays readable even with horror lighting)</td></tr>
+<tr><td>Types</td><td>Translate + Rotate + ColorChange ✓</td><td>Translate + Rotate + ColorChange ✓</td></tr>
+<tr><td>Range / angle</td><td>1.6 m / 35° <span class="small muted">(measured from the table's centre)</span></td><td>1.5 m / 30°</td></tr>
+<tr><td>Camera offset → target</td><td>(−0.49, 0.85, 0.55) → (−0.49, 0.50, 0.10)</td><td>(0, 0.12, 0.85) → (0, 0.10, 0.28) <span class="small muted">(fix once you know the book's height)</span></td></tr>
+<tr><td>Hold</td><td>1.0 s</td><td><strong>3.0 s</strong> so the player can read it</td></tr>
+<tr><td>Horror idle</td><td>Part <code>Shellwork_Box_Separate_Lid</code>, pivot as track 2, axis X, −15°, speed 0.7 (lid peeks open)</td><td>Whole book, axis Z, 3°, speed 3 (trembles on the shelf)</td></tr>
+</table>
+<div class="box"><p><strong>Rotation direction check.</strong> With <code>glm::rotate</code> about Y, a positive angle turns +Z towards +X. The left door's free edge points +X from its hinge, so it needs a <em>negative</em> angle to swing towards the room (+Z); the right door needs a positive one. For the lid, about X, a <em>negative</em> angle lifts the front edge. If anything swings into the furniture instead, flip the sign.</p></div>
+
+<h3>Scene 2: castle</h3>
+<p>To do once the team agrees the 4 castle objects. Use the same pattern: two or three tracks of <em>different</em> types, a part prefix for whatever moves, a pivot at the hinge or base, local camera offsets, and a horror idle.</p>
+<p class="small muted">"Object occupies most of the view": if it looks small, move the camera offset closer; don't change the field of view.</p>
+
+<h2>13. Tests to write (tests/member2)</h2>
+<p>Everything except <code>draw</code> uses only GLM, so you can test it before Member 1 has a window, like <code>tests/member3</code> does. Write a small <code>main()</code> with a <code>check(name, condition)</code> helper and a float compare with tolerance <code>1e-4</code>.</p>
+<table>
+<tr><th style="width:24%">Class</th><th>Cases (each should print PASS/FAIL)</th></tr>
+<tr><td>Player</td><td>yaw −90 → front (0,0,−1); yaw 0 → (1,0,0); front.y is always 0; right at yaw −90 is (1,0,0); yaw wraps after 10 full turns; model matrix at yaw 90 maps +Z to +Z.</td></tr>
+<tr><td>PlayerController</td><td>W for 1 s at speed 3 moves exactly 3 m, both as 60 steps of 1/60 s and 10 steps of 0.1 s; W+D moves 3 m (not 4.24); no keys → no movement; disabled → no movement; dt = 0 → no movement; right arrow for 1 s adds 90° yaw.</td></tr>
+<tr><td>Bounds</td><td>walking into the right wall stops at <code>maxX − radius</code> and sets <code>hitBoundaryThisFrame</code>; walking diagonally into a wall still slides along it; can't escape at any of the 4 sides.</td></tr>
+<tr><td>ObjectAnimation</td><td>before play: identity / white; progress clamps at 1; after reset: identity; rotate around a pivot leaves the pivot point fixed; <code>returnToStart</code> ends at 0; with <code>delay = 1</code>, progress is still 0 at 0.9 s and it finishes only at <code>delay + duration</code>; <code>appliesTo</code>: part <code>"Handset_"</code> matches <code>"Handset_Ear_Bulb"</code> but not <code>"Coiled_Phone_Cord"</code>, and part <code>""</code> matches everything.</td></tr>
+<tr><td>Multiple types</td><td>an object with Rotate + Rotate → <code>hasMultipleAnimationTypes()</code> is false; Rotate + ColorChange → true; build all 4 Scene 1 objects exactly as in section 12 and check every one returns true.</td></tr>
+<tr><td>InteractiveObject</td><td>in range and straight ahead → true; directly behind → false; at 29° with max 30 → true, at 31° → false; just past range → false; height difference doesn't matter; after <code>resetToInitialState</code> <code>getMeshMatrix(name)</code> equals <code>base.toMatrix()</code> for every mesh.</td></tr>
+<tr><td>InteractionManager <span class="small muted">(use the real Camera + CameraController; they're GLM-only)</span></td><td>E with nothing eligible → returns false, camera unchanged; picks the nearer of two eligible objects; nearer-but-behind loses; busy during play, then idle after duration + hold; camera position after finish equals the position before; <code>tryInteract</code> while busy → false; <code>onSceneChanged</code> mid-interaction → idle and camera restored.</td></tr>
+</table>
+
+<h2>14. Day-by-day plan</h2>
+<table>
+<tr><th style="width:17%">Day</th><th>Do</th><th style="width:26%">Done when</th></tr>
+<tr><td>Mon 7 Dec</td><td>Send the section 3 asks to the team. Pick and claim your 5 models. Start Blender prep. Fix <code>.gitignore</code> (with the team).</td><td>Everyone agreed on signatures; models chosen.</td></tr>
+<tr><td>Tue 8 Dec</td><td>Finish model prep. <code>Transform</code> (if yours), <code>WorldBounds</code>, <code>Player</code>, <code>PlayerController</code> + their tests.</td><td>Movement and bounds tests pass. Send them to me.</td></tr>
+<tr><td>Wed 9 Dec</td><td><code>ObjectAnimation</code>, <code>InteractiveObject</code> + tests.</td><td>Angle/range/reset tests pass. Send them to me.</td></tr>
+<tr><td>Thu 10 Dec</td><td><code>InteractionManager</code> + tests. Hook into M1's loop and M3's camera as soon as a window exists.</td><td>E triggers, the camera flies in and comes back.</td></tr>
+<tr><td>Fri 11 Dec</td><td>Place your models in both scenes, tune ranges and camera positions, horror idle, test every camera view and scene switching mid-interaction. Optional: Collision.</td><td>Section 15 checklist all ticked.</td></tr>
+<tr><td>Sat 12 Dec</td><td>Bug fixes only. Record your segment of the video (movement, boundaries, both interactions, E outside range doing nothing). Submit before 11:59 PM.</td><td>Builds with zero errors on a clean checkout.</td></tr>
+</table>
+
+<h2>15. Definition of done</h2>
+<ul class="check">
+  <li>WASD moves the player at the same speed at 30 fps and 144 fps.</li>
+  <li>Diagonal movement isn't faster than straight movement.</li>
+  <li>Left/right arrows turn the player; W then moves in the new direction in every camera view.</li>
+  <li>The player can't leave either scene on any of the four sides, and slides along walls.</li>
+  <li>The player model is visible in third person, facing the direction of travel, and hidden in first person.</li>
+  <li>E far away, or while facing away, does nothing at all.</li>
+  <li>E near an object and facing it: the camera moves to that object's own position, and the object fills most of the screen.</li>
+  <li>All 8 interactive objects play at least two <em>different</em> animation types, and <code>hasMultipleAnimationTypes()</code> is true for every one.</li>
+  <li>Only the intended part moves (the handset, not the whole phone), and doors and lids swing around their hinges.</li>
+  <li>The secret book's text is readable on screen during its hold time.</li>
+  <li>After the interaction the object is back in its exact start state and the camera is back where it was.</li>
+  <li>Holding E doesn't retrigger; E during an interaction is ignored.</li>
+  <li>Switching scenes during an interaction doesn't break the camera.</li>
+  <li>Horror mode on: your objects move by themselves. Off: they settle back at rest.</li>
+  <li>All 5 of your models are textured, sensibly sized, standing on the floor, used only once, and committed to git.</li>
+  <li>No compiler warnings in your files with <code>-Wall -Wextra -Wpedantic</code> (already on in CMake).</li>
+</ul>
+
+<h2>16. How to send work for review</h2>
+<p>When you finish a class, tell me its name; I'll read the files in the repo directly. If it's visual, add a screenshot or describe what you see. I'll check:</p>
+<ol>
+  <li>It matches the brief and this guide (signatures, behaviour, edge cases).</li>
+  <li>The maths is right (radians vs degrees, normalisation, matrix order, Y ignored where it should be).</li>
+  <li>It compiles cleanly with the project's warnings.</li>
+  <li>It fits what M1, M3 and M4 actually wrote.</li>
+</ol>
+<p>I'll point out what's wrong and why, without rewriting it for you, unless you ask me to.</p>
+
+</body>
+</html>

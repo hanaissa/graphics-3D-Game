@@ -14,10 +14,18 @@
             "compilerPath": "C:/msys64/ucrt64/bin/g++.exe",
             "cStandard": "gnu11",
             "cppStandard": "c++17",
-            "intelliSenseMode": "windows-gcc-x64",
-            "compileCommands": [
-                "${workspaceFolder}/build-game/compile_commands.json"
-            ]
+            "intelliSenseMode": "windows-gcc-x64"
+        },
+        {
+            "name": "Mac",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "/opt/homebrew/include"
+            ],
+            "compilerPath": "/usr/bin/clang++",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "macos-clang-arm64"
         }
     ],
     "version": 4
