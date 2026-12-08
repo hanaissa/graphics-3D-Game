@@ -25,6 +25,7 @@ add_executable(StrangerThings
     src/navigation/Collision.cpp
     src/interactions/InteractionManager.cpp
     src/interactions/InteractiveObject.cpp
+    src/interactions/ObjectAnimation.cpp
     src/camera/Camera.cpp
     src/camera/CameraController.cpp
     src/interface/CameraViewPanel.cpp
