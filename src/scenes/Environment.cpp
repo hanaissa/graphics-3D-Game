@@ -50,6 +50,7 @@ namespace stranger_things
         shader.setBool("hasDiffuseMap", false);
         shader.setBool("hasSpecularMap", false);
         shader.setVec3("material.diffuseColor", color);
+        shader.setVec3("objectTint", glm::vec3(1.0f));
         shader.setFloat("material.shininess", 16.0f);
         shader.setVec3("material.emissionColor", glm::vec3(0.0f));
         shader.setFloat("material.emissionIntensity", 0.0f);

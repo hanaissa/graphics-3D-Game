@@ -32,7 +32,7 @@ public:
     void setVisible(bool v);
     bool isVisible() const;
 
-    void draw(ShaderProgram& shader) const;
+    void draw(const ShaderProgram& shader) const;
     void respawn(const glm::vec3& pos, float yawDeg);
 
 

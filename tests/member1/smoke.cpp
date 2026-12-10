@@ -5,6 +5,8 @@
 #include "lighting/ShaderProgram.h"
 #include "scenes/SceneManager.h"
 #include "camera/CameraController.h"
+#include "navigation/PlayerController.h"
+#include "interactions/InteractionManager.h"
 #include <cmath>
 #include <cstdint>
 #include <filesystem>
@@ -73,6 +75,18 @@ int runMember1SmokeTest()
     FrameTime time(0.0);
     Camera camera({0,7,11},-90,-30);
     CameraController controller(camera);
+    InteractionManager interactions(controller);
+    Model3D* playerModel = nullptr;
+    Transform playerCorrection;
+    for (WorldObject& object : scenes.getActiveScene().objects) {
+        if (object.name == "Eleven") {
+            playerModel = object.model.get();
+            playerCorrection.scale = object.transform.scale;
+            playerCorrection.position = object.modelOffset * object.transform.scale;
+            object.visible = false; // The application reuses this model for the player.
+        }
+    }
+    require(playerModel != nullptr, "Player model is unavailable");
     std::filesystem::path evidence = std::filesystem::current_path() / "member1-evidence";
     std::filesystem::create_directories(evidence);
     const int width = 1280, height = 720;
@@ -82,6 +96,11 @@ int runMember1SmokeTest()
     for (int index = 0; index < 2; ++index) {
         scenes.switchScene(index);
         Scene& scene = scenes.getActiveScene();
+        interactions.onSceneChanged(scene.getInteractiveObjects());
+        Player player(scene.spawnPosition, scene.spawnYaw);
+        player.setModel(playerModel, playerCorrection);
+        PlayerController movement(player);
+        movement.setBounds(scene.bounds);
         require(scene.objects.size() >= 2, "A scene must contain at least two models");
         for (const WorldObject& object : scene.objects) {
             loadedModels.insert(std::filesystem::path(object.model->sourcePath).filename().string());
@@ -102,32 +121,70 @@ int runMember1SmokeTest()
         glm::vec3 clamped = scene.bounds.clampPosition({100,0,-100});
         require(clamped.x < scene.bounds.maxX && clamped.z > scene.bounds.minZ,
                 "Scene boundary restriction failed");
-        glm::vec3 center = scene.getObjectCenter(0);
-        glm::vec3 eye = center + glm::vec3(0,0,2);
-        require(scene.findInteractiveObject(eye,{0,0,-1}) == 0, "Nearby interaction failed");
-        require(scene.findInteractiveObject(eye,{0,0,1}) == -1, "Behind-camera interaction accepted");
-        require(scene.findInteractiveObject(center+glm::vec3(0,0,10),{0,0,-1}) == -1,
-                "Distant interaction accepted");
-        Transform start = scene.objects[0].transform;
-        require(scene.interact(0), "Cannot start interaction");
-        require(!scene.interact(0), "Duplicate interaction accepted");
-        time.deltaTime = 0.1f;
-        for (int frame = 0; frame < 10; ++frame) scene.update(time);
-        require(scene.isAnimating(), "Animation ended too early");
-        glm::vec3 halfway = scene.objects[0].transform.position;
-        glm::vec3 halfwayRotation = scene.objects[0].transform.rotation;
-        scene.resetAnimations();
-        scene.interact(0);
-        time.deltaTime = 1.0f/60.0f;
-        for (int frame = 0; frame < 60; ++frame) scene.update(time);
-        require(glm::length(scene.objects[0].transform.position-halfway) < 0.0001f &&
-                glm::length(scene.objects[0].transform.rotation-halfwayRotation) < 0.001f,
-                "Animation depends on frame rate");
-        for (int frame = 0; frame < 65; ++frame) scene.update(time);
-        require(!scene.isAnimating(), "Animation never completed");
-        require(glm::length(scene.objects[0].transform.position-start.position) < 0.00001f &&
-                glm::length(scene.objects[0].transform.rotation-start.rotation) < 0.00001f,
-                "Animation did not reset");
+        MovementInput keys;
+        keys.forward = true;
+        player.respawn(scene.spawnPosition, scene.spawnYaw);
+        glm::vec3 startPosition = player.getPosition();
+        movement.update(keys, 0.1f);
+        require(std::abs(glm::length(player.getPosition()-startPosition)-0.3f) < 0.00001f,
+                "Shared player movement has the wrong speed");
+        player.respawn({scene.bounds.maxX-0.31f,0,0},0);
+        movement.update(keys,0.1f);
+        require(scene.bounds.contains(player.getPosition(),player.getRadius()), "Player left scene bounds");
+        auto obstacles = scene.getObstacles();
+        require(!obstacles.empty(), "Scene did not provide collision obstacles");
+        const Obstacle& obstacle = obstacles.front();
+        player.respawn({(obstacle.minX+obstacle.maxX)*0.5f,0,
+                        obstacle.maxZ+player.getRadius()+0.01f},-90);
+        movement.setObstacles(obstacles);
+        startPosition = player.getPosition();
+        movement.update(keys,0.1f);
+        require(glm::length(player.getPosition()-startPosition) < 0.00001f,
+                "Player walked into a scene object");
+
+        auto interactiveObjects = scene.getInteractiveObjects();
+        require(!interactiveObjects.empty(), "Scene has no interactive object");
+        InteractiveObject* target = interactiveObjects.front();
+        require(target->hasMultipleAnimationTypes(), "Member 1 object needs its corresponding animations");
+        player.respawn(target->getPosition()+glm::vec3(0,0,1.5f),-90);
+        require(interactions.findNearestInteractable(player) == target, "Nearby interaction failed");
+        player.setYaw(90);
+        require(interactions.findNearestInteractable(player) == nullptr, "Behind-player interaction accepted");
+        player.respawn(target->getPosition()+glm::vec3(0,0,10),-90);
+        require(interactions.findNearestInteractable(player) == nullptr, "Distant interaction accepted");
+        player.respawn(target->getPosition()+glm::vec3(0,0,1.5f),-90);
+        glm::mat4 original = target->getMeshMatrix("");
+        require(interactions.tryInteract(player), "Cannot start interaction");
+        require(!interactions.tryInteract(player), "Duplicate interaction accepted");
+        movement.setEnabled(!interactions.isBusy());
+        startPosition = player.getPosition();
+        movement.update(keys,0.1f);
+        require(player.getPosition() == startPosition, "Player moved during interaction");
+        for (int frame=0; frame<10; ++frame) interactions.update(0.1f);
+        require(interactions.isBusy(), "Animation ended too early");
+        glm::mat4 halfway = target->getMeshMatrix("");
+        interactions.cancelInteraction();
+        interactions.tryInteract(player);
+        for (int frame=0; frame<60; ++frame) interactions.update(1.0f/60.0f);
+        glm::mat4 secondHalfway = target->getMeshMatrix("");
+        for (int column=0; column<4; ++column)
+            for (int row=0; row<4; ++row)
+                require(std::abs(halfway[column][row]-secondHalfway[column][row]) < 0.001f,
+                        "Interaction animation depends on frame rate");
+        for (int frame=0; frame<100; ++frame) interactions.update(1.0f/60.0f);
+        require(!interactions.isBusy(), "Animation never completed");
+        glm::mat4 reset = target->getMeshMatrix("");
+        for (int column=0; column<4; ++column)
+            for (int row=0; row<4; ++row)
+                require(std::abs(original[column][row]-reset[column][row]) < 0.00001f,
+                        "Animation did not reset");
+        movement.setEnabled(true);
+        target->setHorrorMode(true);
+        target->update(0.125f);
+        glm::mat4 haunted = target->getMeshMatrix("");
+        require(haunted != original, "Member 1 object has no horror animation");
+        target->setHorrorMode(false);
+        require(target->getMeshMatrix("") == original, "Horror animation did not reset");
 
         camera.setPosition(index == 0 ? glm::vec3(0,6.5f,9.5f) : glm::vec3(0,7,11));
         camera.lookAtTarget({0,0.5f,-1});
@@ -135,6 +192,8 @@ int runMember1SmokeTest()
         std::vector<unsigned char> normal;
         for (int horror = 0; horror < 3; ++horror) {
             bool enabled = horror == 1;
+            interactions.setHorrorMode(enabled);
+            if (enabled) interactions.update(0.125f);
             time.elapsedTime = 1.25f;
             renderer.clear(scene.backgroundColor);
             renderer.draw(scene,shader,environment,time,enabled,camera.getViewMatrix(),
@@ -150,6 +209,26 @@ int runMember1SmokeTest()
                 saveBitmap(evidence / ("scene"+std::to_string(index+1)+(enabled?"-horror.bmp":"-normal.bmp")),
                            pixels,width,height);
         }
+        // Verify the player drawing function adds visible geometry, then hides cleanly.
+        player.respawn(scene.spawnPosition,scene.spawnYaw);
+        renderer.clear(scene.backgroundColor);
+        renderer.draw(scene,shader,environment,time,false,camera.getViewMatrix(),
+                      projection,camera.getPosition());
+        player.draw(shader);
+        glFinish();
+        require(glGetError() == GL_NO_ERROR, "Player rendering produced an OpenGL error");
+        std::vector<unsigned char> withPlayer(width*height*3);
+        glReadPixels(0,0,width,height,GL_RGB,GL_UNSIGNED_BYTE,withPlayer.data());
+        require(withPlayer != normal, "Player model is not being drawn");
+        saveBitmap(evidence / ("scene"+std::to_string(index+1)+"-player.bmp"),withPlayer,width,height);
+        player.setVisible(false);
+        renderer.clear(scene.backgroundColor);
+        renderer.draw(scene,shader,environment,time,false,camera.getViewMatrix(),
+                      projection,camera.getPosition());
+        player.draw(shader);
+        glFinish();
+        glReadPixels(0,0,width,height,GL_RGB,GL_UNSIGNED_BYTE,withPlayer.data());
+        require(withPlayer == normal, "Hidden player still changes the framebuffer");
         // Also inspect the view seen immediately after entering each scene.
         Camera spawnCamera(scene.spawnPosition + glm::vec3(0,1.7f,0), scene.spawnYaw, -12.0f);
         renderer.clear(scene.backgroundColor);
@@ -161,19 +240,28 @@ int runMember1SmokeTest()
         glReadPixels(0,0,width,height,GL_RGB,GL_UNSIGNED_BYTE,startingView.data());
         saveBitmap(evidence / ("scene"+std::to_string(index+1)+"-starting-view.bmp"),
                    startingView,width,height);
-        require(scene.interact(0), "Cannot restart interaction");
+        player.respawn(target->getPosition()+glm::vec3(0,0,1.5f),-90);
+        require(interactions.tryInteract(player), "Cannot restart interaction");
         scenes.horrorMode = true;
         require(scenes.switchScene(1-index), "Scene switching during interaction failed");
-        require(!scene.isAnimating(), "Leaving scene kept an interaction running");
+        interactions.onSceneChanged(scenes.getActiveScene().getInteractiveObjects());
+        require(!interactions.isBusy(), "Leaving scene kept an interaction running");
         require(scenes.horrorMode, "Scene switching lost horror state");
         scenes.switchScene(index);
-        require(glm::length(scene.objects[0].transform.position-start.position) < 0.00001f,
-                "Returning to a scene lost its reset transform");
+        interactions.onSceneChanged(scenes.getActiveScene().getInteractiveObjects());
+        reset = target->getMeshMatrix("");
+        for (int column=0; column<4; ++column)
+            for (int row=0; row<4; ++row)
+                require(std::abs(original[column][row]-reset[column][row]) < 0.00001f,
+                        "Scene switching did not reset the object");
     }
     // All model files must be represented; master/game copies share a filename.
     std::set<std::string> availableModels;
     for (const auto& entry : std::filesystem::recursive_directory_iterator(PROJECT_ROOT "/assets")) {
         if (!entry.is_regular_file()) continue;
+        // Animation clips and the superseded print model are not scene props.
+        if (entry.path().parent_path().filename() == "animations" ||
+            entry.path().filename() == "stranger-things-will-byers.stl") continue;
         std::string extension = entry.path().extension().string();
         std::transform(extension.begin(), extension.end(), extension.begin(),
                        [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
@@ -202,7 +290,7 @@ int runMember1SmokeTest()
                 require(std::isfinite(view[column][row]), "Camera integration produced invalid matrix");
     }
     std::cout << "PASS: model textures, transforms, timing, boundaries, interaction eligibility,\n"
-              << "animation timing/reset, scene switching, camera modes, horror restore and GL errors.\n"
+              << "player drawing/movement/collision, shared interactions, scene switching, camera restore and GL errors.\n"
               << "Screenshots: " << evidence.string() << '\n';
     return 0;
 }
@@ -297,6 +385,10 @@ int runProductionLightingAudit()
     const auto slot = room.alphabetPointSlot();
     const auto wallIndex = room.alphabetObjectIndex();
     auto& wall = room.objects.at(wallIndex);
+    glm::vec3 wallSize = (wall.model->maxBounds - wall.model->minBounds) * wall.transform.scale;
+    require(std::abs(wallSize.x-room.bounds.width()) < 0.001f &&
+            std::abs(wallSize.y-3.0f) < 0.001f,
+            "Alphabet artwork does not cover the full back wall");
     camera = Camera({0,1.6f,2.8f},-90,0);
     // Test every lens without furniture occlusion; restore visibility for game captures.
     std::vector<bool> visibility;

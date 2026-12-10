@@ -40,6 +40,14 @@ void InteractiveObject::setHorrorIdle(const HorrorIdleSpec& spec) {
     this->horror = spec;
 }
 
+void InteractiveObject::setModelOffset(glm::vec3 offset) {
+    modelOffset = offset;
+}
+
+void InteractiveObject::setTransform(const Transform& transform) {
+    base = transform;
+}
+
 const std::string& InteractiveObject::getName() const {
     return this->name;
 }
@@ -163,11 +171,15 @@ glm::vec3 InteractiveObject::getMeshTint(const std::string& meshName) const {
     return tint; //Because the loop doesn't know which animation is the colour one. It goes through all of them, and multiplying lets the non-colour ones pass through without changing anything. thas why we set it to one white by default 
 }
 
-void InteractiveObject::draw(ShaderProgram& shader) const {
+void InteractiveObject::draw(const ShaderProgram& shader, const Model3D::EmissionProvider& emission) const {
     if (this->model == nullptr) {
         return;
     }
-    (void)shader; // janas part
+    for (const Mesh& mesh : model->meshes) {
+        shader.setMat4("model", glm::translate(getMeshMatrix(mesh.name), modelOffset));
+        MaterialEmission glow = emission ? emission(mesh.materialName) : MaterialEmission{};
+        mesh.Draw(shader, glow, getMeshTint(mesh.name));
+    }
 }
 
 }

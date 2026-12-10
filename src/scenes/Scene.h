@@ -4,6 +4,8 @@
 #include "../engine/FrameTime.h"
 #include "../lighting/LightingManager.h"
 #include "Environment.h"
+#include "../interactions/InteractiveObject.h"
+#include "../navigation/Collision.h"
 #include <string>
 #include <string_view>
 #include <vector>
@@ -33,15 +35,15 @@ public:
     virtual void onLeave() {}
     void draw(const ShaderProgram& shader, const Environment& environment,
               const FrameTime& time, bool horror, glm::vec3 eye) const;
-    int findInteractiveObject(glm::vec3 eye, glm::vec3 direction) const;
-    bool interact(int index);
-    bool isAnimating() const;
+    void setupInteractions();
+    std::vector<InteractiveObject*> getInteractiveObjects() const;
+    std::vector<Obstacle> getObstacles() const;
     void resetAnimations();
     glm::vec3 getObjectCenter(int index) const;
     glm::vec3 getInteractionCameraPosition(int index) const;
     void addObject(const std::string& name, const std::string& path,
                    glm::vec3 position, float height, bool interactive = false,
-                   ObjectAnimation animation = ObjectAnimation::Rock,
+                   ObjectMotion animation = ObjectMotion::Rock,
                    float yaw = 0.0f, bool horrorAnimated = true, float importRotationX = 0.0f);
 protected:
     LightingManager lighting_;

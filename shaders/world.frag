@@ -56,11 +56,13 @@ uniform bool spotEnabled;
 uniform bool hasDiffuseMap;
 uniform bool hasSpecularMap;
 uniform bool textureOnly;
+uniform vec3 objectTint = vec3(1.0);
 
 vec3 Albedo()
 {
-    return hasDiffuseMap ? texture(material.texture_diffuse1, TexCoords).rgb
-                         : material.diffuseColor;
+    vec3 color = hasDiffuseMap ? texture(material.texture_diffuse1, TexCoords).rgb
+                              : material.diffuseColor;
+    return color * objectTint;
 }
 
 vec3 SpecularMap()

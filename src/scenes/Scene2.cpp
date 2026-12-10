@@ -14,10 +14,18 @@ void Scene2::load()
     spawnPosition = {0.0f,0.0f,5.5f};
     backgroundColor = {0.055f,0.08f,0.12f};
     addObject("Will Byers", PROJECT_ROOT "/assets/characters/will_byers/red_vest/Will_Byers_Red_Vest.obj",
-              {2.4f,0.0f,0.8f}, 1.6f, false, ObjectAnimation::Rock, 0.0f, true);
+              {2.4f,0.0f,0.8f}, 1.6f, false, ObjectMotion::Rock, 0.0f, true);
     // GLB node transforms supply Y-up orientation; keep the shelter fixed.
     addObject("Castle Byers", PROJECT_ROOT "/assets/scene2/member4/castle_byers/castle_byers.glb",
-              {0.0f,0.0f,-3.5f}, 3.6f, false, ObjectAnimation::Rock, 0.0f, false);
+              {0.0f,0.0f,-3.5f}, 3.6f, false, ObjectMotion::Rock, 0.0f, false);
+    objects.back().solid = false; // Keep the hollow shelter accessible.
+    // Member 1's forest props reuse the existing textured models.
+    addObject("Abandoned television", PROJECT_ROOT "/assets/scene1/television/Game_2K/Vintage_CRT_Television.obj",
+              {-3.5f,0.0f,1.5f}, 1.48f, true, ObjectMotion::Float);
+    objects.back().cameraOffset = {0.0f,0.6f,2.5f};
+    objects.back().interactionRange = 2.5f;
+    addObject("Old ottoman", PROJECT_ROOT "/assets/scene1/ottoman/Vintage_Crochet_Ottoman.obj",
+              {-5.0f,0.0f,1.8f}, 0.453f);
     Light moon;
     moon.type = LightType::Directional;
     moon.direction = {-0.3f,-1.0f,-0.4f};
@@ -46,6 +54,7 @@ void Scene2::load()
     flashlight.innerAngleDegrees = 20.0f; flashlight.outerAngleDegrees = 32.0f;
     lighting_.setSpotLight(flashlight);
     saveNormalLighting();
+    setupInteractions();
 }
 
 void Scene2::updateDynamicLights(const FrameTime&, bool, glm::vec3 eye, glm::vec3 direction)

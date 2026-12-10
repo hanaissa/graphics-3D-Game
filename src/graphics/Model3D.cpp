@@ -86,6 +86,7 @@ Mesh Model3D::processMesh(aiMesh* source, const aiScene* scene)
     auto specular = loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular", scene);
     textures.insert(textures.end(), specular.begin(), specular.end());
     Mesh mesh(std::move(vertices), std::move(indices), std::move(textures));
+    mesh.name = source->mName.C_Str();
     aiString materialName;
     material->Get(AI_MATKEY_NAME, materialName);
     mesh.materialName = materialName.C_Str();

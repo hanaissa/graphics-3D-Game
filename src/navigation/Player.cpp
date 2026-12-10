@@ -79,12 +79,12 @@ bool Player::isVisible() const {
     return this->visible;
 }
 
-void Player::draw(ShaderProgram& shader) const {
+void Player::draw(const ShaderProgram& shader) const {
     if(!this->isVisible() || this->model == nullptr){
         return;
     }
-    (void)shader;
-    //janas part;
+    shader.setMat4("model", getModelMatrix());
+    model->Draw(shader);
 }
 
 void Player::respawn(const glm::vec3& pos, float yawDeg) {
