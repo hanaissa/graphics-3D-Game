@@ -78,7 +78,9 @@ namespace stranger_things
             drawBox(shader, {bounds.maxX, height / 2, z},
                     {0.2f, height, depth}, wallColor);
         }
-        drawBox(shader, {x, height / 2, bounds.maxZ}, {width, height, 0.2f}, wallColor);
+        if (outdoor || eye.z <= bounds.maxZ){
+            drawBox(shader, {x, height / 2, bounds.maxZ},{width, height, 0.2f}, wallColor);
+        }
         if (outdoor)
         {
             // Simple tree trunks around the clearing.

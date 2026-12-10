@@ -1,0 +1,561 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index caf29fb..3d01326 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -73,6 +73,7 @@ add_executable(StrangerThings
+     src/lighting/ShaderProgram.cpp
+     src/lighting/LightingManager.cpp
+     src/lighting/AlphabetLightController.cpp
++    src/effects/HorrorVeins.cpp
+     src/effects/UpsideDownController.cpp
+     src/common/stb_image.cpp
+ )
+diff --git a/shaders/horror_veins.frag b/shaders/horror_veins.frag
+new file mode 100644
+index 0000000..4d2f658
+--- /dev/null
++++ b/shaders/horror_veins.frag
+@@ -0,0 +1,28 @@
++#version 330 core
++in vec3 worldPos;
++in vec3 normal;
++in vec3 organic;
++in float arrival;
++
++uniform vec3 eye;
++uniform float age;
++out vec4 FragColor;
++
++void main() {
++    if (age < arrival) discard;
++    vec3 N = normalize(normal);
++    vec3 V = normalize(eye - worldPos);
++    vec3 L = normalize(vec3(-0.31, 0.78, 0.48));
++    float side = max(dot(N, L), 0.0);
++    // Three inexpensive waves in world space instead of a repeated decal.
++    float grain = sin(dot(worldPos, vec3(27.3, 36.8, 19.2)) + organic.y * 17.0)
++                * sin(dot(worldPos, vec3(18.5, -21.6, 51.1)));
++    float fleck = 0.5 + 0.5 * sin(organic.x * 22.1 + grain * 1.8 + organic.y * 87.1);
++    vec3 clotted = mix(vec3(0.091, 0.019, 0.024), vec3(0.215, 0.049, 0.053),
++                       clamp(0.12 + side * 0.46 + grain * 0.13 + fleck * 0.24 + organic.z * 0.04, 0.0, 1.0));
++    float wet = pow(max(dot(N, normalize(L + V)), 0.0), 24.0);
++    float rim = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 4.0);
++    vec3 color = clotted + wet * vec3(0.115, 0.051, 0.049)
++                        + rim * vec3(0.034, 0.012, 0.018);
++    FragColor = vec4(color, 1.0);
++}
+diff --git a/shaders/horror_veins.vert b/shaders/horror_veins.vert
+new file mode 100644
+index 0000000..d07c3b9
+--- /dev/null
++++ b/shaders/horror_veins.vert
+@@ -0,0 +1,35 @@
++#version 330 core
++layout(location = 0) in vec3 aCenter;
++layout(location = 1) in vec3 aRadial;
++layout(location = 2) in vec4 aData; // radius, distance, arrival time, strand seed
++
++uniform mat4 model;
++uniform mat4 normalTransform;
++uniform mat4 view;
++uniform mat4 projection;
++uniform float age;
++
++out vec3 worldPos;
++out vec3 normal;
++out vec3 organic;
++out float arrival;
++
++void main() {
++    float along = aData.y;
++    float seed = aData.w;
++    float wave = sin(along * 5.3 - age * 3.0 + seed * 13.0);
++    float pulse = 1.0 + wave * 0.054 + sin(along * 11.0 - age * 2.4 + seed) * 0.023;
++    // Newly grown tips are thin, then swell into the main strand.
++    float mature = mix(0.12, 1.0, smoothstep(0.0, 0.36, age - aData.z));
++    vec3 drift = vec3(sin(along * 4.2 - age * 1.9 + seed * 8.0),
++                      sin(along * 6.4 - age * 2.6 + seed * 5.0),
++                      cos(along * 4.9 - age * 2.1 + seed * 9.0));
++    vec3 local = aCenter + aRadial * aData.x * pulse * mature
++               + drift * aData.x * (0.08 + 0.09 * (1.0 - mature));
++    vec4 world = model * vec4(local, 1.0);
++    worldPos = world.xyz;
++    normal = mat3(normalTransform) * aRadial;
++    organic = vec3(along, seed, wave);
++    arrival = aData.z;
++    gl_Position = projection * view * world;
++}
+diff --git a/src/effects/HorrorVeins.cpp b/src/effects/HorrorVeins.cpp
+new file mode 100644
+index 0000000..dd417c6
+--- /dev/null
++++ b/src/effects/HorrorVeins.cpp
+@@ -0,0 +1,407 @@
++#include "HorrorVeins.h"
++#include "../graphics/Model3D.h"
++#include "../lighting/ShaderProgram.h"
++#include "../scenes/Scene.h"
++
++#include <algorithm>
++#include <array>
++#include <cmath>
++#include <cstddef>
++#include <exception>
++#include <iostream>
++#include <optional>
++#include <random>
++#include <string>
++#include <vector>
++
++namespace stranger_things {
++namespace {
++using glm::vec3;
++using Points = std::vector<vec3>;
++constexpr float Pi = 3.14159265f;
++constexpr unsigned Sides = 7;
++
++struct StrandVertex {
++    vec3 center;
++    vec3 radial;
++    glm::vec4 data;
++};
++struct Geometry {
++    std::vector<StrandVertex> vertices;
++    std::vector<unsigned> indices;
++};
++float randf(std::mt19937& rng, float a, float b) {
++    return a + (b - a) * std::generate_canonical<float, 24>(rng);
++}
++vec3 unitOr(vec3 value, vec3 backup) {
++    const float len = glm::length(value);
++    return len > 1.0e-5f ? value / len : backup;
++}
++void tube(Geometry& g, const Points& points, float radius, float birth, float duration, float seed) {
++    if (points.size() < 2) return;
++    const auto base = static_cast<unsigned>(g.vertices.size());
++    float length = 0.0f;
++    vec3 u(0);
++    for (unsigned i = 0; i < points.size(); ++i) {
++        const float f = static_cast<float>(i) / static_cast<float>(points.size() - 1);
++        const vec3 p = points[i];
++        if (i) length += glm::length(p - points[i - 1]);
++        const vec3 t = unitOr(points[std::min<std::size_t>(i + 1, points.size() - 1)] -
++                              points[i ? i - 1 : i], {0, 0, 1});
++        const vec3 reference = std::abs(t.y) < 0.9f ? vec3(0,1,0) : vec3(1,0,0);
++        const vec3 first = unitOr(glm::cross(reference,t), {0,0,1});
++        u = unitOr(u - t * glm::dot(u,t), first);
++        const vec3 v = glm::cross(t,u);
++        const float swollen = 0.91f + 0.13f * std::sin(length * 7.3f + seed * 16.0f)
++                              + 0.05f * std::sin(length * 17.0f - seed * 11.0f);
++        const float r = radius * swollen * (0.055f + 0.945f * std::pow(1.0f-f,0.65f));
++        for (unsigned s = 0; s < Sides; ++s) {
++            const float angle = 2.0f * Pi * static_cast<float>(s) / Sides;
++            const vec3 normal = u * std::cos(angle) + v * std::sin(angle);
++            const float rib = 1.0f + 0.12f * std::sin(angle * 3.0f + length * 8.0f + seed);
++            g.vertices.push_back({p, normal, {r * rib, length, birth + duration * f, seed}});
++            if (i) {
++                const unsigned a = base + (i - 1) * Sides + s;
++                const unsigned b = base + (i - 1) * Sides + (s + 1) % Sides;
++                g.indices.insert(g.indices.end(), {a,b,b+Sides,a,b+Sides,a+Sides});
++            }
++        }
++    }
++}
++struct Surface {
++    vec3 origin;
++    vec3 u;
++    vec3 v;
++    float width, length;
++    vec3 map(glm::vec2 p) const {
++        return origin + std::clamp(p.x,0.0f,width)*u + std::clamp(p.y,0.0f,length)*v;
++    }
++};
++void planar(Geometry& g, std::mt19937& rng, const Surface& plane,
++            glm::vec2 a, glm::vec2 b, float r, float delay, float duration, int forks) {
++    a = glm::clamp(a,glm::vec2(0),glm::vec2(plane.width,plane.length));
++    b = glm::clamp(b,glm::vec2(0),glm::vec2(plane.width,plane.length));
++    const float len = glm::length(b-a);
++    if (len < 0.08f) return;
++    const auto dir = (b-a)/len;
++    const glm::vec2 side(-dir.y,dir.x);
++    const float phase = randf(rng,0.0f,2.0f*Pi);
++    const float amp = std::min(0.29f, len * randf(rng,0.065f,0.18f));
++    const int count = std::clamp(static_cast<int>(len / 0.12f), 8, 80);
++    Points main;
++    std::vector<glm::vec2> controls;
++    for (int i = 0; i <= count; ++i) {
++        const float t = static_cast<float>(i)/count;
++        const float wave = std::sin(t*8.3f+phase) + 0.34f*std::sin(t*19.37f-phase*0.49f);
++        glm::vec2 p = glm::mix(a,b,t) + side * (wave * amp * std::sin(Pi*t));
++        controls.push_back(p);
++        main.push_back(plane.map(p));
++    }
++    tube(g,main,r,delay,duration,randf(rng,0,1));
++    for (int i = 0; i < forks; ++i) {
++        const float t = (static_cast<float>(i) + randf(rng,0.55f,1.05f)) / (forks+1);
++        const auto root = controls[static_cast<unsigned>(t*count)];
++        const float s = i%2 == 0 ? -1.0f : 1.0f;
++        const auto tip = root + dir * len * randf(rng,0.11f,0.24f)
++                              + side * s * std::min(1.25f,len*randf(rng,0.17f,0.37f));
++        planar(g,rng,plane,root,tip,r*randf(rng,0.38f,0.63f),delay+duration*t+0.06f,
++               duration*randf(rng,0.36f,0.55f),forks>=4 && i%2 ? 2 : 0);
++    }
++}
++
++Geometry environmentGeometry(const Scene& scene) {
++    std::mt19937 rng(scene.outdoor ? 827176u : 416783u);
++    const auto& b = scene.bounds;
++    const float w=b.width(), d=b.depth();
++    Geometry g;
++    const Surface floor{{b.minX,0.009f,b.minZ},{1,0,0},{0,0,1},w,d};
++    if (scene.outdoor) {
++        for (int i=0; i<14; ++i) {
++            const float angle = i*2.4f + randf(rng,-0.46f,0.46f);
++            const glm::vec2 origin(w*0.49f+std::cos(angle)*randf(rng,1.0f,4.5f),
++                                   d*0.55f+std::sin(angle)*randf(rng,0.5f,3.2f));
++            const glm::vec2 tip(origin.x+std::cos(angle)*randf(rng,3.7f,8.5f),
++                                origin.y+std::sin(angle)*randf(rng,5.0f,9.0f));
++            planar(g,rng,floor,origin,tip,randf(rng,0.034f,0.074f),
++                   randf(rng,0.05f,1.4f),randf(rng,2.7f,4.9f),i%4+3);
++        }
++        // Ring paths hug the six rectangular trunks in Environment::draw.
++        for (float x : {-7.5f,7.5f}) for (float z : {-5.0f,0.0f,5.0f}) {
++            planar(g,rng,floor,{x-b.minX,z-b.minZ},{w*0.52f+randf(rng,-2,2),z-b.minZ+randf(rng,-2,2)},
++                   0.044f,0.55f,3.6f,4);
++            for (int i=0; i<3; ++i) {
++                Points wrap;
++                const float start=randf(rng,-Pi,Pi);
++                const float turns=randf(rng,0.61f,1.35f)*(i%2? -1.0f:1.0f);
++                const float top=randf(rng,1.5f,3.1f);
++                for (int j=0; j<=46; ++j) {
++                    const float t=j/46.0f;
++                    const float angle=start+turns*t*2*Pi+0.13f*std::sin(t*17.0f);
++                    const float cx=std::cos(angle), cz=std::sin(angle);
++                    const float radius=(0.225f+0.014f)/std::max(std::abs(cx),std::abs(cz));
++                    wrap.push_back({x+cx*radius,0.015f+top*t,z+cz*radius});
++                }
++                tube(g,wrap,randf(rng,0.022f,0.051f),0.46f+i*0.34f,2.9f+i*0.42f,randf(rng,0,1));
++            }
++        }
++        return g;
++    }
++    // Keep the central alphabet lettering clear. Spread along its perimeter and the side walls.
++    const Surface rear{{b.minX,0.0f,b.minZ+0.160f},{1,0,0},{0,1,0},w,3.0f};
++    planar(g,rng,rear,{.18f,.05f},{1.20f,2.83f},.052f,.1f,3.9f,5);
++    planar(g,rng,rear,{w-.14f,.07f},{w-1.18f,2.86f},.055f,.2f,4.0f,5);
++    planar(g,rng,rear,{.22f,2.95f},{w-.20f,2.94f},.032f,1.16f,4.6f,4);
++    for (int s=0; s<2; ++s) {
++        const float x=s ? b.maxX-0.104f : b.minX+0.104f;
++        const Surface side{{x,0,b.minZ},{0,0,1},{0,1,0},d,3.0f};
++        planar(g,rng,side,{.18f,.15f},{d-.18f,1.79f},.058f,0.30f+s*.26f,5.1f,6);
++        planar(g,rng,side,{d-.15f,2.73f},{.12f,2.27f},.042f,0.78f+s*.37f,4.3f,5);
++        planar(g,rng,side,{2.3f,.03f},{4.12f,2.85f},.044f,1.63f,3.5f,4);
++        for (int i=0;i<4;++i) {
++            const float root=s ? w-.18f : .18f;
++            planar(g,rng,floor,{root,randf(rng,.25f,d-.3f)},
++                 {w*randf(rng,.28f,.69f),d*randf(rng,.10f,.90f)},
++                 randf(rng,.023f,.043f),randf(rng,.25f,1.6f),randf(rng,2.7f,4.1f),4);
++        }
++    }
++    const Surface front{{b.minX,0,b.maxZ-.104f},{1,0,0},{0,1,0},w,3.0f};
++    planar(g,rng,front,{.06f,.17f},{w-.10f,2.75f},.033f,1.23f,4.5f,5);
++    // The indoor base scene has no closed ceiling mesh. Suspend organic bridges from
++    // actual wall tops so overhead strands remain present without adding a roof.
++    for (int i=0;i<5;++i) {
++        Points p;
++        const float z0 = b.minZ+d*(0.15f+i*0.165f);
++        const float skew = randf(rng,-1.22f,1.14f);
++        const float dip = randf(rng,0.14f,0.27f);
++        for (int j=0;j<=51;++j) {
++            const float t=j/51.0f;
++            const float bow=std::sin(Pi*t);
++            p.push_back({b.minX+.102f+t*(w-.204f),2.987f-dip*bow+0.032f*std::sin(19*t+i)*bow,
++                         z0+t*skew+0.25f*std::sin(9*t+i)*bow});
++        }
++        if (i%2) std::reverse(p.begin(),p.end());
++        tube(g,p,randf(rng,.026f,.043f),1.32f+i*.29f,3.8f,randf(rng,0,1));
++        for (unsigned j : {13u,24u,38u}) {
++            const auto a=p[j];
++            const float dz=randf(rng,-.40f,.41f), dx=randf(rng,-.18f,.32f);
++            Points tip;
++            for (int k=0;k<=12;++k) {
++                const float t=k/12.0f;
++                tip.push_back(a+vec3(dx*t+std::sin(t*5.0f)*.042f*t,
++                                    -.26f*t-.16f*t*t,dz*t));
++            }
++            tube(g,tip,.017f,1.45f+i*.29f+3.8f*j/51.0f,1.0f,randf(rng,0,1));
++        }
++    }
++    return g;
++}
++
++struct ProjectedFace {
++    glm::vec2 a, b, c, low, high;
++    vec3 depth;
++    float invArea;
++};
++float cross2(glm::vec2 a, glm::vec2 b) { return a.x*b.y-a.y*b.x; }
++std::vector<ProjectedFace> projectFaces(const Model3D& model, unsigned u, unsigned v, unsigned depth) {
++    std::vector<ProjectedFace> out;
++    for (const auto& mesh : model.meshes) {
++        const auto project = [&](vec3 p) { return glm::vec2(p[u],p[v]); };
++        for (std::size_t i=0; i+2<mesh.indices.size(); i+=3) {
++            const auto p=mesh.vertices[mesh.indices[i]].Position;
++            const auto q=mesh.vertices[mesh.indices[i+1]].Position;
++            const auto r=mesh.vertices[mesh.indices[i+2]].Position;
++            const auto a=project(p), b=project(q), c=project(r);
++            const float area=cross2(b-a,c-a);
++            if (std::abs(area)<1.0e-10f) continue;
++            out.push_back({a,b,c,glm::min(a,glm::min(b,c)),glm::max(a,glm::max(b,c)),
++                           {p[depth],q[depth],r[depth]},1.0f/area});
++        }
++    }
++    return out;
++}
++std::optional<float> surfaceDepth(const std::vector<ProjectedFace>& faces, glm::vec2 q) {
++    std::optional<float> best;
++    for (const auto& f:faces) {
++        if (q.x<f.low.x || q.x>f.high.x || q.y<f.low.y || q.y>f.high.y) continue;
++        const float u=cross2(q-f.a,f.c-f.a)*f.invArea;
++        const float v=cross2(f.b-f.a,q-f.a)*f.invArea;
++        if (u>=-0.00001f && v>=-0.00001f && u+v<=1.00001f) {
++            const float h=(1.0f-u-v)*f.depth.x+u*f.depth.y+v*f.depth.z;
++            if (!best || h>*best) best=h;
++        }
++    }
++    return best;
++}
++Geometry attachedGeometry(const WorldObject& item, std::mt19937& rng) {
++    Geometry g;
++    const auto& m=*item.model;
++    const float scale=std::max(0.002f,std::abs(item.transform.scale.y));
++    const vec3 lo=m.minBounds, span=m.maxBounds-lo;
++    if (std::min({span.x,span.y,span.z})<=1.0e-5f) return g;
++    // Project onto actual imported triangles. Break the tube at holes or depth jumps;
++    // e.g. the bicycle's wheel gaps and the Castle Byers doorway stay open.
++    for (unsigned pass=0;pass<2;++pass) {
++        const unsigned axis=pass ? 2 : 1, normalAxis=pass ? 1 : 2;
++        const auto projected=projectFaces(m,0,axis,normalAxis);
++        const auto strip = [&](glm::vec2 a, glm::vec2 b, float r, float start, float seed) {
++            Points spline;
++            float runStart=start;
++            const auto flush=[&]() {
++                if (spline.size()>=3)
++                    tube(g,spline,r,runStart,2.8f*static_cast<float>(spline.size()-1)/40.0f,seed);
++                spline.clear();
++            };
++            for (int i=0;i<=40;++i) {
++                const float t=i/40.f;
++                const auto uv=glm::mix(a,b,t)+glm::vec2(0.045f,0.061f)*
++                              (std::sin(10.3f*t+seed*5.3f)*std::sin(Pi*t));
++                const glm::vec2 q{lo.x+span.x*uv.x,lo[axis]+span[axis]*uv.y};
++                const auto height=surfaceDepth(projected,q);
++                if (!height) {flush();continue;}
++                vec3 p(0);
++                p.x=q.x;p[axis]=q.y;p[normalAxis]=*height+0.006f/scale;
++                if (!spline.empty() && std::abs(p[normalAxis]-spline.back()[normalAxis])*scale>0.105f)
++                    flush();
++                if (spline.empty()) runStart=start+2.8f*t;
++                spline.push_back(p);
++            }
++            flush();
++        };
++        if (!pass) {
++            strip({.13f,.11f},{.56f,.88f},.035f/scale,1.10f,randf(rng,0,1));
++            strip({.31f,.44f},{.86f,.90f},.020f/scale,2.12f,randf(rng,0,1));
++            strip({.85f,.12f},{.52f,.63f},.028f/scale,1.44f,randf(rng,0,1));
++        } else {
++            strip({.09f,.47f},{.87f,.65f},.033f/scale,1.71f,randf(rng,0,1));
++            strip({.40f,.55f},{.73f,.21f},.018f/scale,2.4f,randf(rng,0,1));
++        }
++    }
++    return g;
++}
++bool coatProp(const Scene& scene, const std::string& name) {
++    if (scene.outdoor)
++        return name=="Castle Byers" || name=="Vintage BMX bicycle";
++    return name=="Striped sofa" || name=="Coffee table" ||
++           name=="Television" || name=="Vintage bookshelf";
++}
++
++struct Batch {
++    GLuint vao=0,vbo=0,ibo=0;
++    GLsizei count=0;
++    Batch() = default;
++    Batch(const Batch&) = delete;
++    Batch& operator=(const Batch&) = delete;
++    ~Batch() {
++        if (vao) glDeleteVertexArrays(1,&vao);
++        if (vbo) glDeleteBuffers(1,&vbo);
++        if (ibo) glDeleteBuffers(1,&ibo);
++    }
++    void upload(const Geometry& g) {
++        if (g.indices.empty()) return;
++        count=static_cast<GLsizei>(g.indices.size());
++        glGenVertexArrays(1,&vao);
++        glGenBuffers(1,&vbo);
++        glGenBuffers(1,&ibo);
++        glBindVertexArray(vao);
++        glBindBuffer(GL_ARRAY_BUFFER,vbo);
++        glBufferData(GL_ARRAY_BUFFER, static_cast<GLsizeiptr>(g.vertices.size()*sizeof(StrandVertex)),
++                     g.vertices.data(), GL_STATIC_DRAW);
++        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER,ibo);
++        glBufferData(GL_ELEMENT_ARRAY_BUFFER, static_cast<GLsizeiptr>(g.indices.size()*sizeof(unsigned)),
++                     g.indices.data(),GL_STATIC_DRAW);
++        for (GLuint i=0;i<3;++i) glEnableVertexAttribArray(i);
++        glVertexAttribPointer(0,3,GL_FLOAT,GL_FALSE,sizeof(StrandVertex),reinterpret_cast<const void*>(offsetof(StrandVertex,center)));
++        glVertexAttribPointer(1,3,GL_FLOAT,GL_FALSE,sizeof(StrandVertex),reinterpret_cast<const void*>(offsetof(StrandVertex,radial)));
++        glVertexAttribPointer(2,4,GL_FLOAT,GL_FALSE,sizeof(StrandVertex),reinterpret_cast<const void*>(offsetof(StrandVertex,data)));
++        glBindVertexArray(0);
++        glBindBuffer(GL_ARRAY_BUFFER,0);
++    }
++    void draw(const ShaderProgram& shader,const glm::mat4& model) const {
++        if (!count) return;
++        shader.setMat4("model",model);
++        shader.setMat4("normalTransform",glm::transpose(glm::inverse(model)));
++        glBindVertexArray(vao);
++        glDrawElements(GL_TRIANGLES,count,GL_UNSIGNED_INT,nullptr);
++        glBindVertexArray(0);
++    }
++};
++struct Attachment {
++    std::size_t i;
++    std::weak_ptr<Model3D> model;
++    std::unique_ptr<Batch> geometry;
++};
++struct SceneBatch {
++    const Scene* owner;
++    Batch environment;
++    std::vector<Attachment> props;
++    explicit SceneBatch(const Scene& scene) : owner(&scene) {
++        environment.upload(environmentGeometry(scene));
++        std::mt19937 rng(scene.outdoor ? 23513u : 145183u);
++        for (std::size_t i=0;i<scene.objects.size();++i) {
++            const auto& obj=scene.objects[i];
++            if (!obj.model || !coatProp(scene,obj.name)) continue;
++            auto batch=std::make_unique<Batch>();
++            batch->upload(attachedGeometry(obj,rng));
++            props.push_back({i,obj.model,std::move(batch)});
++        }
++    }
++    bool matches(const Scene& scene) const {
++        if (owner!=&scene) return false;
++        for (const auto& p:props)
++            if (p.i>=scene.objects.size() || p.model.lock()!=scene.objects[p.i].model) return false;
++        return true;
++    }
++};
++} // namespace
++
++struct HorrorVeins::Impl {
++    std::unique_ptr<ShaderProgram> shader;
++    std::array<std::unique_ptr<SceneBatch>,2> scenes;
++    const Scene* activeScene=nullptr;
++    float age=0.0f;
++    bool shaderFailed=false;
++};
++
++HorrorVeins::HorrorVeins() : impl_(std::make_unique<Impl>()) {}
++HorrorVeins::~HorrorVeins() = default;
++
++bool HorrorVeins::draw(const Scene& scene, const FrameTime& time, bool horror,
++                      const glm::mat4& view, const glm::mat4& projection, glm::vec3 eye) {
++    auto& s=*impl_;
++    if (!horror) {
++        s.age=0.0f;
++        s.activeScene=nullptr;
++        return false; // No uploads or draws in normal mode.
++    }
++    if (s.shaderFailed) return false;
++    if (!s.shader) {
++        try {
++            s.shader=std::make_unique<ShaderProgram>(PROJECT_ROOT "/shaders/horror_veins.vert",
++                                                     PROJECT_ROOT "/shaders/horror_veins.frag");
++        } catch (const std::exception& e) {
++            s.shaderFailed=true;
++            std::cerr<<"Horror veins disabled: "<<e.what()<<'\n';
++            return false;
++        }
++    }
++    if (s.activeScene!=&scene) {
++        s.activeScene=&scene;
++        s.age=0.0f;
++    }
++    s.age+=std::clamp(time.deltaTime,0.0f,0.1f);
++    auto& cache=s.scenes[scene.outdoor ? 1 : 0];
++    if (!cache || !cache->matches(scene)) cache=std::make_unique<SceneBatch>(scene);
++    s.shader->use();
++    s.shader->setMat4("view",view);
++    s.shader->setMat4("projection",projection);
++    s.shader->setVec3("eye",eye);
++    s.shader->setFloat("age",s.age);
++    cache->environment.draw(*s.shader,glm::mat4(1.0f));
++    for (const auto& p:cache->props) {
++        const auto& obj=scene.objects[p.i];
++        if (obj.visible)
++            p.geometry->draw(*s.shader,scene.objectModelMatrix(obj,time,horror));
++    }
++    return true;
++}
++}
+diff --git a/src/effects/HorrorVeins.h b/src/effects/HorrorVeins.h
+new file mode 100644
+index 0000000..4609c0f
+--- /dev/null
++++ b/src/effects/HorrorVeins.h
+@@ -0,0 +1,25 @@
++#pragma once
++#include <glm/glm.hpp>
++#include <memory>
++
++namespace stranger_things {
++class Scene;
++struct FrameTime;
++
++// Renderer-owned, visual-only pass. Build once on first use, then animate on the GPU.
++class HorrorVeins {
++public:
++    HorrorVeins();
++    ~HorrorVeins();
++    HorrorVeins(const HorrorVeins&) = delete;
++    HorrorVeins& operator=(const HorrorVeins&) = delete;
++
++    // True only when this pass changed the currently bound shader.
++    bool draw(const Scene&, const FrameTime&, bool horror,
++              const glm::mat4& view, const glm::mat4& projection, glm::vec3 eye);
++
++private:
++    struct Impl;
++    std::unique_ptr<Impl> impl_;
++};
++}
+diff --git a/src/graphics/Renderer.cpp b/src/graphics/Renderer.cpp
+index ac88e05..36c808e 100644
+--- a/src/graphics/Renderer.cpp
++++ b/src/graphics/Renderer.cpp
+@@ -21,5 +21,6 @@ void Renderer::draw(Scene& scene, const ShaderProgram& shader,
+     shader.setMat4("view", view);
+     shader.setMat4("projection", projection);
+     scene.draw(shader, environment, time, horror, eye);
++    if (horrorVeins_.draw(scene, time, horror, view, projection, eye)) shader.use();
+ }
+ }
+diff --git a/src/graphics/Renderer.h b/src/graphics/Renderer.h
+index 1cac4ab..4b4ba5f 100644
+--- a/src/graphics/Renderer.h
++++ b/src/graphics/Renderer.h
+@@ -1,5 +1,6 @@
+ #pragma once
+ #include "Mesh.h"
++#include "../effects/HorrorVeins.h"
+ #include "../engine/FrameTime.h"
+ 
+ namespace stranger_things {
+@@ -14,5 +15,7 @@ public:
+     void draw(Scene& scene, const ShaderProgram& shader,
+               const Environment& environment, const FrameTime& time, bool horror,
+               const glm::mat4& view, const glm::mat4& projection, glm::vec3 eye);
++private:
++    HorrorVeins horrorVeins_;
+ };
+ }
