@@ -8,10 +8,7 @@
 namespace stranger_things
 {
 
-    void Scene::addObject(const std::string &objectName, const std::string &path,
-                          glm::vec3 position, float height, bool interactive,
-                          ObjectMotion animation, float yaw, bool horrorAnimated, float importRotationX)
-    {
+    void Scene::addObject(const std::string &objectName, const std::string &path,glm::vec3 position, float height, bool interactive,ObjectMotion animation, float yaw, bool horrorAnimated, float importRotationX){
         WorldObject object;
         object.name = objectName;
         object.model = std::make_shared<Model3D>(path, importRotationX);
@@ -31,24 +28,21 @@ namespace stranger_things
         objects.push_back(std::move(object));
     }
 
-    void Scene::update(const FrameTime&)
-    {
+    void Scene::update(const FrameTime&){
         // Keep interaction positions aligned with the scene's reusable transforms.
         for (const WorldObject& object : objects)
             if (object.interaction)
                 object.interaction->setTransform(object.transform);
     }
 
-    std::size_t Scene::reservePointLight(const Light &light)
-    {
+    std::size_t Scene::reservePointLight(const Light &light){
         const auto slot = lighting_.pointLightCount();
         if (!lighting_.addPointLight(light))
             throw std::runtime_error("Scene point-light budget exceeded");
         return slot;
     }
 
-    void Scene::updateLighting(const FrameTime &time, bool horror, glm::vec3 eye, glm::vec3 direction)
-    {
+    void Scene::updateLighting(const FrameTime &time, bool horror, glm::vec3 eye, glm::vec3 direction){
         // Preserve the existing H preview without compounding baseline colors/intensity.
         if (horror != horrorPreview_)
         {
@@ -83,9 +77,7 @@ namespace stranger_things
         return glm::translate(transform.getModelMatrix(), object.modelOffset);
     }
 
-    void Scene::draw(const ShaderProgram &shader, const Environment &environment,
-                     const FrameTime &time, bool horror, glm::vec3 eye) const
-    {
+    void Scene::draw(const ShaderProgram &shader, const Environment &environment, const FrameTime &time, bool horror, glm::vec3 eye) const{
         lighting_.upload(shader);
         shader.setVec3("viewPos", eye);
         shader.setBool("textureOnly", false);
@@ -127,9 +119,16 @@ namespace stranger_things
             InteractionConfig config;
             config.range = object.interactionRange;
             config.maxViewAngleDeg = object.maxViewAngleDeg;
+            if (object.name == "Alphabet wall"){
+                config.holdTime = 0.0f;
+            }
             float height = (object.model->maxBounds.y - object.model->minBounds.y) * object.transform.scale.y;
             // The config uses model coordinates; the scene stores camera offsets in metres.
             config.targetOffset = glm::vec3(0, height * 0.5f, 0) / object.transform.scale;
+            if (object.name == "Vintage BMX bicycle")
+            {
+                config.targetOffset.y += 0.4f / object.transform.scale.y;
+            }
             config.cameraOffset = config.targetOffset + object.cameraOffset / object.transform.scale;
             object.interaction = std::make_shared<InteractiveObject>(
                 object.name, object.model.get(), object.transform, config);
