@@ -376,7 +376,7 @@ int runProductionLightingAudit()
     glGetUniformfv(program,glGetUniformLocation(program,"material.emissionColor"),color);
     require(emission==0 && color[0]==0 && color[1]==0 && color[2]==0,"Ordinary model inherited emission");
     shader.setFloat("material.emissionIntensity",4);
-    environment.draw(shader,room.bounds,false);
+    environment.draw(shader,room.bounds,false,camera.getPosition());
     glGetUniformfv(program,glGetUniformLocation(program,"material.emissionIntensity"),&emission);
     require(emission==0,"Procedural environment inherited emission");
     CameraController cameraController(camera);

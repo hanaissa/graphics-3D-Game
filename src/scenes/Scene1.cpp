@@ -42,7 +42,7 @@ void Scene1::load()
     addObject("Alphabet wall", PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Byers_Alphabet_Lights.obj",
               {0.0f,0.0f,-3.64f}, 2.62f, true, ObjectAnimation::Rock, 0.0f, false);
 
-    objects.back().cameraOffset = glm::vec3(0.0f, 0.0f, 4.5f);
+    objects.back().cameraOffset = glm::vec3(0.0f, 1.2f, 4.5f);
     objects.back().interactionRange = 3.0f;
     objects.back().maxViewAngleDeg = 45.0f;
     // Both light assets share an origin. Undo the ceiling model's bounds centering
@@ -115,8 +115,7 @@ void Scene1::updateDynamicLights(const FrameTime& time, bool horror, glm::vec3, 
     lighting_.updatePointLight(alphabetPoint_, point);
 }
 
-MaterialEmission Scene1::materialEmission(const WorldObject& object, std::string_view material) const
-{
+MaterialEmission Scene1::materialEmission(const WorldObject& object, std::string_view material) const{
     if (&object != &objects.at(alphabetObject_)) return {};
     const auto value = alphabet_->emissionFor(material);
     return {value.color, value.intensity};

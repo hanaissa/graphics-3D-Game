@@ -77,15 +77,16 @@ character, with its GLB export rotation corrected before sizing.
 Game variants are preferred over duplicate master versions.
 The telephone rocks when interacted with.
 
-`Scene2.cpp` reuses the TV/cabinet and ottoman as abandoned furniture and includes
-the Will Byers character. The supplied STL has no image texture, so it uses its
-material color; its Z-up coordinates are converted to Y-up when imported.
-Will is a detailed print model with about two million triangles, so it can make
-startup and rendering slower than the other models.
-The TV floats and turns when interacted with.
+`Scene2.cpp` places Castle Byers at the back of the forest clearing, with
+the Will Byers character nearby.
+The castle GLB includes its textures and is scaled to 3.6 units tall.
+Will uses the textured red-vest OBJ in `assets/characters/will_byers/red_vest`,
+with its MTL and `BaseColor.png` kept alongside the model. It is already Y-up.
 
 The floor, wallpaper, green lamp and christmas_lights folders contain only
-placeholders. Castle Byers currently contains attribution text without its model.
+placeholders. Castle Byers uses the local model at
+`assets/scene2/member4/castle_byers/castle_byers.glb`; this large file is ignored by Git
+and must be copied separately when setting up another checkout.
 The room uses procedural floor/walls, and the alphabet model supplies its own wall
 texture and decorative bulbs. Dedicated Scene 2 props can be added when available.
 

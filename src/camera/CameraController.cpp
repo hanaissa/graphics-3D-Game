@@ -1,7 +1,7 @@
 #include "CameraController.h"
 #include <cmath>
 #include <stdexcept>
-
+#include <algorithm>
 
 namespace stranger_things {
 
@@ -38,9 +38,13 @@ void CameraController::update(glm::vec3 playerPosition,glm::vec3 playerFront,glm
         camera.updateFirstPerson(playerPosition, 1.7f);
         break;
 
-    case CameraMode::ThirdPerson:
-        camera.updateThirdPerson(playerPosition, 5.0f, 3.0f, 1.0f, playerFront);
-        break;
+    case CameraMode::ThirdPerson: {
+    float angle = glm::radians(thirdPersonPitch);
+
+    float distance = 3.0f * std::cos(angle);
+    float height = 1.8f - 3.0f * std::sin(angle);
+
+    camera.updateThirdPerson(playerPosition, distance, height,1.0f, playerFront); break;}
     
     case CameraMode::Top:
         camera.setTopView(sceneCenter, 15.0f);
@@ -54,8 +58,7 @@ void CameraController::update(glm::vec3 playerPosition,glm::vec3 playerFront,glm
         camera.setSideView(sceneCenter, 15.0f);
         break;
     
-
-    
+  
 }
 }
 
@@ -73,11 +76,18 @@ void CameraController::toggleCameraMode() {
     }
 }
 
-void CameraController::rotateCamera(float deltaYaw,float deltaPitch){
+void CameraController::rotateCamera(float deltaYaw, float deltaPitch) {
     if (isFocusing)
         return;
-    if (getCameraMode()==CameraMode::FirstPerson){
+
+    if (currentMode == CameraMode::FirstPerson) {
         camera.rotate(deltaYaw, deltaPitch);
+    }
+    else if (currentMode == CameraMode::ThirdPerson) {
+        thirdPersonPitch = std::clamp(
+            thirdPersonPitch + deltaPitch,
+            -45.0f, 10.0f
+        );
     }
 }
 
@@ -165,6 +175,7 @@ if (!std::isfinite(width) || !std::isfinite(height) ||width <= 0.0f || height <=
 void CameraController::resetNavigationCamera(float yaw, float pitch) {
     camera.setOrientation(yaw, pitch);
     firstPersonCamera = camera;
+    thirdPersonPitch = 0.0f;
 }
 
 }

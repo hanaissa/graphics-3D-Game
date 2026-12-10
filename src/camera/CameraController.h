@@ -32,6 +32,7 @@ private:
     Camera& camera;
     CameraMode currentMode;
     bool isFocusing = false;
+    float thirdPersonPitch = 0.0f;
     std::optional<Camera> previousCamera;
     std::optional<Camera> firstPersonCamera;
     CameraMode previousMode = CameraMode::ThirdPerson;
