@@ -1,0 +1,72 @@
+# Blender 4.3.2 MTL File: 'None'
+# www.blender.org
+
+newmtl Aged_Brass
+Ns 396.899994
+Ka 0.650000 0.650000 0.650000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Aged_Brass.png
+
+newmtl Casing_Stain
+Ns 291.599945
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Casing_Stain.png
+
+newmtl Dark_Hardware
+Ns 159.999985
+Ka 0.220000 0.220000 0.220000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Dark_Hardware.png
+
+newmtl Dark_Inset_Oak
+Ns 202.500000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Dark_Inset_Oak.png
+
+newmtl Door_Oak
+Ns 313.600006
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Door_Oak.png
+
+newmtl Raised_Panel_Oak
+Ns 270.399994
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Raised_Panel_Oak.png
+
+newmtl Tarnished_Brass
+Ns 260.100006
+Ka 0.540000 0.540000 0.540000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Tarnished_Brass.png

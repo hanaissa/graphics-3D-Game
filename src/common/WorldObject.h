@@ -19,6 +19,7 @@ struct WorldObject {
     Transform startTransform;
     bool interactive = false;
     bool horrorAnimated = true;
+    bool horrorOnly = false;
     ObjectMotion animation = ObjectMotion::Rock;
     glm::vec3 cameraOffset{0.0f, 0.5f, 2.0f};
     float interactionRange = 3.0f;

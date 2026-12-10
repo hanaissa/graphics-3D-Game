@@ -25,6 +25,11 @@ namespace stranger_things
         object.interactive = interactive;
         object.horrorAnimated = horrorAnimated;
         object.animation = animation;
+        if (object.name == "Castle Byers") {
+            glm::vec3 low = object.transform.position +(object.model->minBounds + object.modelOffset)* object.transform.scale;
+            glm::vec3 high = object.transform.position +(object.model->maxBounds + object.modelOffset)* object.transform.scale;
+            
+        }
         objects.push_back(std::move(object));
     }
 
@@ -84,7 +89,7 @@ namespace stranger_things
         environment.draw(shader, bounds, outdoor, eye);
         for (const WorldObject &object : objects)
         {
-            if (!object.visible || !object.model)
+            if (!object.visible || !object.model || (object.horrorOnly && !horror))
                 continue;
             if (object.interaction) {
                 object.interaction->setTransform(object.transform);
@@ -125,6 +130,9 @@ namespace stranger_things
             float height = (object.model->maxBounds.y - object.model->minBounds.y) * object.transform.scale.y;
             // The config uses model coordinates; the scene stores camera offsets in metres.
             config.targetOffset = glm::vec3(0, height * 0.5f, 0) / object.transform.scale;
+            if (object.name == "Castle Byers") {
+                config.targetOffset.y = 1.0f / object.transform.scale.y;
+}
             if (object.name == "Vintage BMX bicycle")
             {
                 config.targetOffset.y += 0.4f / object.transform.scale.y;
@@ -154,6 +162,17 @@ namespace stranger_things
                 float heightChange = object.animation == ObjectMotion::Rock ? 0.05f : 0.8f;
                 lift.offset = {0, heightChange / object.transform.scale.y, 0};
                 object.interaction->addAnimation(lift);
+            }
+            if (object.name == "Castle Byers") {
+                AnimationSpec curtain;
+                curtain.type = AnimationType::Scale;
+                curtain.part = "EntranceCurtain";
+                curtain.duration = 2.0f;
+                curtain.targetScale = {1.0f, 0.05f, 1.0f};
+                curtain.pivot = {0.0f, 2.0f / object.transform.scale.y, 0.0f};
+                curtain.returnToStart = false;
+
+                object.interaction->addAnimation(curtain);
             }
             HorrorIdleSpec shake;
             shake.axis = {0,0,1};

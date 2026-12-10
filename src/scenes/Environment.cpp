@@ -1,6 +1,8 @@
 #include "Environment.h"
 #include "../common/Transform.h"
 #include "../lighting/ShaderProgram.h"
+#include "../graphics/Texture.h"
+
 
 namespace stranger_things
 {
@@ -38,16 +40,14 @@ namespace stranger_things
         }
     }
 
-    Environment::Environment() : cube(cubeVertices(), cubeIndices()) {}
+    Environment::Environment() : cube(cubeVertices(), cubeIndices()) {forestTexture = TextureFromFile(PROJECT_ROOT "/assets/scene2/ground/forest_ground.png");}
 
-    void Environment::drawBox(const ShaderProgram &shader, glm::vec3 position,
-                              glm::vec3 size, glm::vec3 color) const
-    {
+        void Environment::drawBox(const ShaderProgram &shader, glm::vec3 position, glm::vec3 size,glm::vec3 color,unsigned int texture) const{
         Transform transform;
         transform.position = position;
         transform.scale = size;
         shader.setMat4("model", transform.getModelMatrix());
-        shader.setBool("hasDiffuseMap", false);
+        shader.setBool("hasDiffuseMap", texture != 0);
         shader.setBool("hasSpecularMap", false);
         shader.setVec3("material.diffuseColor", color);
         shader.setVec3("objectTint", glm::vec3(1.0f));
@@ -57,7 +57,7 @@ namespace stranger_things
         glActiveTexture(GL_TEXTURE1);
         glBindTexture(GL_TEXTURE_2D, 0);
         glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, 0);
+        glBindTexture(GL_TEXTURE_2D, texture);
         cube.Draw();
     }
 
@@ -67,8 +67,10 @@ namespace stranger_things
         float depth = bounds.maxZ - bounds.minZ;
         float x = (bounds.minX + bounds.maxX) * 0.5f;
         float z = (bounds.minZ + bounds.maxZ) * 0.5f;
-        drawBox(shader, {x, -0.1f, z}, {width, 0.2f, depth},
-                outdoor ? glm::vec3(0.17f, 0.21f, 0.13f) : glm::vec3(0.32f, 0.19f, 0.10f));
+        if (outdoor) {
+        drawBox(shader, {x, -0.1f, z},{width, 0.2f, depth},glm::vec3(1.0f), forestTexture);}
+        else {
+        drawBox(shader, {x, -0.1f, z}, {width, 0.2f, depth},glm::vec3(0.32f, 0.19f, 0.10f));}
         glm::vec3 wallColor = outdoor ? glm::vec3(0.18f, 0.17f, 0.15f) : glm::vec3(0.52f, 0.44f, 0.30f);
         float height = outdoor ? 0.6f : 3.0f;
         drawBox(shader, {x, height / 2, bounds.minZ}, {width, height, 0.2f}, wallColor);
@@ -81,17 +83,7 @@ namespace stranger_things
         if (outdoor || eye.z <= bounds.maxZ){
             drawBox(shader, {x, height / 2, bounds.maxZ},{width, height, 0.2f}, wallColor);
         }
-        if (outdoor)
-        {
-            // Simple tree trunks around the clearing.
-            for (float treeX : {-7.5f, 7.5f})
-                for (float treeZ : {-5.0f, 0.0f, 5.0f})
-                {
-                    drawBox(shader, {treeX, 1.7f, treeZ}, {0.45f, 3.4f, 0.45f}, {0.15f, 0.10f, 0.07f});
-                    drawBox(shader, {treeX, 3.5f, treeZ}, {2.0f, 1.3f, 2.0f}, {0.09f, 0.18f, 0.10f});
-                }
-        }
-        else
+        if (!outdoor)
         {
             // Narrow strips suggest wooden floorboards without extra assets.
             for (float boardX = bounds.minX; boardX < bounds.maxX; boardX += 0.6f)

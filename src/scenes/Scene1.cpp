@@ -34,7 +34,7 @@ void Scene1::load()
     addObject("Coffee table", PROJECT_ROOT "/assets/scene1/coffee_table/Game_2K/Vintage_Coffee_Table.obj",
               {0.0f,0.04f,-0.35f}, 0.545f);
     addObject("Television", PROJECT_ROOT "/assets/scene1/television/Game_2K/Vintage_CRT_Television.obj",
-              {0.0f,0.0f,2.8f}, 1.48f, false, ObjectMotion::Rock, 180.0f);
+              {0.0f,0.0f,3.4274f}, 1.48f, false, ObjectMotion::Rock, 180.0f);
     addObject("Crochet ottoman", PROJECT_ROOT "/assets/scene1/ottoman/Vintage_Crochet_Ottoman.obj",
               {-1.65f,0.0f,0.85f}, 0.453f);
     alphabetObject_ = objects.size();
@@ -55,6 +55,9 @@ void Scene1::load()
     objects.back().solid = false;
     addObject("Eleven", PROJECT_ROOT "/assets/characters/eleven/dead_by_daylight_-_eleven.glb",
               {1.8f,0.0f,1.55f}, 1.6f, false, ObjectMotion::Rock, 0.0f, true, 90.0f);
+    addObject("Byers door", PROJECT_ROOT "/assets/scene1/Vintage_Byers_Door_OBJ/Vintage_Byers_Door.obj",
+              {3.39f,0.0f,2.8f}, 2.119f, false, ObjectMotion::None, -90.0f, false);
+    objects.back().solid = false;
     // Moonlight fills the room; retain Member 1's useful overhead warm placement.
     Light moon;
     moon.type = LightType::Directional;
@@ -89,6 +92,10 @@ void Scene1::load()
     alphabet_ = std::make_unique<AlphabetLightController>(
         PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Bulb_Map.json", 2.5f);
     saveNormalLighting();
+    addObject("Horror veins", PROJECT_ROOT "/assets/Horror_Veins/Room_Veins.glb",
+              {0.00337f, -0.03436f, 0.05226f}, 3.05981f, false, ObjectMotion::None, 0.0f, false);
+    objects.back().solid = false;
+    objects.back().horrorOnly = true;
     setupInteractions();
 }
 
