@@ -37,9 +37,6 @@ void Scene1::load()
               {0.0f,0.0f,2.8f}, 1.48f, false, ObjectMotion::Rock, 180.0f);
     addObject("Crochet ottoman", PROJECT_ROOT "/assets/scene1/ottoman/Vintage_Crochet_Ottoman.obj",
               {-1.65f,0.0f,0.85f}, 0.453f);
-    addObject("Wooden bookshelf", PROJECT_ROOT "/assets/scene1/member4/wooden_bookshelf/Wooden_Bookshelf.obj",
-              {3.05f,0.0f,2.15f}, 1.67f, false, ObjectMotion::Rock, -90.0f);
-    alphabetObject_ = objects.size();
     addObject("Alphabet wall", PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Byers_Alphabet_Lights.obj",
               {0.0f,0.0f,-3.64f}, 3.0f, true, ObjectMotion::None, 0.0f, false);
     WorldObject& wall = objects.back();

@@ -20,13 +20,8 @@ void Scene2::load()
               {0.0f,0.0f,-3.5f}, 3.6f, false, ObjectMotion::Rock, 0.0f, false);
     objects.back().solid = false; // Keep the hollow shelter accessible.
     // Member 1's forest props reuse the existing textured models.
-    addObject("Abandoned television", PROJECT_ROOT "/assets/scene1/television/Game_2K/Vintage_CRT_Television.obj",
-              {-3.5f,0.0f,1.5f}, 1.48f, true, ObjectMotion::Float);
     objects.back().cameraOffset = {0.0f,0.6f,2.5f};
     objects.back().interactionRange = 2.5f;
-    addObject("Old ottoman", PROJECT_ROOT "/assets/scene1/ottoman/Vintage_Crochet_Ottoman.obj",
-              {-5.0f,0.0f,1.8f}, 0.453f);
-    // Preserve main's interactive bicycle alongside Member 1's forest props.
     addObject("Vintage BMX bicycle", PROJECT_ROOT "/assets/scene2/bicycle/Vintage_BMX_Bicycle.obj",
               {-2.4f,0.0f,0.5f}, 1.05f, true, ObjectMotion::Float, 65.0f, false);
     objects.back().cameraOffset = glm::vec3(0.0f, 1.0f, 3.5f);
