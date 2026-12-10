@@ -1,0 +1,42 @@
+# Blender 4.3.2 MTL File: 'None'
+# www.blender.org
+
+newmtl Pine_Bark
+Ns 19.599997
+Ka 1.000000 1.000000 1.000000
+Ks 0.190000 0.190000 0.190000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Pine_Bark.png
+
+newmtl Pine_Needles_Dark
+Ns 28.900005
+Ka 1.000000 1.000000 1.000000
+Ks 0.190000 0.190000 0.190000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Pine_Needles_Dark.png
+
+newmtl Pine_Needles_Mid
+Ns 25.600010
+Ka 1.000000 1.000000 1.000000
+Ks 0.190000 0.190000 0.190000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Pine_Needles_Mid.png
+
+newmtl Pine_Needles_Tips
+Ns 32.400002
+Ka 1.000000 1.000000 1.000000
+Ks 0.190000 0.190000 0.190000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Pine_Needles_Tips.png

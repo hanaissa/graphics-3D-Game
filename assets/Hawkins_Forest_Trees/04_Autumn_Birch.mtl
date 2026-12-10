@@ -1,0 +1,32 @@
+# Blender 4.3.2 MTL File: 'None'
+# www.blender.org
+
+newmtl Autumn_Leaves
+Ns 28.900005
+Ka 1.000000 1.000000 1.000000
+Ks 0.190000 0.190000 0.190000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Autumn_Leaves.png
+
+newmtl Autumn_Olive
+Ns 25.600010
+Ka 1.000000 1.000000 1.000000
+Ks 0.190000 0.190000 0.190000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Autumn_Olive.png
+
+newmtl Birch_Bark
+Ns 25.600010
+Ka 1.000000 1.000000 1.000000
+Ks 0.190000 0.190000 0.190000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Birch_Bark.png

@@ -1,0 +1,305 @@
+{
+  "axes": "+Y up, +Z toward spawn",
+  "units": "meters",
+  "trees": [
+    {
+      "id": 1,
+      "file": "01_Tall_Pine.obj",
+      "position": [
+        -7.5,
+        0,
+        -5
+      ],
+      "yaw_degrees": 141.416,
+      "uniform_scale": 0.87294
+    },
+    {
+      "id": 2,
+      "file": "02_Crooked_Pine.obj",
+      "position": [
+        -7.5,
+        0,
+        0
+      ],
+      "yaw_degrees": -152.311,
+      "uniform_scale": 1.00456
+    },
+    {
+      "id": 3,
+      "file": "03_Bare_Oak.obj",
+      "position": [
+        -7.5,
+        0,
+        5
+      ],
+      "yaw_degrees": 158.457,
+      "uniform_scale": 1.10984
+    },
+    {
+      "id": 4,
+      "file": "04_Autumn_Birch.obj",
+      "position": [
+        7.5,
+        0,
+        -5
+      ],
+      "yaw_degrees": 26.349,
+      "uniform_scale": 1.00918
+    },
+    {
+      "id": 5,
+      "file": "01_Tall_Pine.obj",
+      "position": [
+        7.5,
+        0,
+        0
+      ],
+      "yaw_degrees": -60.778,
+      "uniform_scale": 1.05834
+    },
+    {
+      "id": 6,
+      "file": "05_Broken_Snag.obj",
+      "position": [
+        7.5,
+        0,
+        5
+      ],
+      "yaw_degrees": -153.237,
+      "uniform_scale": 1.07655
+    },
+    {
+      "id": 7,
+      "file": "01_Tall_Pine.obj",
+      "position": [
+        -9.1,
+        0,
+        -7.1
+      ],
+      "yaw_degrees": 25.42,
+      "uniform_scale": 1.06332
+    },
+    {
+      "id": 8,
+      "file": "03_Bare_Oak.obj",
+      "position": [
+        -6.1,
+        0,
+        -7.1
+      ],
+      "yaw_degrees": -107.29,
+      "uniform_scale": 1.06872
+    },
+    {
+      "id": 9,
+      "file": "02_Crooked_Pine.obj",
+      "position": [
+        -3.8,
+        0,
+        -7.2
+      ],
+      "yaw_degrees": -24.905,
+      "uniform_scale": 0.92603
+    },
+    {
+      "id": 10,
+      "file": "01_Tall_Pine.obj",
+      "position": [
+        -1.1,
+        0,
+        -7.3
+      ],
+      "yaw_degrees": -43.26,
+      "uniform_scale": 0.9427
+    },
+    {
+      "id": 11,
+      "file": "04_Autumn_Birch.obj",
+      "position": [
+        2.1,
+        0,
+        -7.2
+      ],
+      "yaw_degrees": -104.99,
+      "uniform_scale": 1.06784
+    },
+    {
+      "id": 12,
+      "file": "01_Tall_Pine.obj",
+      "position": [
+        4.7,
+        0,
+        -7.25
+      ],
+      "yaw_degrees": 42.129,
+      "uniform_scale": 1.05216
+    },
+    {
+      "id": 13,
+      "file": "03_Bare_Oak.obj",
+      "position": [
+        8.95,
+        0,
+        -7.15
+      ],
+      "yaw_degrees": -5.12,
+      "uniform_scale": 0.92605
+    },
+    {
+      "id": 14,
+      "file": "02_Crooked_Pine.obj",
+      "position": [
+        -9.2,
+        0,
+        -3.2
+      ],
+      "yaw_degrees": 60.441,
+      "uniform_scale": 0.98159
+    },
+    {
+      "id": 15,
+      "file": "03_Bare_Oak.obj",
+      "position": [
+        -5.86,
+        0,
+        -2.94
+      ],
+      "yaw_degrees": 76.045,
+      "uniform_scale": 1.07643
+    },
+    {
+      "id": 16,
+      "file": "04_Autumn_Birch.obj",
+      "position": [
+        -9.35,
+        0,
+        1.8
+      ],
+      "yaw_degrees": 124.661,
+      "uniform_scale": 1.04216
+    },
+    {
+      "id": 17,
+      "file": "01_Tall_Pine.obj",
+      "position": [
+        -6.07,
+        0,
+        2.5
+      ],
+      "yaw_degrees": -9.721,
+      "uniform_scale": 1.03958
+    },
+    {
+      "id": 18,
+      "file": "02_Crooked_Pine.obj",
+      "position": [
+        -9,
+        0,
+        6.68
+      ],
+      "yaw_degrees": -20.039,
+      "uniform_scale": 1.118
+    },
+    {
+      "id": 19,
+      "file": "03_Bare_Oak.obj",
+      "position": [
+        -5.18,
+        0,
+        6.14
+      ],
+      "yaw_degrees": -39.609,
+      "uniform_scale": 1.00789
+    },
+    {
+      "id": 20,
+      "file": "02_Crooked_Pine.obj",
+      "position": [
+        9.12,
+        0,
+        -3.15
+      ],
+      "yaw_degrees": 60.639,
+      "uniform_scale": 0.91056
+    },
+    {
+      "id": 21,
+      "file": "05_Broken_Snag.obj",
+      "position": [
+        5.45,
+        0,
+        -3.32
+      ],
+      "yaw_degrees": -70.866,
+      "uniform_scale": 0.98658
+    },
+    {
+      "id": 22,
+      "file": "01_Tall_Pine.obj",
+      "position": [
+        8.91,
+        0,
+        1.95
+      ],
+      "yaw_degrees": -98.009,
+      "uniform_scale": 0.93788
+    },
+    {
+      "id": 23,
+      "file": "04_Autumn_Birch.obj",
+      "position": [
+        5.45,
+        0,
+        2.48
+      ],
+      "yaw_degrees": 99.032,
+      "uniform_scale": 0.94733
+    },
+    {
+      "id": 24,
+      "file": "03_Bare_Oak.obj",
+      "position": [
+        8.94,
+        0,
+        7.07
+      ],
+      "yaw_degrees": 37.525,
+      "uniform_scale": 0.97463
+    },
+    {
+      "id": 25,
+      "file": "02_Crooked_Pine.obj",
+      "position": [
+        4.95,
+        0,
+        6.26
+      ],
+      "yaw_degrees": -42.852,
+      "uniform_scale": 0.99644
+    }
+  ],
+  "combined_obj": "Hawkins_Forest_25_Trees.obj",
+  "combined_bounds": {
+    "triangles": 235836,
+    "min_xyz": [
+      -11.956501,
+      0.0,
+      -9.720614
+    ],
+    "max_xyz": [
+      10.977465,
+      7.470552,
+      8.926614
+    ],
+    "materials": 9
+  },
+  "project_scene_addObject": {
+    "position": [
+      -0.489518,
+      0,
+      -0.397
+    ],
+    "target_height": 7.470552,
+    "note": "The Scene::addObject normalizes height and recenters the OBJ bounds. These values preserve authored positions."
+  }
+}

@@ -20,8 +20,7 @@
 
 
 
-namespace stranger_things
-{
+namespace stranger_things{
     int runMember1SmokeTest();
     int runProductionLightingAudit();
 
@@ -113,10 +112,8 @@ namespace stranger_things
                 double lastMouseX, lastMouseY;
                 input.getMousePosition(lastMouseX, lastMouseY);
                 bool mouseWasHeld = false;
-
-                std::cout << "5/6: scenes | WASD: movement | arrows: look\n"
-                          << "1: perspective | 2: top | 3: front | 4: side\n"
-                          << "E: interact | H: horror | F7/F8/F9: HELP/RUN/BYERS CASTLE | F10: stop | Escape: exit\n";
+                bool castleUnlocked = false;
+                bool playerEnteredCastle = false;
 
                 while (!glfwWindowShouldClose(window))
                 {
@@ -131,8 +128,9 @@ namespace stranger_things
                         requested = 0;
                     if (input.isKeyJustPressed(GLFW_KEY_6))
                         requested = 1;
-                    if (scenes.switchScene(requested))
-                    {
+                    if (scenes.switchScene(requested)){
+                        playerEnteredCastle = false;
+                        castleUnlocked = false;
                         Scene& nextScene = scenes.getActiveScene();
                         interactions.onSceneChanged(nextScene.getInteractiveObjects());
                         player.respawn(nextScene.spawnPosition, nextScene.spawnYaw);
@@ -197,6 +195,13 @@ namespace stranger_things
                     keys.backward = input.isKeyPressed(GLFW_KEY_S);
                     keys.left = input.isKeyPressed(GLFW_KEY_A);
                     keys.right = input.isKeyPressed(GLFW_KEY_D);
+                    std::vector<Obstacle> obstacles = scene.getObstacles();
+
+                    if (scenes.getActiveIndex() == 1 && !castleUnlocked) {
+                        obstacles.push_back({-3.2386f, -6.7386f, 3.2386f, -0.261405f});
+                    }
+
+                    movement.setObstacles(obstacles);
                     movement.setEnabled(!interactions.isBusy());
                     movement.update(keys, time.deltaTime);
                     lastMouseX = mouseX;
@@ -226,6 +231,8 @@ namespace stranger_things
                     InteractiveObject* target = interactions.findNearestInteractable(player);
                     if (input.isKeyJustPressed(GLFW_KEY_E)) {
                     if (interactions.tryInteract(player)) {
+                        if (interactions.getActiveObject()->getName() == "Castle Byers") {
+                            castleUnlocked = true;}
                         if (auto* livingRoom = dynamic_cast<Scene1*>(&scene)) {
                             if (interactions.getActiveObject()->getName() == "Alphabet wall") {
                                 livingRoom->alphabet().playNextMessage();

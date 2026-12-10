@@ -6,6 +6,7 @@ public:
     void load() override;
     std::size_t puzzlePointSlot() const { return puzzlePoint_; }
     std::size_t supernaturalPointSlot() const { return supernaturalPoint_; }
+    bool castleUnlocked = false;
 protected:
     void updateDynamicLights(const FrameTime&, bool, glm::vec3 eye, glm::vec3 direction) override;
 private:
