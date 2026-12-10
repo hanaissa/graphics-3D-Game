@@ -37,16 +37,16 @@ void Scene1::load()
               {0.0f,0.0f,2.8f}, 1.48f, false, ObjectMotion::Rock, 180.0f);
     addObject("Crochet ottoman", PROJECT_ROOT "/assets/scene1/ottoman/Vintage_Crochet_Ottoman.obj",
               {-1.65f,0.0f,0.85f}, 0.453f);
+    alphabetObject_ = objects.size();
     addObject("Alphabet wall", PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Byers_Alphabet_Lights.obj",
-              {0.0f,0.0f,-3.64f}, 3.0f, true, ObjectMotion::None, 0.0f, false);
+              {0.0f, 0.0f, -3.64f}, 3.0f, true, ObjectMotion::None, 0.0f, false);
     WorldObject& wall = objects.back();
     glm::vec3 wallSize = wall.model->maxBounds - wall.model->minBounds;
     // Fill the whole back wall, rather than mounting a small panel on it.
     wall.transform.scale.x = bounds.width() / wallSize.x;
-    wall.transform.position.z = bounds.minZ + 0.1f +
-                                wallSize.z * wall.transform.scale.z * 0.5f + 0.005f;
+    wall.transform.position.z = bounds.minZ + 0.1f +wallSize.z * wall.transform.scale.z * 0.5f + 0.005f;
     wall.startTransform = wall.transform;
-    wall.cameraOffset = glm::vec3(0.0f, 1.2f, 4.5f);
+    wall.cameraOffset = glm::vec3(0.0f, 0.3f, 3.2f);
     wall.interactionRange = 3.0f;
     wall.maxViewAngleDeg = 45.0f;
     // Main's replacement already spans the room; keep its original scale and height.

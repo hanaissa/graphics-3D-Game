@@ -24,7 +24,7 @@ void Scene2::load()
     objects.back().interactionRange = 2.5f;
     addObject("Vintage BMX bicycle", PROJECT_ROOT "/assets/scene2/bicycle/Vintage_BMX_Bicycle.obj",
               {-2.4f,0.0f,0.5f}, 1.05f, true, ObjectMotion::Float, 65.0f, false);
-    objects.back().cameraOffset = glm::vec3(0.0f, 1.0f, 3.5f);
+    objects.back().cameraOffset = glm::vec3(2.0f, 0.7f, 1.5f);
     objects.back().interactionRange = 2.5f;
     objects.back().maxViewAngleDeg = 45.0f;
     Light moon;

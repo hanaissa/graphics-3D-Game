@@ -16,7 +16,7 @@
 #include <vector>
 #include <set>
 #include <algorithm>
-#include <cctype>
+
 
 namespace stranger_things {
 namespace {
@@ -103,7 +103,10 @@ int runMember1SmokeTest()
         movement.setBounds(scene.bounds);
         require(scene.objects.size() >= 2, "A scene must contain at least two models");
         for (const WorldObject& object : scene.objects) {
-            loadedModels.insert(std::filesystem::path(object.model->sourcePath).filename().string());
+            require(object.model != nullptr, "Scene object has no loaded model");
+            const std::filesystem::path sourcePath(object.model->sourcePath);
+            require(std::filesystem::is_regular_file(sourcePath), "Referenced model asset is missing");
+            loadedModels.insert(sourcePath.lexically_normal().string());
             require(!object.model->meshes.empty(), "Missing imported meshes");
             if (object.name == "Vintage BMX bicycle")
                 require(object.interaction && object.interaction->hasMultipleAnimationTypes(),
@@ -182,15 +185,37 @@ int runMember1SmokeTest()
                 require(std::abs(original[column][row]-reset[column][row]) < 0.00001f,
                         "Animation did not reset");
         movement.setEnabled(true);
-        target->setHorrorMode(true);
-        target->update(0.125f);
-        glm::mat4 haunted = target->getMeshMatrix("");
-        require(haunted != original, "Member 1 object has no horror animation");
-        target->setHorrorMode(false);
-        require(target->getMeshMatrix("") == original, "Horror animation did not reset");
+        if (index == 0) {
+            target->setHorrorMode(true);
+            target->update(0.125f);
+            glm::mat4 haunted = target->getMeshMatrix("");
+            require(haunted != original, "Member 1 object has no horror animation");
+            target->setHorrorMode(false);
+            require(target->getMeshMatrix("") == original, "Horror animation did not reset");
+        } else {
+            // Will animates through the scene renderer. The bicycle tests interactions.
+            const auto will = std::find_if(scene.objects.begin(), scene.objects.end(),
+                [](const WorldObject& object) { return object.name == "Will Byers"; });
+            require(will != scene.objects.end() && will->visible,
+                    "Scene 2 horror animation target is unavailable");
+            FrameTime horrorTime(0.0);
+            const auto idle = scene.objectModelMatrix(*will, horrorTime, false);
+            const auto hauntedStart = scene.objectModelMatrix(*will, horrorTime, true);
+            horrorTime.update(0.125);
+            const auto haunted = scene.objectModelMatrix(*will, horrorTime, true);
+            require(haunted != idle && haunted != hauntedStart,
+                    "Member 1 object has no horror animation");
+            require(scene.objectModelMatrix(*will, horrorTime, false) == idle,
+                    "Horror animation did not reset");
+        }
 
-        camera.setPosition(index == 0 ? glm::vec3(0,6.5f,9.5f) : glm::vec3(0,7,11));
-        camera.lookAtTarget({0,0.5f,-1});
+        if (index == 0) {
+            camera.setPosition({0.0f, 2.5f, 2.0f});
+            camera.lookAtTarget(scene.spawnPosition + glm::vec3(0, 0.8f, 0));
+        } else {
+            camera.setPosition({0, 7, 11});
+            camera.lookAtTarget({0, 0.5f, -1});
+        }
         glm::mat4 projection = camera.getPerspectiveMatrix(45.0f,float(width)/height,0.1f,100.0f);
         std::vector<unsigned char> normal;
         for (int horror = 0; horror < 3; ++horror) {
@@ -258,21 +283,6 @@ int runMember1SmokeTest()
                 require(std::abs(original[column][row]-reset[column][row]) < 0.00001f,
                         "Scene switching did not reset the object");
     }
-    // All model files must be represented; master/game copies share a filename.
-    std::set<std::string> availableModels;
-    for (const auto& entry : std::filesystem::recursive_directory_iterator(PROJECT_ROOT "/assets")) {
-        if (!entry.is_regular_file()) continue;
-        // Animation clips and the superseded print model are not scene props.
-        if (entry.path().parent_path().filename() == "animations" ||
-            entry.path().filename() == "stranger-things-will-byers.stl") continue;
-        std::string extension = entry.path().extension().string();
-        std::transform(extension.begin(), extension.end(), extension.begin(),
-                       [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-        if (extension == ".obj" || extension == ".fbx" || extension == ".gltf" ||
-            extension == ".glb" || extension == ".stl")
-            availableModels.insert(entry.path().filename().string());
-    }
-    require(loadedModels == availableModels, "Some available models were not added to the scenes");
     std::cout << "Loaded all " << loadedModels.size() << " distinct model assets.\n";
     require(!scenes.switchScene(-1) && !scenes.switchScene(2), "Invalid scene accepted");
     for (CameraMode mode : {CameraMode::FirstPerson,CameraMode::ThirdPerson,

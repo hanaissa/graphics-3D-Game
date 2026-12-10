@@ -203,22 +203,36 @@ namespace stranger_things
                     lastMouseY = mouseY;
                     mouseWasHeld = mouseHeld;
 
-                if (auto* livingRoom = dynamic_cast<Scene1*>(&scene)) {
-                    if (input.isKeyJustPressed(GLFW_KEY_F7)) livingRoom->alphabet().playHelp();
-                    if (input.isKeyJustPressed(GLFW_KEY_F8)) livingRoom->alphabet().playRun();
-                    if (input.isKeyJustPressed(GLFW_KEY_F9)) livingRoom->alphabet().playByersCastle();
-                    if (input.isKeyJustPressed(GLFW_KEY_F10)) livingRoom->alphabet().stop();
-                }
+                
                     scene.update(time);
-                    interactions.update(time.deltaTime);
+
+                    bool alphabetPlaying = false;
+
+                    if (auto* livingRoom = dynamic_cast<Scene1*>(&scene)) {
+                        if (interactions.isBusy() &&
+                            interactions.getActiveObject()->getName() == "Alphabet wall") {
+                            alphabetPlaying = livingRoom->alphabet().isPlaying();
+                        }
+                    }
+
+                    if (!alphabetPlaying) {
+                        interactions.update(time.deltaTime);
+                    }
                     cameraController.update(player.getPosition(), player.getFront(), sceneCenter);
                     if (cameraController.getCameraMode() == CameraMode::ThirdPerson && !interactions.isBusy()) {
                         camera.setPosition(scene.bounds.clampPosition(camera.getPosition()));
                         camera.lookAtTarget(player.getPosition() + glm::vec3(0.0f, 1.0f, 0.0f));
                     }
                     InteractiveObject* target = interactions.findNearestInteractable(player);
-                    if (input.isKeyJustPressed(GLFW_KEY_E))
-                        interactions.tryInteract(player);
+                    if (input.isKeyJustPressed(GLFW_KEY_E)) {
+                    if (interactions.tryInteract(player)) {
+                        if (auto* livingRoom = dynamic_cast<Scene1*>(&scene)) {
+                            if (interactions.getActiveObject()->getName() == "Alphabet wall") {
+                                livingRoom->alphabet().playNextMessage();
+                            }
+                        }
+                    }
+                }
                     std::string title = "Stranger Things | " + scene.name +
                                         (scenes.horrorMode ? " | HORROR" : " | Normal");
                     if (interactions.isBusy())
