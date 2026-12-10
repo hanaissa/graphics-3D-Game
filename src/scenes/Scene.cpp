@@ -10,7 +10,7 @@ namespace stranger_things
 
     void Scene::addObject(const std::string &objectName, const std::string &path,
                           glm::vec3 position, float height, bool interactive,
-                          ObjectAnimation animation, float yaw, bool horrorAnimated, float importRotationX)
+                          ObjectMotion animation, float yaw, bool horrorAnimated, float importRotationX)
     {
         WorldObject object;
         object.name = objectName;
@@ -31,28 +31,12 @@ namespace stranger_things
         objects.push_back(std::move(object));
     }
 
-    void Scene::update(const FrameTime &time)
+    void Scene::update(const FrameTime&)
     {
-        for (WorldObject &object : objects)
-        {
-            if (object.animationTime < 0.0f)
-                continue;
-            object.animationTime += time.deltaTime;
-            object.transform = object.startTransform;
-            if (object.animationTime >= 2.0f)
-            {
-                object.animationTime = -1.0f;
-                continue;
-            }
-            float progress = object.animationTime / 2.0f;
-            float envelope = std::sin(progress * 3.14159265f);
-            if (object.animation == ObjectAnimation::Rock)
-                 object.transform.rotation.z +=std::sin(progress * 24.0f) * 12.0f * envelope;
-            else {
-                object.transform.position.y += envelope * 1.0f;
-                object.transform.rotation.y += progress * 360.0f;
-            }
-        }
+        // Keep interaction positions aligned with the scene's reusable transforms.
+        for (const WorldObject& object : objects)
+            if (object.interaction)
+                object.interaction->setTransform(object.transform);
     }
 
     std::size_t Scene::reservePointLight(const Light &light)
@@ -110,9 +94,15 @@ namespace stranger_things
         {
             if (!object.visible || !object.model)
                 continue;
-            shader.setMat4("model", objectModelMatrix(object, time, horror));
-            object.model->Draw(shader, [&](std::string_view material)
-                               { return materialEmission(object, material); });
+            if (object.interaction) {
+                object.interaction->setTransform(object.transform);
+                object.interaction->draw(shader, [&](std::string_view material)
+                                         { return materialEmission(object, material); });
+            } else {
+                shader.setMat4("model", objectModelMatrix(object, time, horror));
+                object.model->Draw(shader, [&](std::string_view material)
+                                   { return materialEmission(object, material); });
+            }
         }
     }
 
@@ -129,62 +119,91 @@ namespace stranger_things
         return getObjectCenter(index) + object.cameraOffset;
     }
 
-    int Scene::findInteractiveObject(glm::vec3 eye, glm::vec3 direction) const
+    void Scene::setupInteractions()
     {
-        int nearest = -1;
-        float nearestDistance = 1000.0f;
-
-        for (std::size_t i = 0; i < objects.size(); ++i)
-        {
-            if (!objects[i].interactive || !objects[i].visible)
+        for (WorldObject& object : objects) {
+            if (!object.interactive)
                 continue;
+            InteractionConfig config;
+            config.range = object.interactionRange;
+            config.maxViewAngleDeg = object.maxViewAngleDeg;
+            float height = (object.model->maxBounds.y - object.model->minBounds.y) * object.transform.scale.y;
+            // The config uses model coordinates; the scene stores camera offsets in metres.
+            config.targetOffset = glm::vec3(0, height * 0.5f, 0) / object.transform.scale;
+            config.cameraOffset = config.targetOffset + object.cameraOffset / object.transform.scale;
+            object.interaction = std::make_shared<InteractiveObject>(
+                object.name, object.model.get(), object.transform, config);
+            object.interaction->setModelOffset(object.modelOffset);
 
-            glm::vec3 offset = getObjectCenter(static_cast<int>(i)) - eye;
-            offset.y = 0.0f;
-
-            glm::vec3 flatDirection = direction;
-            flatDirection.y = 0.0f;
-
-            float distance = glm::length(offset);
-
-            if (distance <= objects[i].interactionRange &&
-                distance < nearestDistance &&
-                (distance < 0.001f ||
-                 glm::dot(glm::normalize(offset), glm::normalize(flatDirection)) >=
-                     std::cos(glm::radians(objects[i].maxViewAngleDeg))))
-            {
-                nearestDistance = distance;
-                nearest = static_cast<int>(i);
+            if (object.animation != ObjectMotion::None) {
+                AnimationSpec turn;
+                turn.duration = 2.0f;
+                turn.type = AnimationType::Rotate;
+                if (object.animation == ObjectMotion::Rock) {
+                    turn.axis = {0,0,1};
+                    turn.angleDeg = 12.0f;
+                    turn.cycles = 4;
+                } else {
+                    turn.axis = {0,1,0};
+                    turn.angleDeg = 360.0f;
+                }
+                object.interaction->addAnimation(turn);
+                AnimationSpec lift;
+                lift.type = AnimationType::Translate;
+                lift.duration = 2.0f;
+                lift.returnToStart = true;
+                float heightChange = object.animation == ObjectMotion::Rock ? 0.05f : 0.8f;
+                lift.offset = {0, heightChange / object.transform.scale.y, 0};
+                object.interaction->addAnimation(lift);
             }
+            HorrorIdleSpec shake;
+            shake.axis = {0,0,1};
+            shake.angleDeg = object.horrorAnimated ? 4.0f : 0.0f;
+            shake.speed = 1.75f;
+            object.interaction->setHorrorIdle(shake);
         }
-
-        return nearest;
     }
 
-    bool Scene::interact(int index)
+    std::vector<InteractiveObject*> Scene::getInteractiveObjects() const
     {
-        if (index < 0 || index >= static_cast<int>(objects.size()) ||
-            !objects[index].interactive || !objects[index].visible || isAnimating())
-            return false;
-        objects[index].animationTime = 0.0f;
-        std::cout << "Interacting with " << objects[index].name << '\n';
-        return true;
+        std::vector<InteractiveObject*> result;
+        for (const WorldObject& object : objects)
+            if (object.visible && object.interaction)
+                result.push_back(object.interaction.get());
+        return result;
     }
 
-    bool Scene::isAnimating() const
+    std::vector<Obstacle> Scene::getObstacles() const
     {
-        for (const WorldObject &object : objects)
-            if (object.animationTime >= 0.0f)
-                return true;
-        return false;
+        std::vector<Obstacle> result;
+        FrameTime time(0);
+        for (const WorldObject& object : objects) {
+            if (!object.visible || !object.solid || !object.model)
+                continue;
+            glm::vec3 low(1e10f), high(-1e10f);
+            glm::mat4 model = objectModelMatrix(object, time, false);
+            // Transform all eight corners so rotated furniture has the right bounds.
+            for (int x = 0; x < 2; ++x)
+                for (int y = 0; y < 2; ++y)
+                    for (int z = 0; z < 2; ++z) {
+                        glm::vec3 corner(x ? object.model->maxBounds.x : object.model->minBounds.x,
+                                         y ? object.model->maxBounds.y : object.model->minBounds.y,
+                                         z ? object.model->maxBounds.z : object.model->minBounds.z);
+                        glm::vec3 world = glm::vec3(model * glm::vec4(corner,1));
+                        low = glm::min(low,world);
+                        high = glm::max(high,world);
+                    }
+            result.push_back({low.x,low.z,high.x,high.z});
+        }
+        return result;
     }
 
     void Scene::resetAnimations()
     {
-        for (WorldObject &object : objects)
-        {
+        for (WorldObject& object : objects) {
             object.transform = object.startTransform;
-            object.animationTime = -1.0f;
+            if (object.interaction)
+                object.interaction->resetToInitialState();
         }
     }
 }

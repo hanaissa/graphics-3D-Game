@@ -16,6 +16,7 @@
 #include <stdexcept>
 #include "../navigation/Player.h"
 #include "../navigation/PlayerController.h"
+#include "../interactions/InteractionManager.h"
 
 
 
@@ -92,13 +93,23 @@ namespace stranger_things
                 cameraController.setCameraMode(CameraMode::FirstPerson);
                 CameraViewPanel panel(cameraController);
                 panel.initialize();
+                Player player(scenes.getActiveScene().spawnPosition, scenes.getActiveScene().spawnYaw);
+                // Reuse Eleven's loaded model as the playable character.
+                for (WorldObject& object : scenes.getActiveScene().objects) {
+                    if (object.name == "Eleven") {
+                        Transform correction;
+                        correction.scale = object.transform.scale;
+                        correction.position = object.modelOffset * object.transform.scale;
+                        player.setModel(object.model.get(), correction);
+                        object.visible = false;
+                    }
+                }
+                PlayerController movement(player);
+                movement.setBounds(scenes.getActiveScene().bounds);
+                movement.setObstacles(scenes.getActiveScene().getObstacles());
+                InteractionManager interactions(cameraController);
+                interactions.setObjects(scenes.getActiveScene().getInteractiveObjects());
                 FrameTime time(glfwGetTime());
-                // A lab-style preview position until Member 2 supplies the player.
-                glm::vec3 previewPosition = scenes.getActiveScene().spawnPosition;
-                glm::vec3 playerFront = camera.getNormalizedDirection();
-                playerFront.y = 0.0f;
-                playerFront = glm::normalize(playerFront); 
-                bool focusing = false;
                 double lastMouseX, lastMouseY;
                 input.getMousePosition(lastMouseX, lastMouseY);
                 bool mouseWasHeld = false;
@@ -122,19 +133,16 @@ namespace stranger_things
                         requested = 1;
                     if (scenes.switchScene(requested))
                     {
-                        cameraController.restoreCamera();
-                        focusing = false;
-
-                        previewPosition = scenes.getActiveScene().spawnPosition;
-
-                        cameraController.resetNavigationCamera(scenes.getActiveScene().spawnYaw, -12.0f);
-
-                        playerFront = camera.getNormalizedDirection();
-                        playerFront.y = 0.0f;
-                        playerFront = glm::normalize(playerFront);
+                        Scene& nextScene = scenes.getActiveScene();
+                        interactions.onSceneChanged(nextScene.getInteractiveObjects());
+                        player.respawn(nextScene.spawnPosition, nextScene.spawnYaw);
+                        movement.setBounds(nextScene.bounds);
+                        movement.setObstacles(nextScene.getObstacles());
+                        cameraController.resetNavigationCamera(nextScene.spawnYaw, -12.0f);
                     }
                     if (input.isKeyJustPressed(GLFW_KEY_H))
                         scenes.horrorMode = !scenes.horrorMode;
+                    interactions.setHorrorMode(scenes.horrorMode);
                     for (int key = GLFW_KEY_1; key <= GLFW_KEY_4; ++key)
                     {
                         if (input.isKeyJustPressed(key))
@@ -143,7 +151,7 @@ namespace stranger_things
                             panel.handleInput(key);
                             if (oldMode == CameraMode::ThirdPerson && cameraController.getCameraMode() == CameraMode::FirstPerson)
                             {
-                                float yaw = glm::degrees(std::atan2(playerFront.z, playerFront.x));
+                                float yaw = player.getYaw();
                                 cameraController.resetNavigationCamera(yaw, camera.getPitch());
                             }
                         }
@@ -158,7 +166,7 @@ namespace stranger_things
                     double mouseX, mouseY;
                     input.getMousePosition(mouseX, mouseY);
                     bool mouseHeld = input.isMouseButtonPressed(GLFW_MOUSE_BUTTON_RIGHT);
-                    if (!focusing)
+                    if (!interactions.isBusy())
                     {
                         float turn = 75.0f * time.deltaTime;
                         float yaw = 0.0f, pitch = 0.0f;
@@ -177,37 +185,20 @@ namespace stranger_things
                         }
                         cameraController.rotateCamera(yaw, pitch);
                         if (cameraController.getCameraMode() == CameraMode::ThirdPerson)
-                        {
-                            glm::mat4 rotation = glm::rotate(glm::mat4(1.0f), glm::radians(-yaw), glm::vec3(0.0f, 1.0f, 0.0f));
-                            playerFront = glm::normalize(glm::vec3(rotation * glm::vec4(playerFront, 0.0f)));
+                            player.turn(yaw);
+                        if (cameraController.getCameraMode() == CameraMode::FirstPerson) {
+                            glm::vec3 forward = camera.getNormalizedDirection();
+                            if (glm::length(glm::vec2(forward.x, forward.z)) > 0.001f)
+                                player.setYaw(glm::degrees(std::atan2(forward.z, forward.x)));
                         }
-                        glm::vec3 forward = playerFront;
-
-                        if (cameraController.getCameraMode() == CameraMode::FirstPerson)
-                        {
-                            forward = camera.getNormalizedDirection();
-                            forward.y = 0.0f;
-
-                            if (glm::length(forward) < 0.001f)
-                                forward = playerFront;
-
-                            forward = glm::normalize(forward);
-                            playerFront = forward;
-                        }
-                        glm::vec3 right = glm::normalize(glm::cross(forward, glm::vec3(0, 1, 0)));
-                        glm::vec3 move(0.0f);
-                        if (input.isKeyPressed(GLFW_KEY_W))
-                            move += forward;
-                        if (input.isKeyPressed(GLFW_KEY_S))
-                            move -= forward;
-                        if (input.isKeyPressed(GLFW_KEY_A))
-                            move -= right;
-                        if (input.isKeyPressed(GLFW_KEY_D))
-                            move += right;
-                        if (glm::length(move) > 0.0f)
-                            previewPosition += glm::normalize(move) * 3.0f * time.deltaTime;
-                        previewPosition = scene.bounds.clampPosition(previewPosition);
                     }
+                    MovementInput keys;
+                    keys.forward = input.isKeyPressed(GLFW_KEY_W);
+                    keys.backward = input.isKeyPressed(GLFW_KEY_S);
+                    keys.left = input.isKeyPressed(GLFW_KEY_A);
+                    keys.right = input.isKeyPressed(GLFW_KEY_D);
+                    movement.setEnabled(!interactions.isBusy());
+                    movement.update(keys, time.deltaTime);
                     lastMouseX = mouseX;
                     lastMouseY = mouseY;
                     mouseWasHeld = mouseHeld;
@@ -219,27 +210,21 @@ namespace stranger_things
                     if (input.isKeyJustPressed(GLFW_KEY_F10)) livingRoom->alphabet().stop();
                 }
                     scene.update(time);
-                    if (focusing && !scene.isAnimating())
-                    {
-                        cameraController.restoreCamera();
-                        focusing = false;
-                    }
-                    cameraController.update(previewPosition, playerFront, sceneCenter);
-                    if (cameraController.getCameraMode() == CameraMode::ThirdPerson && !focusing) {
+                    interactions.update(time.deltaTime);
+                    cameraController.update(player.getPosition(), player.getFront(), sceneCenter);
+                    if (cameraController.getCameraMode() == CameraMode::ThirdPerson && !interactions.isBusy()) {
                         camera.setPosition(scene.bounds.clampPosition(camera.getPosition()));
-
-                        camera.lookAtTarget(previewPosition + glm::vec3(0.0f, 1.0f, 0.0f));
-}
-                    int target = scene.findInteractiveObject(previewPosition,playerFront);
-                    if (input.isKeyJustPressed(GLFW_KEY_E) && scene.interact(target))
-                    {
-                        cameraController.focusOnObject(scene.getInteractionCameraPosition(target),scene.getObjectCenter(target));
-                        focusing = true;
+                        camera.lookAtTarget(player.getPosition() + glm::vec3(0.0f, 1.0f, 0.0f));
                     }
+                    InteractiveObject* target = interactions.findNearestInteractable(player);
+                    if (input.isKeyJustPressed(GLFW_KEY_E))
+                        interactions.tryInteract(player);
                     std::string title = "Stranger Things | " + scene.name +
                                         (scenes.horrorMode ? " | HORROR" : " | Normal");
-                    if (target >= 0)
-                        title += " | E: " + scene.objects[target].name;
+                    if (interactions.isBusy())
+                        title += " | Interacting: " + interactions.getActiveObject()->getName();
+                    else if (target)
+                        title += " | E: " + target->getName();
                     glfwSetWindowTitle(window, title.c_str());
 
                     glfwGetFramebufferSize(window, &width, &height);
@@ -252,11 +237,16 @@ namespace stranger_things
                         renderer.clear(scene.backgroundColor);
                         renderer.draw(scene, shader, environment, time, scenes.horrorMode,
                                       camera.getViewMatrix(), projection, camera.getPosition());
+                        player.setVisible(cameraController.getCameraMode() != CameraMode::FirstPerson
+                                          && !interactions.isBusy());
+                        player.draw(shader);
                         camera.setPosition(originalEye);
                         panel.render();
                         glfwSwapBuffers(window);
                     }
                 }
+                interactions.cancelInteraction();
+                panel.cleanup();
             }
             // Local meshes, textures and shaders are destroyed while the context exists.
         }

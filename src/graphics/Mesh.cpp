@@ -33,6 +33,7 @@ Mesh& Mesh::operator=(Mesh&& other) noexcept
         indices = std::move(other.indices);
         textures = std::move(other.textures);
         materialName = std::move(other.materialName);
+        name = std::move(other.name);
         diffuseColor = other.diffuseColor;
         shininess = other.shininess;
         VAO = std::exchange(other.VAO, 0);
@@ -68,7 +69,7 @@ void Mesh::Draw() const
     glBindVertexArray(0);
 }
 
-void Mesh::Draw(const ShaderProgram& shader, MaterialEmission emission) const
+void Mesh::Draw(const ShaderProgram& shader, MaterialEmission emission, glm::vec3 tint) const
 {
     // Clear both units before binding this material, including mapless draws.
     glActiveTexture(GL_TEXTURE0);
@@ -91,6 +92,7 @@ void Mesh::Draw(const ShaderProgram& shader, MaterialEmission emission) const
     shader.setInt("material.texture_diffuse1", 0);
     shader.setInt("material.texture_specular1", 1);
     shader.setVec3("material.diffuseColor", diffuseColor);
+    shader.setVec3("objectTint", tint);
     shader.setFloat("material.shininess", shininess);
     shader.setVec3("material.emissionColor", emission.color);
     shader.setFloat("material.emissionIntensity", emission.intensity);

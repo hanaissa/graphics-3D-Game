@@ -16,7 +16,7 @@ void Scene1::load()
     // One game variant of each available prop. Heights are close to their real sizes.
     // Keep the telephone first so the existing interaction smoke test can use it.
     addObject("Telephone", PROJECT_ROOT "/assets/scene1/telephone/game/Vintage_Rotary_Telephone.obj",
-              {2.35f,0.0f,-2.65f}, 0.865f, true, ObjectAnimation::Rock);
+              {2.35f,0.0f,-2.65f}, 0.865f, true, ObjectMotion::Rock);
     objects.back().cameraOffset = glm::vec3(0.0f, 0.5f, 1.5f);
     objects.back().interactionRange = 2.0f;
     objects.back().maxViewAngleDeg = 35.0f;
@@ -25,31 +25,39 @@ void Scene1::load()
     addObject("Striped sofa", PROJECT_ROOT "/assets/scene1/sofa/game/Vintage_Striped_Sofa.obj",
               {0.0f,0.0f,-2.65f}, 1.08f);
     addObject("Plaid armchair", PROJECT_ROOT "/assets/scene1/armchair/Vintage_Plaid_Armchair.obj",
-              {-2.45f,0.0f,-0.1f}, 1.0055f, false, ObjectAnimation::Rock, 90.0f);
+              {-2.45f,0.0f,-0.1f}, 1.0055f, false, ObjectMotion::Rock, 90.0f);
     addObject("Vintage bookshelf", PROJECT_ROOT "/assets/scene1/bookshelf/Game_2K/Vintage_Bookshelf.obj",
-              {3.05f,0.0f,-0.25f}, 2.063f, false, ObjectAnimation::Rock, -90.0f);
+              {3.05f,0.0f,-0.25f}, 2.063f, false, ObjectMotion::Rock, -90.0f);
     addObject("Braided carpet", PROJECT_ROOT "/assets/scene1/carpet/Vintage_Braided_Carpet.obj",
-              {0.0f,0.009f,-0.15f}, 0.022f, false, ObjectAnimation::Rock, 0.0f, false);
+              {0.0f,0.009f,-0.15f}, 0.022f, false, ObjectMotion::Rock, 0.0f, false);
+    objects.back().solid = false;
     addObject("Coffee table", PROJECT_ROOT "/assets/scene1/coffee_table/Game_2K/Vintage_Coffee_Table.obj",
               {0.0f,0.04f,-0.35f}, 0.545f);
     addObject("Television", PROJECT_ROOT "/assets/scene1/television/Game_2K/Vintage_CRT_Television.obj",
-              {0.0f,0.0f,2.8f}, 1.48f, false, ObjectAnimation::Rock, 180.0f);
+              {0.0f,0.0f,2.8f}, 1.48f, false, ObjectMotion::Rock, 180.0f);
     addObject("Crochet ottoman", PROJECT_ROOT "/assets/scene1/ottoman/Vintage_Crochet_Ottoman.obj",
               {-1.65f,0.0f,0.85f}, 0.453f);
     addObject("Wooden bookshelf", PROJECT_ROOT "/assets/scene1/member4/wooden_bookshelf/Wooden_Bookshelf.obj",
-              {3.05f,0.0f,2.15f}, 1.67f, false, ObjectAnimation::Rock, -90.0f);
+              {3.05f,0.0f,2.15f}, 1.67f, false, ObjectMotion::Rock, -90.0f);
     alphabetObject_ = objects.size();
     addObject("Alphabet wall", PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Byers_Alphabet_Lights.obj",
-              {0.0f,0.0f,-3.64f}, 2.62f, true, ObjectAnimation::Rock, 0.0f, false);
-
-    objects.back().cameraOffset = glm::vec3(0.0f, 1.2f, 4.5f);
-    objects.back().interactionRange = 3.0f;
-    objects.back().maxViewAngleDeg = 45.0f;
-    // Preserve the room-wide model's original size and ceiling height.
+              {0.0f,0.0f,-3.64f}, 3.0f, true, ObjectMotion::None, 0.0f, false);
+    WorldObject& wall = objects.back();
+    glm::vec3 wallSize = wall.model->maxBounds - wall.model->minBounds;
+    // Fill the whole back wall, rather than mounting a small panel on it.
+    wall.transform.scale.x = bounds.width() / wallSize.x;
+    wall.transform.position.z = bounds.minZ + 0.1f +
+                                wallSize.z * wall.transform.scale.z * 0.5f + 0.005f;
+    wall.startTransform = wall.transform;
+    wall.cameraOffset = glm::vec3(0.0f, 1.2f, 4.5f);
+    wall.interactionRange = 3.0f;
+    wall.maxViewAngleDeg = 45.0f;
+    // Main's replacement already spans the room; keep its original scale and height.
     addObject("Ceiling string lights", PROJECT_ROOT "/assets/scene1/member4/room_wide_ceiling_lights/Ceiling_String_Lights.obj",
-              {0.0f,2.506867f,-0.02f}, 0.460133f, false, ObjectAnimation::Rock, 0.0f, false);
+              {0.0f,2.506867f,-0.02f}, 0.460133f, false, ObjectMotion::Rock, 0.0f, false);
+    objects.back().solid = false;
     addObject("Eleven", PROJECT_ROOT "/assets/characters/eleven/dead_by_daylight_-_eleven.glb",
-              {1.8f,0.0f,1.55f}, 1.6f, false, ObjectAnimation::Rock, 0.0f, true, 90.0f);
+              {1.8f,0.0f,1.55f}, 1.6f, false, ObjectMotion::Rock, 0.0f, true, 90.0f);
     // Moonlight fills the room; retain Member 1's useful overhead warm placement.
     Light moon;
     moon.type = LightType::Directional;
@@ -84,6 +92,7 @@ void Scene1::load()
     alphabet_ = std::make_unique<AlphabetLightController>(
         PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Bulb_Map.json", 2.5f);
     saveNormalLighting();
+    setupInteractions();
 }
 
 void Scene1::update(const FrameTime& time)

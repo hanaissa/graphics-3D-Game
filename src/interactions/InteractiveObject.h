@@ -38,6 +38,8 @@ public:
     glm::vec3 getCameraWorldTarget() const;
 
     void setHorrorIdle(const HorrorIdleSpec& spec);
+    void setModelOffset(glm::vec3 offset);
+    void setTransform(const Transform& transform);
 
     const std::string& getName() const;
     const InteractionConfig& getConfig() const;
@@ -57,12 +59,13 @@ public:
 
     glm::mat4 getMeshMatrix(const std::string& meshName) const;
     glm::vec3 getMeshTint(const std::string& meshName) const;
-    void draw(ShaderProgram& shader) const;
+    void draw(const ShaderProgram& shader, const Model3D::EmissionProvider& emission = {}) const;
 
 private:
     std::string name;
     Model3D* model;
     Transform base; //reseting position 
+    glm::vec3 modelOffset{0.0f};
     InteractionConfig config;
     std::vector<ObjectAnimation> animations;
     HorrorIdleSpec horror;
