@@ -22,6 +22,7 @@ public:
     Model3D& operator=(const Model3D&) = delete;
     using EmissionProvider = std::function<MaterialEmission(std::string_view)>;
     void Draw(const ShaderProgram& shader, const EmissionProvider& emission = {}) const;
+    bool splitPart(const std::string& name, glm::vec3 low, glm::vec3 high);
 
 private:
     std::string directory;

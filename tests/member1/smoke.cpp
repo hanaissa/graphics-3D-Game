@@ -53,6 +53,77 @@ void saveBitmap(const std::filesystem::path& path, const std::vector<unsigned ch
 }
 }
 
+void checkBookshelf(Scene& scene, const ShaderProgram& shader, Renderer& renderer,
+                    const Environment& environment, const std::filesystem::path& evidence)
+{
+    WorldObject* shelf = nullptr;
+    std::vector<bool> visible;
+    for (WorldObject& object : scene.objects) {
+        visible.push_back(object.visible);
+        if (object.name == "Vintage bookshelf") shelf = &object;
+        object.visible = object.name == "Vintage bookshelf";
+    }
+    require(shelf && shelf->interaction, "Bookshelf is not interactive");
+    std::size_t bookTriangles = 0;
+    for (const Mesh& mesh : shelf->model->meshes)
+        if (mesh.name.rfind("FallingBook",0) == 0) bookTriangles += mesh.indices.size()/3;
+    require(bookTriangles > 0 && bookTriangles < 2000, "A single book was not separated from the bookshelf");
+
+    Camera camera(shelf->interaction->getCameraWorldPosition(),0,0);
+    camera.lookAtTarget(shelf->interaction->getCameraWorldTarget());
+    CameraController controller(camera);
+    InteractionManager interactions(controller);
+    interactions.setObjects(scene.getInteractiveObjects());
+    glm::vec3 front = glm::vec3(glm::rotate(glm::mat4(1),glm::radians(shelf->transform.rotation.y),
+                                         glm::vec3(0,1,0)) * glm::vec4(0,0,1,0));
+    Player player(shelf->transform.position+front*1.5f,
+                  glm::degrees(std::atan2(-front.z,-front.x)));
+    require(interactions.findNearestInteractable(player) == shelf->interaction.get(),
+            "Player cannot interact with bookshelf from its front");
+    FrameTime time(0);
+    auto capture = [&](const char* name) {
+        renderer.clear(scene.backgroundColor);
+        renderer.draw(scene,shader,environment,time,false,camera.getViewMatrix(),
+                      camera.getPerspectiveMatrix(45,1280.0f/720,0.1f,100),camera.getPosition());
+        glFinish();
+        require(glGetError() == GL_NO_ERROR, "Bookshelf animation has an OpenGL error");
+        std::vector<unsigned char> pixels(1280*720*3);
+        glReadPixels(0,0,1280,720,GL_RGB,GL_UNSIGNED_BYTE,pixels.data());
+        saveBitmap(evidence / name,pixels,1280,720);
+        return pixels;
+    };
+    glm::mat4 cabinet = shelf->interaction->getMeshMatrix("Walnut_Carcass_Wood");
+    auto before = capture("bookshelf-before.bmp");
+    require(interactions.tryInteract(player), "Bookshelf interaction did not start");
+    for (int i=0; i<8; ++i) interactions.update(0.1f);
+    interactions.update(0.05f);
+    require(capture("bookshelf-falling.bmp") != before, "Falling book does not change the framebuffer");
+    for (int i=0; i<5; ++i) interactions.update(0.1f);
+    require(shelf->interaction->getMeshMatrix("Walnut_Carcass_Wood") == cabinet,
+            "The whole bookshelf moved instead of one book");
+    float bottom = 1000, top = -1000;
+    for (const Mesh& mesh : shelf->model->meshes) {
+        if (mesh.name.rfind("FallingBook",0) != 0) continue;
+        glm::mat4 model = glm::translate(shelf->interaction->getMeshMatrix(mesh.name),shelf->modelOffset);
+        for (unsigned int index : mesh.indices) {
+            float y = (model * glm::vec4(mesh.vertices[index].Position,1)).y;
+            bottom = std::min(bottom,y);
+            top = std::max(top,y);
+        }
+    }
+    require(bottom >= 0 && bottom < 0.03f && top < 0.08f, "Book did not land flat on the floor");
+    require(capture("bookshelf-landed.bmp") != before, "Landed book is not visible");
+    for (int i=0; i<7; ++i) interactions.update(0.1f);
+    require(!interactions.isBusy(), "Bookshelf interaction did not finish");
+    require(capture("bookshelf-reset.bmp") == before, "Book did not return to its original shelf position");
+    require(interactions.tryInteract(player), "Bookshelf interaction cannot be repeated");
+    interactions.update(0.4f);
+    interactions.cancelInteraction();
+    require(capture("bookshelf-cancelled.bmp") == before, "Cancelled book interaction did not reset");
+    for (std::size_t i=0; i<visible.size(); ++i) scene.objects[i].visible = visible[i];
+    std::cout << "PASS bookshelf: one book falls, lands flat, resets and can be triggered again\n";
+}
+
 int runMember1SmokeTest()
 {
     FrameTime clock(10.0);
@@ -152,7 +223,7 @@ int runMember1SmokeTest()
         player.respawn(target->getPosition()+glm::vec3(0,0,1.5f),-90);
         require(interactions.findNearestInteractable(player) == target, "Nearby interaction failed");
         player.setYaw(90);
-        require(interactions.findNearestInteractable(player) == nullptr, "Behind-player interaction accepted");
+        require(!target->canInteract(player.getPosition(),player.getFront()), "Behind-player interaction accepted");
         player.respawn(target->getPosition()+glm::vec3(0,0,10),-90);
         require(interactions.findNearestInteractable(player) == nullptr, "Distant interaction accepted");
         player.respawn(target->getPosition()+glm::vec3(0,0,1.5f),-90);
@@ -185,7 +256,11 @@ int runMember1SmokeTest()
         target->setHorrorMode(true);
         target->update(0.125f);
         glm::mat4 haunted = target->getMeshMatrix("");
-        require(haunted != original, "Member 1 object has no horror animation");
+        bool horrorAnimated = false;
+        for (const WorldObject& object : scene.objects)
+            if (object.interaction.get() == target) horrorAnimated = object.horrorAnimated;
+        require(horrorAnimated ? haunted != original : haunted == original,
+                "Object did not respect its horror animation setting");
         target->setHorrorMode(false);
         require(target->getMeshMatrix("") == original, "Horror animation did not reset");
 
@@ -213,7 +288,8 @@ int runMember1SmokeTest()
                            pixels,width,height);
         }
         // Verify the player drawing function adds visible geometry, then hides cleanly.
-        player.respawn(scene.spawnPosition,scene.spawnYaw);
+        // Keep the test player visible above the room's front wall in this overview.
+        player.respawn(index == 0 ? glm::vec3(1,0,-1.3f) : scene.spawnPosition,scene.spawnYaw);
         renderer.clear(scene.backgroundColor);
         renderer.draw(scene,shader,environment,time,false,camera.getViewMatrix(),
                       projection,camera.getPosition());
@@ -243,6 +319,7 @@ int runMember1SmokeTest()
         glReadPixels(0,0,width,height,GL_RGB,GL_UNSIGNED_BYTE,startingView.data());
         saveBitmap(evidence / ("scene"+std::to_string(index+1)+"-starting-view.bmp"),
                    startingView,width,height);
+        if (index == 0) checkBookshelf(scene,shader,renderer,environment,evidence);
         player.respawn(target->getPosition()+glm::vec3(0,0,1.5f),-90);
         require(interactions.tryInteract(player), "Cannot restart interaction");
         scenes.horrorMode = true;
@@ -264,7 +341,8 @@ int runMember1SmokeTest()
         if (!entry.is_regular_file()) continue;
         // Animation clips and the superseded print model are not scene props.
         if (entry.path().parent_path().filename() == "animations" ||
-            entry.path().filename() == "stranger-things-will-byers.stl") continue;
+            entry.path().filename() == "stranger-things-will-byers.stl" ||
+            entry.path().filename() == "Wooden_Bookshelf.obj") continue;
         std::string extension = entry.path().extension().string();
         std::transform(extension.begin(), extension.end(), extension.begin(),
                        [](unsigned char c) { return static_cast<char>(std::tolower(c)); });

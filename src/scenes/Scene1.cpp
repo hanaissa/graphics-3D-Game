@@ -1,4 +1,5 @@
 #include "Scene1.h"
+#include <stdexcept>
 
 namespace stranger_things {
 void Scene1::load()
@@ -26,8 +27,11 @@ void Scene1::load()
               {0.0f,0.0f,-2.65f}, 1.08f);
     addObject("Plaid armchair", PROJECT_ROOT "/assets/scene1/armchair/Vintage_Plaid_Armchair.obj",
               {-2.45f,0.0f,-0.1f}, 1.0055f, false, ObjectMotion::Rock, 90.0f);
+    std::size_t bookshelfIndex = objects.size();
     addObject("Vintage bookshelf", PROJECT_ROOT "/assets/scene1/bookshelf/Game_2K/Vintage_Bookshelf.obj",
-              {3.05f,0.0f,-0.25f}, 2.063f, false, ObjectMotion::Rock, -90.0f);
+              {3.05f,0.0f,-0.25f}, 2.063f, true, ObjectMotion::None, -90.0f);
+    objects.back().cameraOffset = {0.0f,0.68f,2.3f};
+    objects.back().interactionRange = 2.5f;
     addObject("Braided carpet", PROJECT_ROOT "/assets/scene1/carpet/Vintage_Braided_Carpet.obj",
               {0.0f,0.009f,-0.15f}, 0.022f, false, ObjectMotion::Rock, 0.0f, false);
     objects.back().solid = false;
@@ -37,6 +41,7 @@ void Scene1::load()
               {0.0f,0.0f,2.8f}, 1.48f, false, ObjectMotion::Rock, 180.0f);
     addObject("Crochet ottoman", PROJECT_ROOT "/assets/scene1/ottoman/Vintage_Crochet_Ottoman.obj",
               {-1.65f,0.0f,0.85f}, 0.453f);
+    alphabetObject_ = objects.size();
     addObject("Alphabet wall", PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Byers_Alphabet_Lights.obj",
               {0.0f,0.0f,-3.64f}, 3.0f, true, ObjectMotion::None, 0.0f, false);
     WorldObject& wall = objects.back();
@@ -90,6 +95,56 @@ void Scene1::load()
         PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Bulb_Map.json", 2.5f);
     saveNormalLighting();
     setupInteractions();
+    setupBookshelf(bookshelfIndex);
+}
+
+void Scene1::setupBookshelf(std::size_t index)
+{
+    WorldObject& shelf = objects.at(index);
+    // One complete book (cover and pages) on the upper-middle shelf.
+    const glm::vec3 low(-0.6942f,1.3757f,-0.0970f);
+    const glm::vec3 high(-0.6565f,1.5440f,0.0530f);
+    if (!shelf.model->splitPart("FallingBook",low,high))
+        throw std::runtime_error("Could not find the bookshelf's falling book");
+
+    InteractionConfig config = shelf.interaction->getConfig();
+    config.targetOffset = (low+high)*0.5f + shelf.modelOffset;
+    config.targetOffset.y = 0.72f / shelf.transform.scale.y;
+    config.cameraOffset = config.targetOffset + shelf.cameraOffset / shelf.transform.scale;
+    shelf.interaction = std::make_shared<InteractiveObject>(
+        shelf.name,shelf.model.get(),shelf.transform,config);
+    shelf.interaction->setModelOffset(shelf.modelOffset);
+
+    // Slide out, drop to the floor, and tip onto the book's side.
+    AnimationSpec slide;
+    slide.part = "FallingBook";
+    slide.type = AnimationType::Translate;
+    slide.duration = 0.55f;
+    slide.offset = {0,0,0.45f};
+    shelf.interaction->addAnimation(slide);
+    AnimationSpec fall;
+    fall.part = "FallingBook";
+    fall.type = AnimationType::Translate;
+    fall.delay = 0.55f;
+    fall.duration = 0.75f;
+    fall.offset = {0,-low.y+0.01f,0};
+    shelf.interaction->addAnimation(fall);
+    AnimationSpec tip;
+    tip.part = "FallingBook";
+    tip.type = AnimationType::Rotate;
+    tip.delay = 0.2f;
+    tip.duration = 0.55f;
+    tip.axis = {0,0,1};
+    tip.angleDeg = -90.0f;
+    tip.pivot = glm::vec3(high.x,low.y,(low.z+high.z)*0.5f) + shelf.modelOffset;
+    shelf.interaction->addAnimation(tip);
+
+    HorrorIdleSpec shake;
+    shake.part = "FallingBook";
+    shake.axis = {0,0,1};
+    shake.pivot = tip.pivot;
+    shake.angleDeg = 6.0f;
+    shelf.interaction->setHorrorIdle(shake);
 }
 
 void Scene1::update(const FrameTime& time)

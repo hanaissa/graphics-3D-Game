@@ -17,6 +17,7 @@ protected:
     void updateDynamicLights(const FrameTime&, bool, glm::vec3, glm::vec3) override;
     MaterialEmission materialEmission(const WorldObject&, std::string_view) const override;
 private:
+    void setupBookshelf(std::size_t index);
     std::unique_ptr<AlphabetLightController> alphabet_;
     std::size_t alphabetObject_ = 0, alphabetPoint_ = 0, supernaturalPoint_ = 0;
 };

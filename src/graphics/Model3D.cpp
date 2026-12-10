@@ -31,6 +31,42 @@ void Model3D::Draw(const ShaderProgram& shader, const EmissionProvider& emission
         mesh.Draw(shader, emission ? emission(mesh.materialName) : MaterialEmission{});
 }
 
+bool Model3D::splitPart(const std::string& name, glm::vec3 low, glm::vec3 high)
+{
+    std::vector<Mesh> parts;
+    for (Mesh& mesh : meshes) {
+        std::vector<unsigned int> selected, remaining;
+        for (std::size_t i = 0; i < mesh.indices.size(); i += 3) {
+            bool inside = true;
+            for (int corner = 0; corner < 3; ++corner) {
+                glm::vec3 p = mesh.vertices[mesh.indices[i+corner]].Position;
+                inside = inside && p.x >= low.x && p.x <= high.x &&
+                                   p.y >= low.y && p.y <= high.y &&
+                                   p.z >= low.z && p.z <= high.z;
+            }
+            auto& destination = inside ? selected : remaining;
+            destination.insert(destination.end(), mesh.indices.begin()+i, mesh.indices.begin()+i+3);
+        }
+        if (selected.empty()) continue;
+        Mesh part(mesh.vertices, std::move(selected), mesh.textures);
+        part.name = name + "_" + std::to_string(parts.size());
+        part.materialName = mesh.materialName;
+        part.diffuseColor = mesh.diffuseColor;
+        part.shininess = mesh.shininess;
+        parts.push_back(std::move(part));
+
+        // Remove the selected triangles from the original mesh so there is no duplicate book.
+        mesh.indices = std::move(remaining);
+        glBindVertexArray(mesh.VAO);
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, mesh.indices.size()*sizeof(unsigned int),
+                     mesh.indices.data(), GL_STATIC_DRAW);
+        glBindVertexArray(0);
+    }
+    bool found = !parts.empty();
+    for (Mesh& part : parts) meshes.push_back(std::move(part));
+    return found;
+}
+
 void Model3D::loadModel(const std::string& path)
 {
     Assimp::Importer importer;

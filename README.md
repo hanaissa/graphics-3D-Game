@@ -78,6 +78,10 @@ with its GLB export rotation corrected before sizing. The player is hidden in fi
 person and visible in third person, top, front and side views.
 Game variants are preferred over duplicate master versions.
 The telephone rings with a short rocking and lifting animation when interacted with.
+Press E near the vintage bookshelf to make one book slide out, tip over and fall
+to the floor. The shelf stays still, the camera frames the fall, and the book
+returns after the interaction so it can be triggered again. The animation uses
+simple C++ translation and rotation; no FBX animation is used.
 The alphabet artwork spans the full 7.2m by 3m back wall, with its bulbs aligned
 to the wallpaper. The room-wide ceiling-light model keeps its original size and height.
 
