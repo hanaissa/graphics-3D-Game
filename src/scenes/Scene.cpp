@@ -135,7 +135,7 @@ namespace stranger_things
                 object.name, object.model.get(), object.transform, config);
             object.interaction->setModelOffset(object.modelOffset);
 
-            if (object.horrorAnimated) {
+            if (object.animation != ObjectMotion::None) {
                 AnimationSpec turn;
                 turn.duration = 2.0f;
                 turn.type = AnimationType::Rotate;

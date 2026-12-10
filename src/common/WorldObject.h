@@ -6,7 +6,7 @@
 namespace stranger_things {
 class Model3D;
 class InteractiveObject;
-enum class ObjectMotion { Rock, Float };
+enum class ObjectMotion { Rock, Float, None };
 
 struct WorldObject {
     std::string name;

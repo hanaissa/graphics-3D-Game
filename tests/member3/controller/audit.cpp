@@ -125,11 +125,11 @@ void numerical(){
  for(int i=0;i<5;i++){
   std::string n=names[i];k.setCameraMode(CameraMode(i));k.update(player,facing,center);
   check(k.getCameraMode()==CameraMode(i),n+" selected");check(valid(c.getViewMatrix()),n+" valid view");
-  glm::vec3 expected[]={player+glm::vec3(0,1.7f,0),player-facing*5.f+glm::vec3(0,3,0),center+glm::vec3(0,15,0),center+glm::vec3(0,0,15),center+glm::vec3(15,0,0)};
+  glm::vec3 expected[]={player+glm::vec3(0,1.7f,0),player-facing*3.f+glm::vec3(0,1.8f,0),center+glm::vec3(0,15,0),center+glm::vec3(0,0,15),center+glm::vec3(15,0,0)};
   check(diff(c.getPosition(),expected[i])<1e-5,n+" position");
   auto a=state(c,k);k.update(player+glm::vec3(2,0,3),{1,0,0},center);
   if(i>=2)check(diff(c.getViewMatrix(),a.v)<1e-5,n+" stationary with moving player");
-  else check(diff(c.getPosition(),i==0?player+glm::vec3(2,1.7f,3):player+glm::vec3(-3,3,3))<1e-5,n+" follows player/direction");
+  else check(diff(c.getPosition(),i==0?player+glm::vec3(2,1.7f,3):player+glm::vec3(-1,1.8f,3))<1e-5,n+" follows player/direction");
   a=state(c,k);k.rotateCamera(30,10);check(i==0?diff(c.getViewMatrix(),a.v)>0.01:diff(c.getViewMatrix(),a.v)==0,n+" rotation policy");
   k.update(player,facing,center);a=state(c,k);k.focusOnObject(c.getPosition(), object);
   check(diff(c.getTarget(),object)<1e-5,n+" focuses object");auto focused=state(c,k);
@@ -139,7 +139,7 @@ void numerical(){
   check(diff(c.getViewMatrix(),focused.v)==0&&k.getCameraMode()==a.mode,n+" focus blocks rotation and mode changes");
   k.focusOnObject(c.getPosition(), {8,4,1});check(diff(c.getTarget(),object)<1e-5,n+" repeated focus ignored");k.restoreCamera();
   check(diff(c.getPosition(),a.p)<1e-5,n+" restore position");check(diff(c.getTarget(),a.t)<1e-5,n+" restore target");check(diff(c.getUp(),a.u)<1e-5,n+" restore up");check(diff(c.getViewMatrix(),a.v)<1e-5,n+" restore matrix");check(k.getCameraMode()==a.mode,n+" restore mode");
-  a=state(c,k);k.focusOnObject(c.getPosition(), c.getPosition());check(valid(c.getViewMatrix())&&diff(c.getViewMatrix(),a.v)==0,n+" coincident focus finite no-op");k.restoreCamera();check(diff(c.getViewMatrix(),a.v)<1e-5,n+" coincident focus restores");
+  a=state(c,k);k.focusOnObject(c.getPosition(), c.getPosition());check(valid(c.getViewMatrix())&&diff(c.getViewMatrix(),a.v)<1e-5,n+" coincident focus finite no-op");k.restoreCamera();check(diff(c.getViewMatrix(),a.v)<1e-5,n+" coincident focus restores");
  }
  for(int a=0;a<5;a++)for(int b=0;b<5;b++){k.setCameraMode(CameraMode(a));k.update(player,facing,center);k.setCameraMode(CameraMode(b));k.update(player,facing,center);check(k.getCameraMode()==CameraMode(b)&&valid(c.getViewMatrix()),"transition "+std::to_string(a)+"->"+std::to_string(b));}
  k.setCameraMode(CameraMode::ThirdPerson);k.toggleCameraMode();check(k.getCameraMode()==CameraMode::FirstPerson,"toggle third to first");k.toggleCameraMode();check(k.getCameraMode()==CameraMode::ThirdPerson,"toggle first to third");

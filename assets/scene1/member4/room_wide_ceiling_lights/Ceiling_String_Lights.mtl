@@ -1,0 +1,92 @@
+# Blender 4.3.2 MTL File: 'None'
+# www.blender.org
+
+newmtl Ceiling_Bulb_Blue
+Ns 547.600037
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Ceiling_Bulb_Blue.png
+
+newmtl Ceiling_Bulb_Gold
+Ns 547.600037
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Ceiling_Bulb_Gold.png
+
+newmtl Ceiling_Bulb_Red
+Ns 547.600037
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Ceiling_Bulb_Red.png
+
+newmtl Ceiling_Bulb_Rose
+Ns 547.600037
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Ceiling_Bulb_Rose.png
+
+newmtl Ceiling_Bulb_Teal
+Ns 547.600037
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Ceiling_Bulb_Teal.png
+
+newmtl Ceiling_Bulb_WarmWhite
+Ns 547.600037
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Ceiling_Bulb_WarmWhite.png
+
+newmtl Ceiling_Hardware
+Ns 240.100006
+Ka 0.200000 0.200000 0.200000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Ceiling_Hardware.png
+
+newmtl Ceiling_Socket
+Ns 144.399994
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Ceiling_Socket.png
+
+newmtl Ceiling_Wire
+Ns 62.500000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Ceiling_Wire.png

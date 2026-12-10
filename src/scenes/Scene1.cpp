@@ -41,7 +41,7 @@ void Scene1::load()
               {3.05f,0.0f,2.15f}, 1.67f, false, ObjectMotion::Rock, -90.0f);
     alphabetObject_ = objects.size();
     addObject("Alphabet wall", PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Byers_Alphabet_Lights.obj",
-              {0.0f,0.0f,-3.64f}, 3.0f, true, ObjectMotion::Rock, 0.0f, false);
+              {0.0f,0.0f,-3.64f}, 3.0f, true, ObjectMotion::None, 0.0f, false);
     WorldObject& wall = objects.back();
     glm::vec3 wallSize = wall.model->maxBounds - wall.model->minBounds;
     // Fill the whole back wall, rather than mounting a small panel on it.
@@ -52,15 +52,10 @@ void Scene1::load()
     wall.cameraOffset = glm::vec3(0.0f, 1.2f, 4.5f);
     wall.interactionRange = 3.0f;
     wall.maxViewAngleDeg = 45.0f;
-    glm::vec3 lightScale = wall.transform.scale;
-    glm::vec3 lightOrigin = wall.transform.position + wall.modelOffset * lightScale;
-    // Keep the ceiling strands aligned with the resized alphabet wall.
-    addObject("Ceiling string lights", PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Ceiling_String_Lights.obj",
-              {-0.005f,2.1523f,-2.738f}, 0.470555f, false, ObjectMotion::Rock, 0.0f, false);
+    // Main's replacement already spans the room; keep its original scale and height.
+    addObject("Ceiling string lights", PROJECT_ROOT "/assets/scene1/member4/room_wide_ceiling_lights/Ceiling_String_Lights.obj",
+              {0.0f,2.506867f,-0.02f}, 0.460133f, false, ObjectMotion::Rock, 0.0f, false);
     objects.back().solid = false;
-    objects.back().transform.scale = lightScale;
-    objects.back().transform.position = lightOrigin - objects.back().modelOffset * lightScale;
-    objects.back().startTransform = objects.back().transform;
     addObject("Eleven", PROJECT_ROOT "/assets/characters/eleven/dead_by_daylight_-_eleven.glb",
               {1.8f,0.0f,1.55f}, 1.6f, false, ObjectMotion::Rock, 0.0f, true, 90.0f);
     // Moonlight fills the room; retain Member 1's useful overhead warm placement.

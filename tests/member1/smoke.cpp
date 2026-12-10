@@ -105,6 +105,9 @@ int runMember1SmokeTest()
         for (const WorldObject& object : scene.objects) {
             loadedModels.insert(std::filesystem::path(object.model->sourcePath).filename().string());
             require(!object.model->meshes.empty(), "Missing imported meshes");
+            if (object.name == "Vintage BMX bicycle")
+                require(object.interaction && object.interaction->hasMultipleAnimationTypes(),
+                        "Bicycle normal animation was disabled by its horror setting");
             if (object.name == "Eleven" || object.name == "Will Byers") {
                 glm::vec3 size = object.model->maxBounds - object.model->minBounds;
                 require(size.y > size.x && size.y > size.z, "Character imported on its side");

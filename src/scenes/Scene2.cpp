@@ -26,6 +26,12 @@ void Scene2::load()
     objects.back().interactionRange = 2.5f;
     addObject("Old ottoman", PROJECT_ROOT "/assets/scene1/ottoman/Vintage_Crochet_Ottoman.obj",
               {-5.0f,0.0f,1.8f}, 0.453f);
+    // Preserve main's interactive bicycle alongside Member 1's forest props.
+    addObject("Vintage BMX bicycle", PROJECT_ROOT "/assets/scene2/bicycle/Vintage_BMX_Bicycle.obj",
+              {-2.4f,0.0f,0.5f}, 1.05f, true, ObjectMotion::Float, 65.0f, false);
+    objects.back().cameraOffset = glm::vec3(0.0f, 1.0f, 3.5f);
+    objects.back().interactionRange = 2.5f;
+    objects.back().maxViewAngleDeg = 45.0f;
     Light moon;
     moon.type = LightType::Directional;
     moon.direction = {-0.3f,-1.0f,-0.4f};
