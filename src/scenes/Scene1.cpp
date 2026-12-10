@@ -45,10 +45,9 @@ void Scene1::load()
     objects.back().cameraOffset = glm::vec3(0.0f, 1.2f, 4.5f);
     objects.back().interactionRange = 3.0f;
     objects.back().maxViewAngleDeg = 45.0f;
-    // Both light assets share an origin. Undo the ceiling model's bounds centering
-    // with this placement so the strings meet the top of the alphabet wall.
-    addObject("Ceiling string lights", PROJECT_ROOT "/assets/scene1/member4/alphabet_lights/Ceiling_String_Lights.obj",
-              {-0.005f,2.1523f,-2.738f}, 0.470555f, false, ObjectAnimation::Rock, 0.0f, false);
+    // Preserve the room-wide model's original size and ceiling height.
+    addObject("Ceiling string lights", PROJECT_ROOT "/assets/scene1/member4/room_wide_ceiling_lights/Ceiling_String_Lights.obj",
+              {0.0f,2.506867f,-0.02f}, 0.460133f, false, ObjectAnimation::Rock, 0.0f, false);
     addObject("Eleven", PROJECT_ROOT "/assets/characters/eleven/dead_by_daylight_-_eleven.glb",
               {1.8f,0.0f,1.55f}, 1.6f, false, ObjectAnimation::Rock, 0.0f, true, 90.0f);
     // Moonlight fills the room; retain Member 1's useful overhead warm placement.

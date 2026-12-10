@@ -3,6 +3,7 @@
 #include "../controller/audit.cpp"
 #undef main
 #include "../../../src/interface/CameraViewPanel.h"
+#include <stb_image.h>
 void panelNumerical(){
  Camera c({0,2,6},-90,-12);CameraController k(c);CameraViewPanel panel(k);
  for(int m=0;m<5;m++){
@@ -23,13 +24,14 @@ void panelNumerical(){
 std::vector<unsigned char> pixels(int w,int h){std::vector<unsigned char> p(w*h*3);glPixelStorei(GL_PACK_ALIGNMENT,1);glReadBuffer(GL_BACK);glReadPixels(0,0,w,h,GL_RGB,GL_UNSIGNED_BYTE,p.data());return p;}
 int main(int argc,char**argv){
  bool numeric=argc>1&&std::string(argv[1])=="--numerical";
- results.open(numeric?"numerical-results.txt":"visual-results.txt");panelNumerical();
- if(numeric){results<<"TOTAL passed="<<passed<<" failed="<<failed<<"\n";return failed?1:0;}
- std::filesystem::create_directories("screenshots");
+ results.open(numeric?"numerical-results.txt":"visual-results.txt");
  if(!glfwInit())return 2;
  glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR,3);glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR,3);glfwWindowHint(GLFW_OPENGL_PROFILE,GLFW_OPENGL_CORE_PROFILE);
  GLFWwindow*w=glfwCreateWindow(960,600,"CameraViewPanel audit",nullptr,nullptr);if(!w)return 2;glfwMakeContextCurrent(w);
  if(!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))return 2;
+ panelNumerical();
+ if(numeric){results<<"TOTAL passed="<<passed<<" failed="<<failed<<"\n";glfwDestroyWindow(w);glfwTerminate();return failed?1:0;}
+ std::filesystem::create_directories("screenshots");
  results<<"GL "<<glGetString(GL_VERSION)<<" / "<<glGetString(GL_RENDERER)<<"\n";
  {
  Camera c({0,2,6},-90,-12);CameraController k(c);CameraViewPanel panel(k);
@@ -42,19 +44,60 @@ int main(int argc,char**argv){
  check(glGetError()==GL_NO_ERROR,"initialize no OpenGL errors");
  panel.render();glGetIntegerv(GL_CURRENT_PROGRAM,&binding);GLuint panelProgram=0;for(GLuint id=1;id<64;id++)if(glIsProgram(id)&&id!=scene)panelProgram=id;check(panelProgram!=0&&glIsProgram(panelProgram),"initialize produces valid shader program");
  clear();panel.render();auto initial=pixels(width,height);panel.initialize();clear();panel.render();check(pixels(width,height)==initial,"repeated initialize renders identical output");
+ // Capture each selection against the same background for image tint checks.
+ std::array<std::vector<unsigned char>,5> buttonViews;
+ for(int m=0;m<5;m++){
+  k.setCameraMode(CameraMode(m));clear();panel.render();buttonViews[m]=pixels(width,height);
+ }
+ // Expected visible bounds come from the authored PNG alpha, not a solid quad.
+ struct ArtworkBounds{int minx,miny,maxx,maxy,w,h;std::vector<unsigned char> alpha;};
+ std::array<ArtworkBounds,4> artwork;
+ const char* images[]={"player.png","top.png","front.png","side.png"};
+ for(int b=0;b<4;b++){
+  int w,h,channels;auto image=stbi_load((std::string(PROJECT_ROOT)+"/assets/interface/camera/"+images[b]).c_str(),&w,&h,&channels,4);
+  if(!image)throw std::runtime_error("Cannot read button artwork");
+  ArtworkBounds a{w,h,-1,-1,w,h,{}};
+  a.alpha.resize(w*h);for(int i=0;i<w*h;i++)a.alpha[i]=image[i*4+3];
+  for(int y=0;y<h;y++)for(int x=0;x<w;x++)if(image[(y*w+x)*4+3]>16){a.minx=std::min(a.minx,x);a.maxx=std::max(a.maxx,x);a.miny=std::min(a.miny,y);a.maxy=std::max(a.maxy,y);}
+  stbi_image_free(image);artwork[b]=a;
+ }
  for(int m=0;m<5;m++){
   k.setCameraMode(CameraMode(m));k.update(player,facing,{0,1.5f,0});clear();panel.render();auto p=pixels(width,height);
   for(int b=0;b<4;b++){
-   float centers[]={-.7f,-.23f,.23f,.7f};int minx=width,maxx=-1,miny=height,maxy=-1;bool colorOK=true;int count=0;
-   int er=(b==(m<2?0:m-1))?153:38,eg=(b==(m<2?0:m-1))?26:38;
-   for(int y=0;y<height;y++)for(int x=0;x<width;x++){
-    int at=(y*width+x)*3;
-    if(std::abs(p[at]-er)<=1&&std::abs(p[at+1]-eg)<=1&&std::abs(p[at+2]-eg)<=1 && std::abs((2.f*(x+.5f)/width-1)-centers[b])<.23f){minx=std::min(minx,x);maxx=std::max(maxx,x);miny=std::min(miny,y);maxy=std::max(maxy,y);count++;}
+   // At 960x600 the current 3:1 artwork quads are 101.25x33.75 pixels.
+   float cx=293.25f+124.5f*b,cy=30.f,qw=101.25f,qh=33.75f;
+   int minx=width,maxx=-1,miny=height,maxy=-1,count=0,highlightPixels=0;bool colorOK=true;
+   const auto& lit=buttonViews[b==0?0:b+1];
+   const auto& dim=buttonViews[b==0?2:0];
+   bool selected=b==(m<2?0:m-1);
+   for(int y=0;y<height;y++)for(int x=int(cx-qw/2)-2;x<=int(cx+qw/2)+2;x++){
+    int at=(y*width+x)*3,change=0;
+    for(int channel=0;channel<3;channel++){
+     change=std::max(change,std::abs(int(p[at+channel])-int(blank[at+channel])));
+     if(int(lit[at+channel])-int(dim[at+channel])>8){
+      highlightPixels++;
+      int expected=selected?lit[at+channel]:dim[at+channel];
+      colorOK &=std::abs(int(p[at+channel])-expected)<=1;
+      // Unselected artwork is tinted to 72%, retaining the same alpha blend.
+      const auto& image=artwork[b];
+      float tx=((x+.5f-(cx-qw/2))/qw)*image.w-.5f;
+      float ty=(1-(y+.5f-(cy-qh/2))/qh)*image.h-.5f;
+      int x0=int(std::floor(tx)),y0=int(std::floor(ty));
+      float fx=tx-x0,fy=ty-y0;
+      auto alpha=[&](int sx,int sy){return image.alpha[std::clamp(sy,0,image.h-1)*image.w+std::clamp(sx,0,image.w-1)]/255.f;};
+      float opacity=(1-fy)*((1-fx)*alpha(x0,y0)+fx*alpha(x0+1,y0))
+          +fy*((1-fx)*alpha(x0,y0+1)+fx*alpha(x0+1,y0+1));
+      float expectedDim=.72f*lit[at+channel]+.28f*blank[at+channel]*(1-opacity);
+      colorOK &=std::abs(dim[at+channel]-expectedDim)<=2;
+     }
+    }
+    if(change>3){minx=std::min(minx,x);maxx=std::max(maxx,x);miny=std::min(miny,y);maxy=std::max(maxy,y);count++;}
    }
-   int cx=int((centers[b]+1)*width/2),cy=int(.1f*height);int at=(cy*width+cx)*3;
-   colorOK=std::abs(p[at]-er)<=1&&std::abs(p[at+1]-eg)<=1&&std::abs(p[at+2]-eg)<=1;
-   check(colorOK,std::string(names[m])+" button "+std::to_string(b+1)+" highlight color");
-   check(count>0&&std::abs(minx-(centers[b]-.2f+1)*width/2)<1.1f&&std::abs(maxx+1-(centers[b]+.2f+1)*width/2)<1.1f&&std::abs(miny-.055f*height)<1.1f&&std::abs(maxy+1-.145f*height)<1.1f,std::string(names[m])+" button "+std::to_string(b+1)+" bounds");
+   check(colorOK&&highlightPixels>20,std::string(names[m])+" button "+std::to_string(b+1)+" artwork highlight");
+   const auto& a=artwork[b];
+   float left=cx-qw/2+qw*a.minx/a.w,right=cx-qw/2+qw*(a.maxx+1)/a.w;
+   float bottom=cy+qh/2-qh*(a.maxy+1)/a.h,top=cy+qh/2-qh*a.miny/a.h;
+   check(count>0&&std::abs(minx-left)<2&&std::abs(maxx+1-right)<2&&std::abs(miny-bottom)<2&&std::abs(maxy+1-top)<2,std::string(names[m])+" button "+std::to_string(b+1)+" artwork bounds");
   }
   glEnable(GL_DEPTH_TEST);clear();glUseProgram(scene);
   auto pv=k.getProjectionMatrix(float(width)/height,{24,3,24})*c.getViewMatrix();

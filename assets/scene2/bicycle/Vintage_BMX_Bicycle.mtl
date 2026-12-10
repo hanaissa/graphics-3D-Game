@@ -1,0 +1,122 @@
+# Blender 4.3.2 MTL File: 'None'
+# www.blender.org
+
+newmtl Amber_Reflector
+Ns 518.400024
+Ka 0.130000 0.130000 0.130000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Amber_Reflector.png
+
+newmtl Black_Oxide
+Ns 230.400024
+Ka 0.420000 0.420000 0.420000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Black_Oxide.png
+
+newmtl Brake_Housing
+Ns 176.400024
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Brake_Housing.png
+
+newmtl Brushed_Alloy
+Ns 409.599976
+Ka 0.660000 0.660000 0.660000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Brushed_Alloy.png
+
+newmtl Enamel_Oxide_Red
+Ns 409.599976
+Ka 0.150000 0.150000 0.150000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Enamel_Oxide_Red.png
+
+newmtl Gum_Sidewalls
+Ns 72.899986
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Gum_Sidewalls.png
+
+newmtl Ivory_Pinstripes
+Ns 313.600006
+Ka 0.040000 0.040000 0.040000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Ivory_Pinstripes.png
+
+newmtl Ivory_Reflector
+Ns 490.000000
+Ka 0.120000 0.120000 0.120000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Ivory_Reflector.png
+
+newmtl Ruby_Reflector
+Ns 518.400024
+Ka 0.120000 0.120000 0.120000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Ruby_Reflector.png
+
+newmtl Spoke_Steel
+Ns 532.900024
+Ka 0.690000 0.690000 0.690000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd Spoke_Steel.png
+
+newmtl Tire_Rubber
+Ns 19.599997
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Tire_Rubber.png
+
+newmtl Vinyl_Grip
+Ns 67.599998
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd Vinyl_Grip.png
