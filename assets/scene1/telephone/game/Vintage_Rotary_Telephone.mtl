@@ -22,3 +22,15 @@ map_Kd basecolor.png
 norm normal.png
 map_Pr roughness.png
 map_Pm metallic.png
+
+newmtl Handset
+Kd 1 1 1
+Ka .23 .23 .23
+Ks .22 .19 .14
+Ns 36
+d 1
+illum 2
+map_Kd basecolor.png
+norm normal.png
+map_Pr roughness.png
+map_Pm metallic.png

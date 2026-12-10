@@ -1,0 +1,35 @@
+newmtl Post_Wood
+Ka .200 .200 .200
+Kd 1.000 1.000 1.000
+Ks .045 .040 .038
+Ns 8
+d 1
+illum 2
+map_Kd textures/Post_Wood.png
+
+newmtl Upper_Plank
+Ka .200 .200 .200
+Kd 1.000 1.000 1.000
+Ks .045 .040 .038
+Ns 8
+d 1
+illum 2
+map_Kd textures/Upper_Plank.png
+
+newmtl Lower_Plank
+Ka .200 .200 .200
+Kd 1.000 1.000 1.000
+Ks .045 .040 .038
+Ns 8
+d 1
+illum 2
+map_Kd textures/Lower_Plank.png
+
+newmtl Rusty_Iron
+Ka .200 .200 .200
+Kd 1.000 1.000 1.000
+Ks .20 .17 .14
+Ns 18
+d 1
+illum 2
+map_Kd textures/Rusty_Iron.png

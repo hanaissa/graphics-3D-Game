@@ -1,0 +1,81 @@
+newmtl Case_ABS
+Ka 0.08 0.08 0.08
+Kd 1 1 1
+Ks 0.06 0.06 0.06
+Ns 31
+d 1
+illum 2
+map_Kd textures/molded_abs.png
+
+newmtl Bezel_Rubber
+Ka 0.08 0.08 0.08
+Kd 1 1 1
+Ks 0.035 0.035 0.035
+Ns 18
+d 1
+illum 2
+map_Kd textures/black_rubber.png
+
+newmtl Faceplate_Print
+Ka 0.08 0.08 0.08
+Kd 1 1 1
+Ks 0.04 0.04 0.04
+Ns 22
+d 1
+illum 2
+map_Kd textures/faceplate.png
+
+newmtl Battery_Print
+Ka 0.08 0.08 0.08
+Kd 1 1 1
+Ks 0.04 0.04 0.04
+Ns 22
+d 1
+illum 2
+map_Kd textures/battery_label.png
+
+newmtl Brushed_Aluminum
+Ka 0.08 0.08 0.08
+Kd 1 1 1
+Ks 0.34 0.34 0.34
+Ns 95
+d 1
+illum 2
+map_Kd textures/aged_aluminum.png
+
+newmtl Antenna_Chrome
+Ka 0.08 0.08 0.08
+Kd 1 1 1
+Ks 0.77 0.77 0.77
+Ns 175
+d 1
+illum 2
+map_Kd textures/antenna_chrome.png
+
+newmtl Speaker_Cloth
+Ka 0.08 0.08 0.08
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 8
+d 1
+illum 2
+map_Kd textures/speaker_cloth.png
+
+newmtl Dial_Glass
+Ka 0.08 0.08 0.08
+Kd 1 1 1
+Ks 0.27 0.27 0.27
+Ns 144
+d 1
+illum 2
+map_Kd textures/smoked_plastic.png
+
+newmtl TX_Red
+Ka 0.08 0.08 0.08
+Kd 1 1 1
+Ks 0.29 0.29 0.29
+Ns 120
+d 1
+illum 2
+map_Kd textures/red_indicator.png
+

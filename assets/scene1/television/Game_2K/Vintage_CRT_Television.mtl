@@ -225,3 +225,15 @@ map_Pr TV_Roughness.jpg
 map_Pm TV_Metallic.png
 map_Ka TV_AO.jpg
 
+
+newmtl TVScreen
+Ka 0.30 0.30 0.30
+Kd 1.00 1.00 1.00
+Ks 0.30 0.30 0.29
+Ns 105.0
+Ni 1.51
+Pr 0.21
+Pm 0.0
+d 1.0
+illum 2
+map_Kd TVScreen_Black.png
