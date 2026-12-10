@@ -11,27 +11,20 @@ void Scene2::load()
     bounds.maxX = 10.0f;
     bounds.minZ = -8.0f;
     bounds.maxZ = 8.0f;
-    spawnPosition = {0.0f,0.0f,4.0f};
+    spawnPosition = {0.0f,0.0f,5.5f};
     backgroundColor = {0.055f,0.08f,0.12f};
-    // Reuse furniture until dedicated forest props are added to assets/scene2.
-    addObject("Abandoned television", PROJECT_ROOT "/assets/scene1/television/Game_2K/Vintage_CRT_Television.obj",
-              {-2.0f,0.0f,-1.0f}, 1.3f, true, ObjectAnimation::Float);
-    objects.back().cameraOffset = glm::vec3(0.0f, 0.8f, 3.5f);
-    objects.back().interactionRange = 3.0f;
-    objects.back().maxViewAngleDeg = 45.0f;
-    addObject("Old ottoman", PROJECT_ROOT "/assets/scene1/ottoman/Vintage_Crochet_Ottoman.obj",
-              {2.0f,0.0f,-1.5f}, 0.65f);
-    // The supplied STL has no texture and uses Z-up. Render its material color
-    // and convert its coordinates before measuring and placing the model.
-    addObject("Will Byers", PROJECT_ROOT "/assets/characters/will_byers/stranger-things-will-byers.stl",
-              {2.4f,0.0f,0.8f}, 1.6f, false, ObjectAnimation::Rock, 0.0f, true, -90.0f);
+    addObject("Will Byers", PROJECT_ROOT "/assets/characters/will_byers/red_vest/Will_Byers_Red_Vest.obj",
+              {2.4f,0.0f,0.8f}, 1.6f, false, ObjectAnimation::Rock, 0.0f, true);
+    // GLB node transforms supply Y-up orientation; keep the shelter fixed.
+    addObject("Castle Byers", PROJECT_ROOT "/assets/scene2/member4/castle_byers/castle_byers.glb",
+              {0.0f,0.0f,-3.5f}, 3.6f, false, ObjectAnimation::Rock, 0.0f, false);
     Light moon;
     moon.type = LightType::Directional;
     moon.direction = {-0.3f,-1.0f,-0.4f};
     moon.ambient = {0.07f,0.10f,0.17f};
     moon.diffuse = {0.22f,0.34f,0.56f};
     lighting_.setDirectionalLight(moon);
-    // Castle interior is not loaded yet: warm lantern at the existing prop cluster.
+    // Warm lantern near the castle entrance.
     Light lantern;
     lantern.position = {-2.0f,1.45f,-1.0f};
     lantern.ambient = {0.02f,0.009f,0.002f};

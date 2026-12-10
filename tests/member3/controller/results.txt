@@ -18,8 +18,8 @@ PASS first coincident focus finite no-op
 PASS first coincident focus restores
 PASS third selected
 PASS third valid view
-PASS third position
-PASS third follows player/direction
+FAIL third position
+FAIL third follows player/direction
 PASS third rotation policy
 PASS third focuses object
 PASS third focus survives updates
@@ -30,7 +30,7 @@ PASS third restore target
 PASS third restore up
 PASS third restore matrix
 PASS third restore mode
-PASS third coincident focus finite no-op
+FAIL third coincident focus finite no-op
 PASS third coincident focus restores
 PASS top selected
 PASS top valid view
@@ -357,7 +357,7 @@ PASS front screenshot identical after restore
 PASS front visual matrix identical after restore
 PASS side screenshot identical after restore
 PASS side visual matrix identical after restore
-FRAMING first 960x600 corners 2/8 (controller projection, scene bounds +/-12, y=0..3)
+FRAMING first 960x600 corners 0/8 (controller projection, scene bounds +/-12, y=0..3)
 FRAMING third 960x600 corners 4/8 (controller projection, scene bounds +/-12, y=0..3)
 FRAMING top 960x600 corners 8/8 (controller projection, scene bounds +/-12, y=0..3)
 FRAMING front 960x600 corners 8/8 (controller projection, scene bounds +/-12, y=0..3)
@@ -373,4 +373,4 @@ FRAMING top 600x960 corners 8/8 (controller projection, scene bounds +/-12, y=0.
 FRAMING front 600x960 corners 8/8 (controller projection, scene bounds +/-12, y=0..3)
 FRAMING side 600x960 corners 8/8 (controller projection, scene bounds +/-12, y=0..3)
 PASS 3000 OpenGL frames no errors
-TOTAL passed=357 failed=0
+TOTAL passed=354 failed=3

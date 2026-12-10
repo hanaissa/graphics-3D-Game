@@ -8,7 +8,7 @@ class ShaderProgram;
 class Environment {
 public:
     Environment();
-    void draw(const ShaderProgram& shader, const WorldBounds& bounds, bool outdoor) const;
+    void draw(const ShaderProgram& shader,const WorldBounds& bounds, bool outdoor,glm::vec3 eye) const;
 private:
     Mesh cube;
     void drawBox(const ShaderProgram& shader, glm::vec3 position,

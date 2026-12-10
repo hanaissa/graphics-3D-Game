@@ -15,7 +15,7 @@ void panelNumerical(){
    check(k.getCameraMode()==CameraMode(expected),std::string(names[m])+" input "+char(key));
   }
   k.setCameraMode(CameraMode(m));panel.handleInput('x');check(k.getCameraMode()==CameraMode(m),std::string(names[m])+" unknown input ignored");
-  k.update(player,facing,center);k.focusOnObject(object);
+  k.update(player,facing,center);k.focusOnObject(c.getPosition(), object);
   for(int key='1';key<='4';key++){panel.handleInput(key);check(k.getCameraMode()==CameraMode(m),std::string(names[m])+" focused input blocked "+char(key));}
   k.restoreCamera();check(k.getCameraMode()==CameraMode(m),std::string(names[m])+" mode restored");
  }

@@ -26,7 +26,7 @@ void projectionChecks(){
   auto depth=[&](float d){auto q=p*glm::vec4(0,0,-d,1);return q.z/q.w;};
   check(std::abs(depth(.1f)+1)<1e-4f && std::abs(depth(100.f)-1)<1e-4f,n+" near=.1 far=100 endpoints");
   check(depth(.05f)<-1 && depth(101.f)>1,n+" rejects outside clipping planes");
-  k.focusOnObject(object);auto focused=k.getProjectionMatrix(aspect,{24,3,24});
+  k.focusOnObject(c.getPosition(), object);auto focused=k.getProjectionMatrix(aspect,{24,3,24});
   check(diff(focused,glm::perspective(glm::radians(45.f),aspect,.1f,100.f))<1e-6f,n+" focus perspective");
   auto q=focused*c.getViewMatrix()*glm::vec4(object,1);check(std::abs(q.x/q.w)<1e-5f && std::abs(q.y/q.w)<1e-5f && clipInside(q),n+" focused target centered and visible");
   k.setCameraMode(CameraMode((mode+1)%5));k.update({50,0,0},facing,center);
