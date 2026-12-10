@@ -18,6 +18,11 @@ void Scene2::load()
     // GLB node transforms supply Y-up orientation; keep the shelter fixed.
     addObject("Castle Byers", PROJECT_ROOT "/assets/scene2/member4/castle_byers/castle_byers.glb",
               {0.0f,0.0f,-3.5f}, 3.6f, false, ObjectAnimation::Rock, 0.0f, false);
+    addObject("Vintage BMX bicycle", PROJECT_ROOT "/assets/scene2/bicycle/Vintage_BMX_Bicycle.obj",
+              {-2.4f,0.0f,0.5f}, 1.05f, true, ObjectAnimation::Float, 65.0f, false);
+    objects.back().cameraOffset = glm::vec3(0.0f, 1.0f, 3.5f);
+    objects.back().interactionRange = 2.5f;
+    objects.back().maxViewAngleDeg = 45.0f;
     Light moon;
     moon.type = LightType::Directional;
     moon.direction = {-0.3f,-1.0f,-0.4f};

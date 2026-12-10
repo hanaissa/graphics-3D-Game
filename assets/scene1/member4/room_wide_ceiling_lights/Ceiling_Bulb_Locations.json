@@ -1,0 +1,1393 @@
+{
+  "axes": "+Y up",
+  "units": "m",
+  "coordinates": "native OBJ, before any placement or scaling",
+  "bulbs": [
+    {
+      "id": "Ceiling_01_01",
+      "strand": 1,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        -3.04156,
+        2.80336,
+        -3.4131
+      ]
+    },
+    {
+      "id": "Ceiling_01_02",
+      "strand": 1,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        -2.65696,
+        2.7722,
+        -3.37774
+      ]
+    },
+    {
+      "id": "Ceiling_01_03",
+      "strand": 1,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        -2.25099,
+        2.73102,
+        -3.32578
+      ]
+    },
+    {
+      "id": "Ceiling_01_04",
+      "strand": 1,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        -1.85615,
+        2.69223,
+        -3.29789
+      ]
+    },
+    {
+      "id": "Ceiling_01_05",
+      "strand": 1,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        -1.34579,
+        2.64734,
+        -3.25179
+      ]
+    },
+    {
+      "id": "Ceiling_01_06",
+      "strand": 1,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        -0.97071,
+        2.60976,
+        -3.23145
+      ]
+    },
+    {
+      "id": "Ceiling_01_07",
+      "strand": 1,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        -0.68238,
+        2.59206,
+        -3.2068
+      ]
+    },
+    {
+      "id": "Ceiling_01_08",
+      "strand": 1,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        -0.26832,
+        2.57602,
+        -3.22223
+      ]
+    },
+    {
+      "id": "Ceiling_01_09",
+      "strand": 1,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        0.1513,
+        2.57123,
+        -3.2174
+      ]
+    },
+    {
+      "id": "Ceiling_01_10",
+      "strand": 1,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        0.58208,
+        2.58798,
+        -3.21588
+      ]
+    },
+    {
+      "id": "Ceiling_01_11",
+      "strand": 1,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        0.87842,
+        2.61807,
+        -3.20257
+      ]
+    },
+    {
+      "id": "Ceiling_01_12",
+      "strand": 1,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        1.31682,
+        2.63931,
+        -3.2025
+      ]
+    },
+    {
+      "id": "Ceiling_01_13",
+      "strand": 1,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        1.73532,
+        2.67704,
+        -3.19159
+      ]
+    },
+    {
+      "id": "Ceiling_01_14",
+      "strand": 1,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        2.13025,
+        2.7121,
+        -3.16968
+      ]
+    },
+    {
+      "id": "Ceiling_01_15",
+      "strand": 1,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        2.61535,
+        2.76161,
+        -3.14948
+      ]
+    },
+    {
+      "id": "Ceiling_01_16",
+      "strand": 1,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        3.02036,
+        2.80387,
+        -3.15135
+      ]
+    },
+    {
+      "id": "Ceiling_02_01",
+      "strand": 2,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        -2.95911,
+        2.77124,
+        -2.46463
+      ]
+    },
+    {
+      "id": "Ceiling_02_02",
+      "strand": 2,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        -2.55839,
+        2.72403,
+        -2.50862
+      ]
+    },
+    {
+      "id": "Ceiling_02_03",
+      "strand": 2,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        -2.21039,
+        2.70727,
+        -2.52916
+      ]
+    },
+    {
+      "id": "Ceiling_02_04",
+      "strand": 2,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        -1.70887,
+        2.66921,
+        -2.57764
+      ]
+    },
+    {
+      "id": "Ceiling_02_05",
+      "strand": 2,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        -1.26656,
+        2.6253,
+        -2.61829
+      ]
+    },
+    {
+      "id": "Ceiling_02_06",
+      "strand": 2,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        -0.9206,
+        2.60353,
+        -2.65653
+      ]
+    },
+    {
+      "id": "Ceiling_02_07",
+      "strand": 2,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        -0.51701,
+        2.58713,
+        -2.69526
+      ]
+    },
+    {
+      "id": "Ceiling_02_08",
+      "strand": 2,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        -0.12754,
+        2.59021,
+        -2.72064
+      ]
+    },
+    {
+      "id": "Ceiling_02_09",
+      "strand": 2,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        0.4479,
+        2.59526,
+        -2.78025
+      ]
+    },
+    {
+      "id": "Ceiling_02_10",
+      "strand": 2,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        0.75225,
+        2.61309,
+        -2.79483
+      ]
+    },
+    {
+      "id": "Ceiling_02_11",
+      "strand": 2,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        1.1887,
+        2.64543,
+        -2.79772
+      ]
+    },
+    {
+      "id": "Ceiling_02_12",
+      "strand": 2,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        1.66942,
+        2.67955,
+        -2.79579
+      ]
+    },
+    {
+      "id": "Ceiling_02_13",
+      "strand": 2,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        2.07674,
+        2.71264,
+        -2.801
+      ]
+    },
+    {
+      "id": "Ceiling_02_14",
+      "strand": 2,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        2.41757,
+        2.75509,
+        -2.78217
+      ]
+    },
+    {
+      "id": "Ceiling_02_15",
+      "strand": 2,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        3.00617,
+        2.79077,
+        -2.74353
+      ]
+    },
+    {
+      "id": "Ceiling_03_01",
+      "strand": 3,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        -3.02065,
+        2.81905,
+        -1.76224
+      ]
+    },
+    {
+      "id": "Ceiling_03_02",
+      "strand": 3,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        -2.64602,
+        2.77303,
+        -1.67342
+      ]
+    },
+    {
+      "id": "Ceiling_03_03",
+      "strand": 3,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        -2.16298,
+        2.71169,
+        -1.59102
+      ]
+    },
+    {
+      "id": "Ceiling_03_04",
+      "strand": 3,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        -1.82479,
+        2.67397,
+        -1.53873
+      ]
+    },
+    {
+      "id": "Ceiling_03_05",
+      "strand": 3,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        -1.45111,
+        2.63935,
+        -1.47673
+      ]
+    },
+    {
+      "id": "Ceiling_03_06",
+      "strand": 3,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        -1.11356,
+        2.60072,
+        -1.42389
+      ]
+    },
+    {
+      "id": "Ceiling_03_07",
+      "strand": 3,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        -0.59202,
+        2.56256,
+        -1.38082
+      ]
+    },
+    {
+      "id": "Ceiling_03_08",
+      "strand": 3,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        -0.21106,
+        2.54286,
+        -1.36182
+      ]
+    },
+    {
+      "id": "Ceiling_03_09",
+      "strand": 3,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        0.14719,
+        2.53236,
+        -1.34935
+      ]
+    },
+    {
+      "id": "Ceiling_03_10",
+      "strand": 3,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        0.53194,
+        2.55684,
+        -1.33291
+      ]
+    },
+    {
+      "id": "Ceiling_03_11",
+      "strand": 3,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        0.91004,
+        2.56981,
+        -1.31923
+      ]
+    },
+    {
+      "id": "Ceiling_03_12",
+      "strand": 3,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        1.27444,
+        2.60634,
+        -1.31324
+      ]
+    },
+    {
+      "id": "Ceiling_03_13",
+      "strand": 3,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        1.80065,
+        2.64689,
+        -1.29946
+      ]
+    },
+    {
+      "id": "Ceiling_03_14",
+      "strand": 3,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        2.11205,
+        2.69158,
+        -1.28845
+      ]
+    },
+    {
+      "id": "Ceiling_03_15",
+      "strand": 3,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        2.59258,
+        2.73897,
+        -1.29067
+      ]
+    },
+    {
+      "id": "Ceiling_03_16",
+      "strand": 3,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        3.02201,
+        2.78714,
+        -1.27604
+      ]
+    },
+    {
+      "id": "Ceiling_04_01",
+      "strand": 4,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        -3.01248,
+        2.80129,
+        -0.64007
+      ]
+    },
+    {
+      "id": "Ceiling_04_02",
+      "strand": 4,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        -2.63446,
+        2.76054,
+        -0.64505
+      ]
+    },
+    {
+      "id": "Ceiling_04_03",
+      "strand": 4,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        -2.15031,
+        2.72662,
+        -0.65986
+      ]
+    },
+    {
+      "id": "Ceiling_04_04",
+      "strand": 4,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        -1.58294,
+        2.69318,
+        -0.65404
+      ]
+    },
+    {
+      "id": "Ceiling_04_05",
+      "strand": 4,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        -1.18075,
+        2.66488,
+        -0.66121
+      ]
+    },
+    {
+      "id": "Ceiling_04_06",
+      "strand": 4,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        -0.70473,
+        2.62981,
+        -0.66261
+      ]
+    },
+    {
+      "id": "Ceiling_04_07",
+      "strand": 4,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        -0.21732,
+        2.62997,
+        -0.68087
+      ]
+    },
+    {
+      "id": "Ceiling_04_08",
+      "strand": 4,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        0.14929,
+        2.61862,
+        -0.68251
+      ]
+    },
+    {
+      "id": "Ceiling_04_09",
+      "strand": 4,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        0.58572,
+        2.63237,
+        -0.70376
+      ]
+    },
+    {
+      "id": "Ceiling_04_10",
+      "strand": 4,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        1.02592,
+        2.65878,
+        -0.66723
+      ]
+    },
+    {
+      "id": "Ceiling_04_11",
+      "strand": 4,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        1.45841,
+        2.70882,
+        -0.65891
+      ]
+    },
+    {
+      "id": "Ceiling_04_12",
+      "strand": 4,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        2.06437,
+        2.74108,
+        -0.58507
+      ]
+    },
+    {
+      "id": "Ceiling_04_13",
+      "strand": 4,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        2.51926,
+        2.79967,
+        -0.53066
+      ]
+    },
+    {
+      "id": "Ceiling_04_14",
+      "strand": 4,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        2.88659,
+        2.82755,
+        -0.483
+      ]
+    },
+    {
+      "id": "Ceiling_05_01",
+      "strand": 5,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        -3.07182,
+        2.80075,
+        0.40045
+      ]
+    },
+    {
+      "id": "Ceiling_05_02",
+      "strand": 5,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        -2.70375,
+        2.74626,
+        0.45406
+      ]
+    },
+    {
+      "id": "Ceiling_05_03",
+      "strand": 5,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        -2.23921,
+        2.69787,
+        0.52376
+      ]
+    },
+    {
+      "id": "Ceiling_05_04",
+      "strand": 5,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        -1.86927,
+        2.66382,
+        0.57882
+      ]
+    },
+    {
+      "id": "Ceiling_05_05",
+      "strand": 5,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        -1.56872,
+        2.62747,
+        0.60769
+      ]
+    },
+    {
+      "id": "Ceiling_05_06",
+      "strand": 5,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        -1.22689,
+        2.59681,
+        0.64102
+      ]
+    },
+    {
+      "id": "Ceiling_05_07",
+      "strand": 5,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        -0.74801,
+        2.55708,
+        0.67386
+      ]
+    },
+    {
+      "id": "Ceiling_05_08",
+      "strand": 5,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        -0.49792,
+        2.55883,
+        0.68147
+      ]
+    },
+    {
+      "id": "Ceiling_05_09",
+      "strand": 5,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        0.01935,
+        2.54081,
+        0.69577
+      ]
+    },
+    {
+      "id": "Ceiling_05_10",
+      "strand": 5,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        0.28938,
+        2.54292,
+        0.69417
+      ]
+    },
+    {
+      "id": "Ceiling_05_11",
+      "strand": 5,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        0.70476,
+        2.56892,
+        0.69479
+      ]
+    },
+    {
+      "id": "Ceiling_05_12",
+      "strand": 5,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        1.01346,
+        2.59299,
+        0.70015
+      ]
+    },
+    {
+      "id": "Ceiling_05_13",
+      "strand": 5,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        1.54195,
+        2.63222,
+        0.7103
+      ]
+    },
+    {
+      "id": "Ceiling_05_14",
+      "strand": 5,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        1.85293,
+        2.66908,
+        0.72786
+      ]
+    },
+    {
+      "id": "Ceiling_05_15",
+      "strand": 5,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        2.20153,
+        2.70851,
+        0.75683
+      ]
+    },
+    {
+      "id": "Ceiling_05_16",
+      "strand": 5,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        2.66767,
+        2.74906,
+        0.76779
+      ]
+    },
+    {
+      "id": "Ceiling_05_17",
+      "strand": 5,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        2.99965,
+        2.78072,
+        0.76794
+      ]
+    },
+    {
+      "id": "Ceiling_06_01",
+      "strand": 6,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        -3.09971,
+        2.80963,
+        1.53691
+      ]
+    },
+    {
+      "id": "Ceiling_06_02",
+      "strand": 6,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        -2.59842,
+        2.78118,
+        1.49978
+      ]
+    },
+    {
+      "id": "Ceiling_06_03",
+      "strand": 6,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        -2.16647,
+        2.73118,
+        1.45026
+      ]
+    },
+    {
+      "id": "Ceiling_06_04",
+      "strand": 6,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        -1.81813,
+        2.71811,
+        1.44138
+      ]
+    },
+    {
+      "id": "Ceiling_06_05",
+      "strand": 6,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        -1.48132,
+        2.69056,
+        1.40265
+      ]
+    },
+    {
+      "id": "Ceiling_06_06",
+      "strand": 6,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        -1.08488,
+        2.64331,
+        1.37808
+      ]
+    },
+    {
+      "id": "Ceiling_06_07",
+      "strand": 6,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        -0.68855,
+        2.61666,
+        1.34295
+      ]
+    },
+    {
+      "id": "Ceiling_06_08",
+      "strand": 6,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        -0.23288,
+        2.60534,
+        1.30861
+      ]
+    },
+    {
+      "id": "Ceiling_06_09",
+      "strand": 6,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        0.17813,
+        2.60524,
+        1.25832
+      ]
+    },
+    {
+      "id": "Ceiling_06_10",
+      "strand": 6,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        0.62994,
+        2.6379,
+        1.23533
+      ]
+    },
+    {
+      "id": "Ceiling_06_11",
+      "strand": 6,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        0.94023,
+        2.65017,
+        1.23173
+      ]
+    },
+    {
+      "id": "Ceiling_06_12",
+      "strand": 6,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        1.42688,
+        2.68688,
+        1.22922
+      ]
+    },
+    {
+      "id": "Ceiling_06_13",
+      "strand": 6,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        1.70671,
+        2.70865,
+        1.21343
+      ]
+    },
+    {
+      "id": "Ceiling_06_14",
+      "strand": 6,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        2.09631,
+        2.75815,
+        1.23953
+      ]
+    },
+    {
+      "id": "Ceiling_06_15",
+      "strand": 6,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        2.60052,
+        2.80562,
+        1.26643
+      ]
+    },
+    {
+      "id": "Ceiling_06_16",
+      "strand": 6,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        3.01386,
+        2.83546,
+        1.27487
+      ]
+    },
+    {
+      "id": "Ceiling_07_01",
+      "strand": 7,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        -2.93679,
+        2.77369,
+        2.26747
+      ]
+    },
+    {
+      "id": "Ceiling_07_02",
+      "strand": 7,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        -2.52659,
+        2.74859,
+        2.3281
+      ]
+    },
+    {
+      "id": "Ceiling_07_03",
+      "strand": 7,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        -2.21731,
+        2.71233,
+        2.37135
+      ]
+    },
+    {
+      "id": "Ceiling_07_04",
+      "strand": 7,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        -1.78181,
+        2.67323,
+        2.42477
+      ]
+    },
+    {
+      "id": "Ceiling_07_05",
+      "strand": 7,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        -1.23631,
+        2.62161,
+        2.4715
+      ]
+    },
+    {
+      "id": "Ceiling_07_06",
+      "strand": 7,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        -0.84634,
+        2.57514,
+        2.49726
+      ]
+    },
+    {
+      "id": "Ceiling_07_07",
+      "strand": 7,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        -0.47949,
+        2.56673,
+        2.52967
+      ]
+    },
+    {
+      "id": "Ceiling_07_08",
+      "strand": 7,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        0.00211,
+        2.5419,
+        2.53502
+      ]
+    },
+    {
+      "id": "Ceiling_07_09",
+      "strand": 7,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        0.45031,
+        2.57166,
+        2.54254
+      ]
+    },
+    {
+      "id": "Ceiling_07_10",
+      "strand": 7,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        0.86711,
+        2.58504,
+        2.55608
+      ]
+    },
+    {
+      "id": "Ceiling_07_11",
+      "strand": 7,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        1.20726,
+        2.61687,
+        2.55663
+      ]
+    },
+    {
+      "id": "Ceiling_07_12",
+      "strand": 7,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        1.70037,
+        2.65586,
+        2.57115
+      ]
+    },
+    {
+      "id": "Ceiling_07_13",
+      "strand": 7,
+      "color": "Rose",
+      "material": "Ceiling_Bulb_Rose",
+      "center_xyz": [
+        2.01778,
+        2.69725,
+        2.6024
+      ]
+    },
+    {
+      "id": "Ceiling_07_14",
+      "strand": 7,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        2.57768,
+        2.7613,
+        2.62699
+      ]
+    },
+    {
+      "id": "Ceiling_07_15",
+      "strand": 7,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        2.96841,
+        2.79302,
+        2.64959
+      ]
+    },
+    {
+      "id": "Ceiling_08_01",
+      "strand": 8,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        -2.99002,
+        2.8411,
+        3.25332
+      ]
+    },
+    {
+      "id": "Ceiling_08_02",
+      "strand": 8,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        -2.59219,
+        2.79293,
+        3.25887
+      ]
+    },
+    {
+      "id": "Ceiling_08_03",
+      "strand": 8,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        -2.29095,
+        2.7712,
+        3.24514
+      ]
+    },
+    {
+      "id": "Ceiling_08_04",
+      "strand": 8,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        -1.98201,
+        2.75404,
+        3.24482
+      ]
+    },
+    {
+      "id": "Ceiling_08_05",
+      "strand": 8,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        -1.5685,
+        2.71588,
+        3.24724
+      ]
+    },
+    {
+      "id": "Ceiling_08_06",
+      "strand": 8,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        -1.13097,
+        2.6808,
+        3.23984
+      ]
+    },
+    {
+      "id": "Ceiling_08_07",
+      "strand": 8,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        -0.74531,
+        2.65485,
+        3.23064
+      ]
+    },
+    {
+      "id": "Ceiling_08_08",
+      "strand": 8,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        -0.36638,
+        2.64059,
+        3.20786
+      ]
+    },
+    {
+      "id": "Ceiling_08_09",
+      "strand": 8,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        -0.02976,
+        2.63212,
+        3.2118
+      ]
+    },
+    {
+      "id": "Ceiling_08_10",
+      "strand": 8,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        0.36413,
+        2.62592,
+        3.20926
+      ]
+    },
+    {
+      "id": "Ceiling_08_11",
+      "strand": 8,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        0.66499,
+        2.65464,
+        3.20734
+      ]
+    },
+    {
+      "id": "Ceiling_08_12",
+      "strand": 8,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        1.11934,
+        2.67631,
+        3.20797
+      ]
+    },
+    {
+      "id": "Ceiling_08_13",
+      "strand": 8,
+      "color": "WarmWhite",
+      "material": "Ceiling_Bulb_WarmWhite",
+      "center_xyz": [
+        1.4443,
+        2.69654,
+        3.23152
+      ]
+    },
+    {
+      "id": "Ceiling_08_14",
+      "strand": 8,
+      "color": "Gold",
+      "material": "Ceiling_Bulb_Gold",
+      "center_xyz": [
+        1.89414,
+        2.72608,
+        3.25558
+      ]
+    },
+    {
+      "id": "Ceiling_08_15",
+      "strand": 8,
+      "color": "Red",
+      "material": "Ceiling_Bulb_Red",
+      "center_xyz": [
+        2.25048,
+        2.75499,
+        3.28574
+      ]
+    },
+    {
+      "id": "Ceiling_08_16",
+      "strand": 8,
+      "color": "Teal",
+      "material": "Ceiling_Bulb_Teal",
+      "center_xyz": [
+        2.62556,
+        2.77607,
+        3.32714
+      ]
+    },
+    {
+      "id": "Ceiling_08_17",
+      "strand": 8,
+      "color": "Blue",
+      "material": "Ceiling_Bulb_Blue",
+      "center_xyz": [
+        2.9458,
+        2.80445,
+        3.37933
+      ]
+    }
+  ]
+}
