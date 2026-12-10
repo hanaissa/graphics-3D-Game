@@ -1,0 +1,63 @@
+newmtl Fieldstone_1
+Ka 0.30 0.30 0.30
+Kd 1.0 1.0 1.0
+Ks .075 .075 .075
+Ns 8
+d 1.0
+illum 2
+map_Kd textures/fieldstone_1.png
+
+newmtl Fieldstone_2
+Ka 0.30 0.30 0.30
+Kd 1.0 1.0 1.0
+Ks .075 .075 .075
+Ns 8
+d 1.0
+illum 2
+map_Kd textures/fieldstone_2.png
+
+newmtl Fieldstone_3
+Ka 0.30 0.30 0.30
+Kd 1.0 1.0 1.0
+Ks .075 .075 .075
+Ns 8
+d 1.0
+illum 2
+map_Kd textures/fieldstone_3.png
+
+newmtl Burnt_Bark
+Ka 0.30 0.30 0.30
+Kd 1.0 1.0 1.0
+Ks .075 .075 .075
+Ns 5
+d 1.0
+illum 2
+map_Kd textures/charred_bark.png
+
+newmtl Burnt_Endgrain
+Ka 0.30 0.30 0.30
+Kd 1.0 1.0 1.0
+Ks .075 .075 .075
+Ns 6
+d 1.0
+illum 2
+map_Kd textures/burned_endgrain.png
+
+newmtl Cold_Ash
+Ka 0.30 0.30 0.30
+Kd 1.0 1.0 1.0
+Ks .075 .075 .075
+Ns 3
+d 1.0
+illum 2
+map_Kd textures/cold_ash.png
+
+newmtl Charcoal
+Ka 0.30 0.30 0.30
+Kd 1.0 1.0 1.0
+Ks .075 .075 .075
+Ns 5
+d 1.0
+illum 2
+map_Kd textures/charcoal.png
+
