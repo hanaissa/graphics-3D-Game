@@ -75,6 +75,8 @@ add_executable(StrangerThings
     src/lighting/AlphabetLightController.cpp
     src/effects/UpsideDownController.cpp
     src/common/stb_image.cpp
+    src/audio/miniaudio.cpp
+    src/audio/AudioManager.cpp
 )
 
 target_compile_features(StrangerThings PRIVATE cxx_std_17)
@@ -91,6 +93,7 @@ target_include_directories(StrangerThings PRIVATE
 target_include_directories(StrangerThings SYSTEM PRIVATE
     "${GLM_INCLUDE_DIR}"
     "${CMAKE_CURRENT_SOURCE_DIR}/external/stb"
+    "${CMAKE_CURRENT_SOURCE_DIR}/external/miniaudio"
 )
 
 target_link_libraries(StrangerThings PRIVATE
@@ -98,6 +101,14 @@ target_link_libraries(StrangerThings PRIVATE
     OpenGL::GL
     assimp
 )
+
+# miniaudio (sound) needs the system audio libraries.
+if(APPLE)
+    target_link_libraries(StrangerThings PRIVATE
+        "-framework CoreFoundation" "-framework CoreAudio" "-framework AudioToolbox")
+elseif(UNIX)
+    target_link_libraries(StrangerThings PRIVATE dl pthread m)
+endif()
 
 target_compile_definitions(StrangerThings PRIVATE
     GLFW_INCLUDE_NONE

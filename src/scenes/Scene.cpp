@@ -141,7 +141,41 @@ namespace stranger_things
             object.interaction = std::make_shared<InteractiveObject>(
                 object.name, object.model.get(), object.transform, config);
             object.interaction->setModelOffset(object.modelOffset);
+if (object.name == "Campfire") {
+    for (const char* piece : {"Charred_Log", "Burnt_Endgrain"}) {
+        AnimationSpec pop;
+        pop.type = AnimationType::Translate;
+        pop.part = piece;
+        pop.offset = glm::vec3(0.0f, 0.06f, 0.0f) / object.transform.scale;
+        pop.returnToStart = true;
+        pop.duration = 0.6f;
+        object.interaction->addAnimation(pop);
+    }
 
+    AnimationSpec embers;
+    embers.type = AnimationType::ColorChange;
+    embers.part = "Clinker_18";
+    embers.targetColor = {3.0f, 1.4f, 0.4f};
+    embers.returnToStart = true;
+    embers.delay = 0.4f;
+    embers.duration = 3.0f;
+    object.interaction->addAnimation(embers);
+}
+if (object.name == "Will Byers") {
+    AnimationSpec shiver;
+    shiver.type = AnimationType::Translate;
+    shiver.offset = glm::vec3(0.015f, 0.0f, 0.0f) / object.transform.scale;
+    shiver.cycles = 14;
+    shiver.duration = 1.5f;
+    object.interaction->addAnimation(shiver);
+
+    AnimationSpec cold;
+    cold.type = AnimationType::ColorChange;
+    cold.targetColor = {0.55f, 0.75f, 1.4f};
+    cold.returnToStart = true;
+    cold.duration = 2.5f;
+    object.interaction->addAnimation(cold);
+}
             if (object.animation != ObjectMotion::None) {
                 AnimationSpec turn;
                 turn.duration = 2.0f;
@@ -163,6 +197,64 @@ namespace stranger_things
                 lift.offset = {0, heightChange / object.transform.scale.y, 0};
                 object.interaction->addAnimation(lift);
             }
+            if (object.name == "Walkie-talkie") {
+                AnimationSpec antenna;
+                antenna.type = AnimationType::Translate;
+                antenna.part = "Antenna";
+                antenna.offset = {0.0f, -0.066f / object.transform.scale.y, 0.0f};
+                antenna.returnToStart = true;
+                antenna.delay = 0.0f;
+                antenna.duration = 1.2f;
+                object.interaction->addAnimation(antenna);
+
+                AnimationSpec light;
+                light.type = AnimationType::ColorChange;
+                light.part = "TX_Red";
+                light.targetColor = {3.0f, 0.6f, 0.6f};
+                light.cycles = 6;
+                light.delay = 0.0f;
+                light.duration = 1.2f;
+                object.interaction->addAnimation(light);
+            }
+            if (object.name == "Warning sign") {
+                AnimationSpec swing;
+                swing.type = AnimationType::Rotate;
+                swing.part = "Lower_Board";
+                swing.pivot = glm::vec3(0.02f, 0.995f, 0.04f) / object.transform.scale;
+                swing.axis = {0.0f, 0.0f, 1.0f};
+                swing.angleDeg = 20.0f;
+                swing.cycles = 3;
+                swing.duration = 2.0f;
+                object.interaction->addAnimation(swing);
+
+                AnimationSpec swing2;
+                swing2.type = AnimationType::Rotate;
+                swing2.part = "Upper_Board";
+                swing2.pivot = glm::vec3(0.02f, 1.245f, 0.04f) / object.transform.scale;  
+                swing2.axis = {0.0f, 0.0f, 1.0f};
+                swing2.angleDeg = 20.0f;
+                swing2.cycles = 3;
+                swing2.duration = 2.0f;
+                object.interaction->addAnimation(swing2);
+
+                AnimationSpec glow;
+                glow.type = AnimationType::ColorChange;
+                glow.part = "Upper_Board";
+                glow.targetColor = {2.0f, 0.5f, 0.5f};
+                glow.returnToStart = true;
+                glow.duration = 2.0f;
+                object.interaction->addAnimation(glow);
+
+                AnimationSpec glow2;
+                glow2.type = AnimationType::ColorChange;
+                glow2.part = "Lower_Board";
+                glow2.targetColor = {2.0f, 0.5f, 0.5f};
+                glow2.returnToStart = true;
+                glow2.duration = 2.0f;
+                object.interaction->addAnimation(glow2);
+
+            }
+
             if (object.name == "Castle Byers") {
                 AnimationSpec curtain;
                 curtain.type = AnimationType::Scale;
@@ -173,6 +265,99 @@ namespace stranger_things
                 curtain.returnToStart = false;
 
                 object.interaction->addAnimation(curtain);
+            }
+            if (object.name == "Telephone") {
+                AnimationSpec ring;
+                ring.type = AnimationType::Translate;
+                ring.part = "Handset";
+                ring.offset = glm::vec3(0.0f, 0.01f, 0.0f) / object.transform.scale;
+                ring.cycles = 10;
+                ring.duration = 0.6f;
+                object.interaction->addAnimation(ring);
+
+                AnimationSpec lift;
+                lift.type = AnimationType::Translate;
+                lift.part = "Handset";
+                lift.offset = glm::vec3(0.0f, 0.12f, 0.06f) / object.transform.scale;
+                lift.delay = 0.6f;
+                lift.duration = 0.8f;
+                object.interaction->addAnimation(lift);
+
+                AnimationSpec dial;
+                dial.type = AnimationType::Rotate;
+                dial.part = "Acrylic_Perforated_Dial_Finger_Wheel";
+                dial.pivot = glm::vec3(0.020f, 0.79f, 0.016f) / object.transform.scale;
+                dial.axis = {0.0f, 1.0f, 0.35f};
+                dial.angleDeg = 300.0f;
+                dial.returnToStart = true;
+                dial.delay = 1.4f;
+                dial.duration = 1.2f;
+                object.interaction->addAnimation(dial);
+            }
+            if (object.name == "Television") {
+                AnimationSpec lean;
+                lean.type = AnimationType::Rotate;
+                lean.pivot = glm::vec3(0.0f, 0.0f, 0.25f) / object.transform.scale;
+                lean.axis = {1.0f, 0.0f, 0.0f};
+                lean.angleDeg = 12.0f;
+                lean.returnToStart = true;
+                lean.duration = 1.2f;
+                object.interaction->addAnimation(lean);
+
+                AnimationSpec flicker;
+                flicker.type = AnimationType::ColorChange;
+                flicker.targetColor = {0.15f, 0.15f, 0.25f};
+                flicker.cycles = 8;
+                flicker.duration = 1.5f;
+                object.interaction->addAnimation(flicker);
+            }
+           if (object.name == "Brown lamp") {
+                for (const char* piece : {"Frosted_Incandescent_Bulb", "Braided_Shade_Binding"}) {
+                    AnimationSpec swing;
+                    swing.type = AnimationType::Rotate;
+                    swing.part = piece;
+                    swing.pivot = glm::vec3(0.0f, 1.29f, 0.0f) / object.transform.scale;
+                    swing.axis = {0.0f, 0.0f, 1.0f};
+                    swing.angleDeg = 15.0f;
+                    swing.cycles = 4;
+                    swing.duration = 1.8f;
+                    object.interaction->addAnimation(swing);
+                }
+
+                AnimationSpec flicker;
+                flicker.type = AnimationType::ColorChange;
+                flicker.part = "Frosted_Incandescent_Bulb";
+                flicker.targetColor = {2.5f, 2.1f, 1.4f};
+                flicker.cycles = 8;
+                flicker.duration = 1.8f;
+                object.interaction->addAnimation(flicker);
+            }
+            if (object.name == "Vintage bookshelf") {
+                for (const char* piece : {"Vase_Bowl_and_Rattan_Shelf_Book", "Vase_Bowl_and_Rattan_Shelf_Paper"}) {
+                    AnimationSpec rattle;
+                    rattle.type = AnimationType::Translate;
+                    rattle.part = piece;
+                    rattle.offset = glm::vec3(0.0f, 0.0f, 0.04f) / object.transform.scale;
+                    rattle.cycles = 6;
+                    rattle.duration = 1.5f;
+                    object.interaction->addAnimation(rattle);
+                }
+
+                AnimationSpec hop;
+                hop.type = AnimationType::Translate;
+                hop.part = "Vase_Bowl_and_Rattan_Shelf_Willow";
+                hop.offset = glm::vec3(0.0f, 0.08f, 0.0f) / object.transform.scale;
+                hop.returnToStart = true;
+                hop.delay = 0.3f;
+                hop.duration = 0.6f;
+                object.interaction->addAnimation(hop);
+                AnimationSpec amber;
+amber.type = AnimationType::ColorChange;
+amber.part = "Vase_Bowl_and_Rattan_Shelf_Amber";
+amber.targetColor = {2.5f, 1.5f, 0.5f};
+amber.returnToStart = true;
+amber.duration = 4.0f;
+object.interaction->addAnimation(amber);
             }
             HorrorIdleSpec shake;
             shake.axis = {0,0,1};
