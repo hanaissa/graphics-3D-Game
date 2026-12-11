@@ -256,10 +256,18 @@ if (object.name == "Will Byers") {
             }
 
             if (object.name == "Castle Byers") {
+                AnimationSpec flutter;
+flutter.type = AnimationType::Translate;
+flutter.part = "EntranceCurtain";
+flutter.offset = glm::vec3(0.0f, 0.0f, 0.06f) / object.transform.scale;
+flutter.cycles = 6;
+flutter.duration = 0.8f;
+object.interaction->addAnimation(flutter);
                 AnimationSpec curtain;
                 curtain.type = AnimationType::Scale;
                 curtain.part = "EntranceCurtain";
                 curtain.duration = 2.0f;
+                curtain.delay = 0.8f;
                 curtain.targetScale = {1.0f, 0.05f, 1.0f};
                 curtain.pivot = {0.0f, 2.0f / object.transform.scale.y, 0.0f};
                 curtain.returnToStart = false;

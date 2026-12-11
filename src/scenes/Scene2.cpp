@@ -35,6 +35,8 @@ objects.back().maxViewAngleDeg = 35.0f;
 objects.back().cameraOffset = glm::vec3(0.0f, 0.6f, 1.0f);
 objects.back().interactionRange = 1.8f;
 objects.back().maxViewAngleDeg = 40.0f;
+addObject("Tree stump", PROJECT_ROOT "/assets/scene2/tree_stump/Tree_Stump.obj",
+          {-0.4f, 0.0f, 2.6f}, 0.484f, false, ObjectMotion::None, 25.0f, true);
     addObject("Walkie-talkie", PROJECT_ROOT "/assets/scene2/Scene2_Walkie_Talkie_OBJ/assets/scene2/walkie_talkie/Walkie_Talkie.obj",
             {1.6f, 0.0f, 2.7f}, 0.25f, true, ObjectMotion::None, -20.0f, true);
     objects.back().cameraOffset = glm::vec3(0.0f, 0.3f, 0.6f);
