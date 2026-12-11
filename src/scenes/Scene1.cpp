@@ -16,25 +16,34 @@ void Scene1::load()
     // One game variant of each available prop. Heights are close to their real sizes.
     // Keep the telephone first so the existing interaction smoke test can use it.
     addObject("Telephone", PROJECT_ROOT "/assets/scene1/telephone/game/Vintage_Rotary_Telephone.obj",
-              {2.35f,0.0f,-2.65f}, 0.865f, true, ObjectMotion::Rock);
+              {2.35f,0.0f,-2.65f}, 0.865f, true, ObjectMotion::None);
     objects.back().cameraOffset = glm::vec3(0.0f, 0.5f, 1.5f);
     objects.back().interactionRange = 2.0f;
     objects.back().maxViewAngleDeg = 35.0f;
     addObject("Brown lamp", PROJECT_ROOT "/assets/scene1/brown_lamp/Game_2K/Vintage_Brown_Lamp_Table.obj",
-              {-2.35f,0.0f,-2.65f}, 1.295f);
+              {-2.35f,0.0f,-2.65f}, 1.295f, true, ObjectMotion::None);
+    objects.back().cameraOffset = glm::vec3(0.0f, 0.7f, 1.6f);
+    objects.back().interactionRange = 2.0f;
+    objects.back().maxViewAngleDeg = 35.0f;
     addObject("Striped sofa", PROJECT_ROOT "/assets/scene1/sofa/game/Vintage_Striped_Sofa.obj",
               {0.0f,0.0f,-2.65f}, 1.08f);
     addObject("Plaid armchair", PROJECT_ROOT "/assets/scene1/armchair/Vintage_Plaid_Armchair.obj",
               {-2.45f,0.0f,-0.1f}, 1.0055f, false, ObjectMotion::Rock, 90.0f);
     addObject("Vintage bookshelf", PROJECT_ROOT "/assets/scene1/bookshelf/Game_2K/Vintage_Bookshelf.obj",
-              {3.05f,0.0f,-0.25f}, 2.063f, false, ObjectMotion::Rock, -90.0f);
+              {3.05f,0.0f,-0.25f}, 2.063f, true, ObjectMotion::None, -90.0f);
+    objects.back().cameraOffset = glm::vec3(0.0f, 0.2f, 2.2f);
+    objects.back().interactionRange = 2.5f;
+    objects.back().maxViewAngleDeg = 40.0f;
     addObject("Braided carpet", PROJECT_ROOT "/assets/scene1/carpet/Vintage_Braided_Carpet.obj",
               {0.0f,0.009f,-0.15f}, 0.022f, false, ObjectMotion::Rock, 0.0f, false);
     objects.back().solid = false;
     addObject("Coffee table", PROJECT_ROOT "/assets/scene1/coffee_table/Game_2K/Vintage_Coffee_Table.obj",
               {0.0f,0.04f,-0.35f}, 0.545f);
     addObject("Television", PROJECT_ROOT "/assets/scene1/television/Game_2K/Vintage_CRT_Television.obj",
-              {0.0f,0.0f,3.4274f}, 1.48f, false, ObjectMotion::Rock, 180.0f);
+              {0.0f,0.0f,3.4274f}, 1.48f, true, ObjectMotion::None, 180.0f);
+    objects.back().cameraOffset = glm::vec3(0.0f, 0.2f, 1.8f);
+    objects.back().interactionRange = 2.5f;
+    objects.back().maxViewAngleDeg = 35.0f;
     addObject("Crochet ottoman", PROJECT_ROOT "/assets/scene1/ottoman/Vintage_Crochet_Ottoman.obj",
               {-1.65f,0.0f,0.85f}, 0.453f);
     alphabetObject_ = objects.size();

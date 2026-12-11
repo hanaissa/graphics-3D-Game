@@ -13,9 +13,12 @@ void Scene2::load()
     bounds.maxZ = 8.0f;
     spawnPosition = {0.0f,0.0f,5.5f};
     backgroundColor = {0.055f,0.08f,0.12f};
-    addObject("Will Byers", PROJECT_ROOT "/assets/characters/will_byers/red_vest/Will_Byers_Red_Vest.obj",{2.4f,0.0f,0.8f}, 1.6f, false, ObjectMotion::Rock, 0.0f, true);
+    addObject("Will Byers", PROJECT_ROOT "/assets/characters/will_byers/red_vest/Will_Byers_Red_Vest.obj",{2.4f,0.0f,0.8f}, 1.6f, true, ObjectMotion::None, 0.0f, true);
+    objects.back().cameraOffset = glm::vec3(0.0f, 1.1f, 1.6f);
+objects.back().interactionRange = 2.0f;
+objects.back().maxViewAngleDeg = 35.0f;
     // GLB node transforms supply Y-up orientation; keep the shelter fixed.
-    addObject("Castle Byers",PROJECT_ROOT "/assets/scene2/member4/castle_byers/castle_byers_interactive.glb",{0.0f,0.0f,-3.5f}, 3.6f, true,ObjectMotion::None, 0.0f, false);
+    addObject("Castle Byers",PROJECT_ROOT "/assets/scene2/member4/castle_byers/castle_byers_interactive.glb",{0.0f,0.0f,-3.5f}, 3.6f, true,ObjectMotion::None, 0.0f, true);
     objects.back().solid = false;
     objects.back().cameraOffset = {0.0f, 0.5f, 6.5f};
     objects.back().interactionRange = 5.0f;
@@ -27,6 +30,22 @@ void Scene2::load()
     addObject("Hawkins forest trees", PROJECT_ROOT "/assets/Hawkins_Forest_Trees/Hawkins_Forest_25_Trees.obj",
               {-0.489518f,0.0f,-0.397f}, 7.470552f, false, ObjectMotion::None, 0.0f, false);
     objects.back().solid = false;
+    addObject("Campfire", PROJECT_ROOT "/assets/scene2/Abandoned_Campfire_OBJ/assets/scene2/campfire/Abandoned_Campfire.obj",
+          {0.8f, 0.0f, 2.2f}, 0.136f, true, ObjectMotion::None, 0.0f, true);
+objects.back().cameraOffset = glm::vec3(0.0f, 0.6f, 1.0f);
+objects.back().interactionRange = 1.8f;
+objects.back().maxViewAngleDeg = 40.0f;
+    addObject("Walkie-talkie", PROJECT_ROOT "/assets/scene2/Scene2_Walkie_Talkie_OBJ/assets/scene2/walkie_talkie/Walkie_Talkie.obj",
+            {1.6f, 0.0f, 2.7f}, 0.25f, true, ObjectMotion::None, -20.0f, true);
+    objects.back().cameraOffset = glm::vec3(0.0f, 0.3f, 0.6f);
+    objects.back().interactionRange = 1.5f;
+    objects.back().maxViewAngleDeg = 40.0f;
+
+    addObject("Warning sign", PROJECT_ROOT "/assets/scene2/Hawkins_Keep_Out_Sign_OBJ/assets/scene2/warning_sign/Warning_Sign.obj",
+            {-4.0f, 0.0f, 2.5f}, 1.397f, true, ObjectMotion::None, 30.0f, true);
+    objects.back().cameraOffset = glm::vec3(0.0f, 0.2f, 2.0f);
+    objects.back().interactionRange = 2.5f;
+    objects.back().maxViewAngleDeg = 40.0f;
     Light moon;
     moon.type = LightType::Directional;
     moon.direction = {-0.3f,-1.0f,-0.4f};
