@@ -186,15 +186,15 @@ if (object.name == "Will Byers") {
     AnimationSpec shiver;
     shiver.type = AnimationType::Translate;
     shiver.offset = glm::vec3(0.015f, 0.0f, 0.0f) / object.transform.scale;
-    shiver.cycles = 280;
-    shiver.duration = 30.45f;
+    shiver.cycles = 28;
+    shiver.duration = 3.0f;
     object.interaction->addAnimation(shiver);
 
     AnimationSpec cold;
     cold.type = AnimationType::ColorChange;
     cold.targetColor = {0.55f, 0.75f, 1.4f};
     cold.returnToStart = true;
-    cold.duration = 30.45f;
+    cold.duration = 3.0f;
     object.interaction->addAnimation(cold);
 }
             if (object.animation != ObjectMotion::None) {

@@ -33,7 +33,6 @@ namespace stranger_things{
             std::cerr << "Failed to initialize GLFW\n";
             return -1;
         }
-        // All current shaders use GLSL 330, so OpenGL 3.3 is enough.
         glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
@@ -78,7 +77,6 @@ namespace stranger_things{
                 CameraViewPanel panel(cameraController);
                 panel.initialize();
                 Player player(scenes.getActiveScene().spawnPosition, scenes.getActiveScene().spawnYaw);
-                // Reuse Eleven's loaded model as the playable character.
                 for (WorldObject& object : scenes.getActiveScene().objects) {
                     if (object.name == "Eleven") {
                         Transform correction;
@@ -208,11 +206,11 @@ namespace stranger_things{
                         obstacles.push_back({-3.2386f, -6.7386f, 3.2386f, -0.261405f});
                     }
                     else if (scenes.getActiveIndex() == 1) {
-                        obstacles.push_back({-3.24f, -6.74f, 3.24f, -6.24f});   // back wall
-                        obstacles.push_back({-3.24f, -6.74f, -2.74f, -0.26f});  // left wall
-                        obstacles.push_back({2.74f, -6.74f, 3.24f, -0.26f});    // right wall
-                        obstacles.push_back({-3.24f, -0.76f, -0.6f, -0.26f});   // front wall, left of the door
-                        obstacles.push_back({0.6f, -0.76f, 3.24f, -0.26f});     // front wall, right of the door
+                        obstacles.push_back({-3.24f, -6.74f, 3.24f, -6.24f});   
+                        obstacles.push_back({-3.24f, -6.74f, -2.74f, -0.26f});  
+                        obstacles.push_back({2.74f, -6.74f, 3.24f, -0.26f});    
+                        obstacles.push_back({-3.24f, -0.76f, -0.6f, -0.26f});  
+                        obstacles.push_back({0.6f, -0.76f, 3.24f, -0.26f});     
                     }
 
                     movement.setObstacles(obstacles);
