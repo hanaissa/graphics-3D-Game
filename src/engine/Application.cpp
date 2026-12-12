@@ -66,7 +66,6 @@ namespace stranger_things{
         try
         {
             {
-                // Like the labs: load once, then update and draw every frame.
                 ShaderProgram shader(PROJECT_ROOT "/shaders/world.vert", PROJECT_ROOT "/shaders/world.frag");
                 SceneManager scenes;
                 scenes.load();
@@ -208,6 +207,13 @@ namespace stranger_things{
                     if (scenes.getActiveIndex() == 1 && !castleUnlocked) {
                         obstacles.push_back({-3.2386f, -6.7386f, 3.2386f, -0.261405f});
                     }
+                    else if (scenes.getActiveIndex() == 1) {
+                        obstacles.push_back({-3.24f, -6.74f, 3.24f, -6.24f});   // back wall
+                        obstacles.push_back({-3.24f, -6.74f, -2.74f, -0.26f});  // left wall
+                        obstacles.push_back({2.74f, -6.74f, 3.24f, -0.26f});    // right wall
+                        obstacles.push_back({-3.24f, -0.76f, -0.6f, -0.26f});   // front wall, left of the door
+                        obstacles.push_back({0.6f, -0.76f, 3.24f, -0.26f});     // front wall, right of the door
+                    }
 
                     movement.setObstacles(obstacles);
                     movement.setEnabled(!interactions.isBusy());
@@ -220,8 +226,13 @@ namespace stranger_things{
                     scene.update(time);
 
                     bool alphabetPlaying = false;
+                    auto* forest = dynamic_cast<Scene2*>(&scene);
+                    if (forest && input.isKeyJustPressed(GLFW_KEY_C))
+                        forest->toggleCampfire();
 
                     if (auto* livingRoom = dynamic_cast<Scene1*>(&scene)) {
+                        if (input.isKeyJustPressed(GLFW_KEY_C))
+                            livingRoom->toggleCeilingLight();
                         if (interactions.isBusy() &&
                             interactions.getActiveObject()->getName() == "Alphabet wall") {
                             alphabetPlaying = livingRoom->alphabet().isPlaying();
@@ -274,6 +285,8 @@ namespace stranger_things{
                         player.setVisible(cameraController.getCameraMode() != CameraMode::FirstPerson
                                           && !interactions.isBusy());
                         player.draw(shader);
+                        if (forest)
+                            forest->drawCampfire(camera.getViewMatrix(), projection);
                         camera.setPosition(originalEye);
                         panel.render();
                         glfwSwapBuffers(window);

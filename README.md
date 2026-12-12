@@ -53,6 +53,7 @@ cmake --build build --parallel 4
 | Arrow keys / hold right mouse | Look around in first person |
 | E | Animate a nearby object you are looking at |
 | H | Preview horror lighting and movement of Member 1's objects |
+| C | Toggle the ceiling lamp in the Byers living room or the campfire in the forest |
 | 1 | Toggle first/third-person camera |
 | 2 / 3 / 4 | Top/front/side camera views |
 | F7 / F8 / F9 / F10 | Alphabet messages: HELP / RUN / BYERS CASTLE / stop |
