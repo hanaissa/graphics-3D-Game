@@ -278,7 +278,7 @@ namespace stranger_things{
                         glm::mat4 projection = cameraController.getProjectionMatrix(static_cast<float>(width) / height, viewBounds.size);
                         glm::vec3 originalEye = camera.getPosition();
                         camera.setPosition(originalEye + cameraController.applyCameraShake(
-                                                             scenes.horrorMode, time.elapsedTime, 13.0f, 0.025f));
+                                                             scenes.horrorMode, time.elapsedTime, 13.0f, 0.035f));
                         renderer.clear(scene.backgroundColor);
                         renderer.draw(scene, shader, environment, time, scenes.horrorMode,
                                       camera.getViewMatrix(), projection, camera.getPosition());

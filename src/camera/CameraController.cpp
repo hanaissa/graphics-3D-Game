@@ -171,8 +171,8 @@ if (!std::isfinite(width) || !std::isfinite(height) ||width <= 0.0f || height <=
     throw std::invalid_argument("Invalid scene dimensions");
 }    
     
-    width *= 1.1f;
-    height *= 1.1f;
+    width *= 1.0f;
+    height *= 1.0f;
 
 
      return camera.getOrthographicMatrix(-width / 2.0f, width / 2.0f,
