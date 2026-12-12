@@ -17,19 +17,16 @@
 #include "../navigation/Player.h"
 #include "../navigation/PlayerController.h"
 #include "../interactions/InteractionManager.h"
-
+#include "../audio/AudioManager.h"
 
 
 namespace stranger_things{
-    int runMember1SmokeTest();
-    int runProductionLightingAudit();
-
     void framebuffer_size_callback(GLFWwindow *, int width, int height)
     {
         glViewport(0, 0, width, height);
     }
 
-    int Application::run(bool windowed, bool smokeTest, bool lightingAudit)
+    int Application::run(bool windowed)
     {
         if (!glfwInit())
         {
@@ -40,10 +37,7 @@ namespace stranger_things{
         glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-        if (smokeTest || lightingAudit)
-            glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
-
-        GLFWmonitor *monitor = windowed || smokeTest || lightingAudit ? nullptr : glfwGetPrimaryMonitor();
+        GLFWmonitor *monitor = windowed ? nullptr : glfwGetPrimaryMonitor();
         const GLFWvidmode *mode = monitor ? glfwGetVideoMode(monitor) : nullptr;
         int width = mode ? mode->width : 1280;
         int height = mode ? mode->height : 720;
@@ -71,14 +65,6 @@ namespace stranger_things{
         int result = 0;
         try
         {
-            if (lightingAudit) {
-                result = runProductionLightingAudit();
-            }
-            else if (smokeTest)
-            {
-                result = runMember1SmokeTest();
-            }
-            else
             {
                 // Like the labs: load once, then update and draw every frame.
                 ShaderProgram shader(PROJECT_ROOT "/shaders/world.vert", PROJECT_ROOT "/shaders/world.frag");
@@ -108,11 +94,21 @@ namespace stranger_things{
                 movement.setObstacles(scenes.getActiveScene().getObstacles());
                 InteractionManager interactions(cameraController);
                 interactions.setObjects(scenes.getActiveScene().getInteractiveObjects());
+                AudioManager audio;
+                const std::string folder = PROJECT_ROOT "/assets/audio/";
+                audio.load("drone", folder + "drone.wav", true);
+                audio.load("stinger", folder + "stinger.wav", true);
+                audio.load("phone_ring", folder + "phone_ring.wav");
+                audio.load("static", folder + "static.wav");
+                audio.load("creak", folder + "creak.wav");
+                audio.play("drone", 0.5f);
+                audio.load("help_me", folder + "help_me.wav");
                 FrameTime time(glfwGetTime());
                 double lastMouseX, lastMouseY;
                 input.getMousePosition(lastMouseX, lastMouseY);
                 bool mouseWasHeld = false;
                 bool castleUnlocked = false;
+                float lightLevel = 1.0f;
                 bool playerEnteredCastle = false;
 
                 while (!glfwWindowShouldClose(window))
@@ -138,9 +134,24 @@ namespace stranger_things{
                         movement.setObstacles(nextScene.getObstacles());
                         cameraController.resetNavigationCamera(nextScene.spawnYaw, -12.0f);
                     }
-                    if (input.isKeyJustPressed(GLFW_KEY_H))
+                    if (input.isKeyJustPressed(GLFW_KEY_H)) {
                         scenes.horrorMode = !scenes.horrorMode;
+                        if (scenes.horrorMode) {
+                            audio.play("stinger", 1.0f);
+                            audio.setVolume("drone", 0.0f);
+                        } else {
+                            audio.stop("stinger");
+                            audio.setVolume("drone", 0.5f);
+                        }
+                    }
                     interactions.setHorrorMode(scenes.horrorMode);
+                    if (input.isKeyJustPressed(GLFW_KEY_L)) {
+                        if (lightLevel == 1.0f) lightLevel = 0.3f;
+                        else if (lightLevel == 0.3f) lightLevel = 2.0f;
+                        else lightLevel = 1.0f;
+                        shader.use();
+                        shader.setFloat("lightLevel", lightLevel);
+                    }
                     for (int key = GLFW_KEY_1; key <= GLFW_KEY_4; ++key)
                     {
                         if (input.isKeyJustPressed(key))
@@ -231,6 +242,11 @@ namespace stranger_things{
                     InteractiveObject* target = interactions.findNearestInteractable(player);
                     if (input.isKeyJustPressed(GLFW_KEY_E)) {
                     if (interactions.tryInteract(player)) {
+                        std::string objectName = interactions.getActiveObject()->getName();
+                        if (objectName == "Telephone") audio.play("phone_ring");
+                        else if (objectName == "Television" || objectName == "Walkie-talkie") audio.play("static");
+                        else if (objectName == "Will Byers") audio.play("help_me", 1.0f);
+                        //else audio.play("creak");
                         if (interactions.getActiveObject()->getName() == "Castle Byers") {
                             castleUnlocked = true;}
                         if (auto* livingRoom = dynamic_cast<Scene1*>(&scene)) {

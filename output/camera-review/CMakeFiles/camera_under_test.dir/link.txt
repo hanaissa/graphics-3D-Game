@@ -1,2 +1,0 @@
-C:\msys64\ucrt64\bin\ar.exe qc libcamera_under_test.a "CMakeFiles/camera_under_test.dir/C_/Users/hossa/Desktop/graphics-3D-Game/src/camera/Camera.cpp.obj"
-C:\msys64\ucrt64\bin\ranlib.exe libcamera_under_test.a
