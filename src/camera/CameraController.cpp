@@ -159,15 +159,7 @@ if (!std::isfinite(width) || !std::isfinite(height) ||width <= 0.0f || height <=
     width *= 1.1f;
     height *= 1.1f;
 
-    if (width / height > aspectRatio) {
 
-        height = width / aspectRatio;
-    }
-
-
-    else {
-        width = height * aspectRatio;
-    }
      return camera.getOrthographicMatrix(-width / 2.0f, width / 2.0f, -height / 2.0f,height / 2.0f,0.1f, 100.0f);
 }
 
