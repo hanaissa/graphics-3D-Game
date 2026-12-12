@@ -5,6 +5,7 @@ void Scene1::load()
 {
     objects.clear();
     lighting_ = LightingManager{};
+    ceilingLightOn_ = true;
     name = "Byers living room";
     bounds.minX = -3.6f;
     bounds.maxX = 3.6f;
@@ -13,7 +14,6 @@ void Scene1::load()
     spawnPosition = {-2.6f,0.0f,3.1f};
     spawnYaw = -65.0f;
     backgroundColor = {0.12f,0.10f,0.08f};
-    // One game variant of each available prop. Heights are close to their real sizes.
     addObject("Telephone", PROJECT_ROOT "/assets/scene1/telephone/game/Vintage_Rotary_Telephone.obj",
               {2.35f,0.0f,-2.65f}, 0.865f, true, ObjectMotion::None);
     objects.back().cameraOffset = glm::vec3(0.0f, 0.5f, 1.5f);
@@ -61,6 +61,9 @@ void Scene1::load()
     addObject("Ceiling string lights", PROJECT_ROOT "/assets/scene1/member4/room_wide_ceiling_lights/Ceiling_String_Lights.obj",
               {0.0f,2.506867f,-0.02f}, 0.460133f, false, ObjectMotion::Rock, 0.0f, false);
     objects.back().solid = false;
+    addObject("Flush ceiling light", PROJECT_ROOT "/assets/scene1/flush_ceiling_light/Byers_Flush_Ceiling_Light.obj",
+              {0.0f, 2.9712f, 0.0f}, 0.0288f, false, ObjectMotion::None, 0.0f, false);
+    objects.back().solid = false;
     addObject("Eleven", PROJECT_ROOT "/assets/characters/eleven/dead_by_daylight_-_eleven.glb",
               {1.8f,0.0f,1.55f}, 1.6f, false, ObjectMotion::Rock, 0.0f, true, 90.0f);
     addObject("Byers door", PROJECT_ROOT "/assets/scene1/Vintage_Byers_Door_OBJ/Vintage_Byers_Door.obj",
@@ -86,13 +89,14 @@ void Scene1::load()
     reservePointLight(warm);
     Light ceiling;
     ceiling.type = LightType::Spot;
-    ceiling.position = {0.0f,2.85f,0.0f};
-    ceiling.direction = {0.0f,-1.0f,-0.35f};
+    ceiling.position = {0.0f, 2.97f, 0.0f};
+    ceiling.direction = {0.0f, -1.0f, 0.0f};
     ceiling.ambient = {0.005f,0.005f,0.007f};
     ceiling.diffuse = {0.65f,0.72f,0.9f};
     ceiling.intensity = 1.3f;
     ceiling.linear = 0.14f; ceiling.quadratic = 0.07f;
-    ceiling.innerAngleDegrees = 28.0f; ceiling.outerAngleDegrees = 43.0f;
+    ceiling.innerAngleDegrees = 25.0f;
+    ceiling.outerAngleDegrees = 40.0f;
     lighting_.setSpotLight(ceiling);
     Light reserved; reserved.enabled = false;
     alphabetPoint_ = reservePointLight(reserved);
@@ -120,8 +124,17 @@ void Scene1::onLeave()
     lighting_.updatePointLight(alphabetPoint_, off);
 }
 
+void Scene1::toggleCeilingLight()
+{
+    ceilingLightOn_ = !ceilingLightOn_;
+}
+
 void Scene1::updateDynamicLights(const FrameTime& time, bool horror, glm::vec3, glm::vec3)
 {
+    Light ceiling = normalLighting().spotLight();
+    ceiling.enabled = ceilingLightOn_;
+    lighting_.setSpotLight(ceiling);
+
     const auto& wall = objects.at(alphabetObject_);
     auto active = alphabet_->activePointLight(objectModelMatrix(wall, time, horror));
     Light point;
@@ -136,6 +149,8 @@ void Scene1::updateDynamicLights(const FrameTime& time, bool horror, glm::vec3, 
 }
 
 MaterialEmission Scene1::materialEmission(const WorldObject& object, std::string_view material) const{
+    if (ceilingLightOn_ && object.name == "Flush ceiling light" && material == "Spotlight_Lens")
+        return {lighting_.spotLight().diffuse, lighting_.spotLight().intensity};
     if (&object != &objects.at(alphabetObject_)) return {};
     const auto value = alphabet_->emissionFor(material);
     return {value.color, value.intensity};

@@ -1,0 +1,16 @@
+newmtl White_Housing
+Ka 0.08 0.08 0.08
+Kd 1 1 1
+Ks 0.18 0.18 0.18
+Ns 54
+illum 2
+map_Kd textures/White_Housing.png
+
+newmtl Spotlight_Lens
+Ka 0.08 0.08 0.08
+Kd 1 1 1
+Ks 0.12 0.12 0.12
+Ns 31
+illum 2
+map_Kd textures/Spotlight_Lens.png
+

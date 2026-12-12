@@ -75,12 +75,13 @@ namespace stranger_things
         float height = outdoor ? 0.6f : 3.0f;
         drawBox(shader, {x, height / 2, bounds.minZ}, {width, height, 0.2f}, wallColor);
         drawBox(shader, {bounds.minX, height / 2, z}, {0.2f, height, depth}, wallColor);
-        if (outdoor || eye.x <= bounds.maxX)
+        // Open the near wall when an overview camera looks in from outside.
+        if (eye.x <= bounds.maxX)
         {
             drawBox(shader, {bounds.maxX, height / 2, z},
                     {0.2f, height, depth}, wallColor);
         }
-        if (outdoor || eye.z <= bounds.maxZ){
+        if (eye.z <= bounds.maxZ){
             drawBox(shader, {x, height / 2, bounds.maxZ},{width, height, 0.2f}, wallColor);
         }
         if (!outdoor)

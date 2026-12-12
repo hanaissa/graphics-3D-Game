@@ -1,0 +1,29 @@
+{
+  "units": "metres",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "ceiling_mount_local": [
+    0,
+    0,
+    0
+  ],
+  "downlight_local_position": [
+    0,
+    -0.03,
+    0
+  ],
+  "downlight_local_direction": [
+    0,
+    -1,
+    0
+  ],
+  "suggested_spot_inner_half_angle_deg": 25,
+  "suggested_spot_outer_half_angle_deg": 40,
+  "diffuser_material": "Spotlight_Lens",
+  "fixture_diameter_m": 0.24,
+  "fixture_drop_m": 0.0288,
+  "triangle_count": 3248
+}
