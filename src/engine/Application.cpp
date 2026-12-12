@@ -169,7 +169,7 @@ namespace stranger_things{
                     Scene &scene = scenes.getActiveScene();
                     float sceneWidth = scene.bounds.maxX - scene.bounds.minX;
                     float sceneDepth = scene.bounds.maxZ - scene.bounds.minZ;
-                    float sceneHeight = 6.0f;
+                    float sceneHeight = scenes.getActiveIndex() == 0 ? 3.0f : 7.5f;
                     glm::vec3 sceneSize(sceneWidth, sceneHeight, sceneDepth);
                     glm::vec3 sceneCenter((scene.bounds.minX + scene.bounds.maxX) / 2.0f, sceneHeight / 2.0f, (scene.bounds.minZ + scene.bounds.maxZ) / 2.0f);
                     double mouseX, mouseY;
