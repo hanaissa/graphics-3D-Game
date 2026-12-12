@@ -17,7 +17,8 @@ public:
     void setCameraMode(CameraMode mode );
     CameraController(Camera& camera);
     CameraMode getCameraMode() const;
-    void update(glm::vec3 playerPosition,glm::vec3 playerFront,glm::vec3 sceneCenter);
+    void update(glm::vec3 playerPosition, glm::vec3 playerFront, glm::vec3 sceneCenter, glm::vec3 sceneSize);
+    glm::vec3 getMovementForward(glm::vec3 playerFront) const;
     void toggleCameraMode();
     void rotateCamera(float deltaYaw,float deltaPitch);
     void focusOnObject(glm::vec3 cameraPosition, glm::vec3 targetPosition);
@@ -31,6 +32,7 @@ public:
 private:
     Camera& camera;
     CameraMode currentMode;
+    CameraMode lastPerspective = CameraMode::ThirdPerson;
     bool isFocusing = false;
     float thirdPersonPitch = 0.0f;
     std::optional<Camera> previousCamera;

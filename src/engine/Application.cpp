@@ -92,6 +92,7 @@ namespace stranger_things{
                 PlayerController movement(player);
                 movement.setBounds(scenes.getActiveScene().bounds);
                 movement.setObstacles(scenes.getActiveScene().getObstacles());
+                SceneViewBounds viewBounds = scenes.getActiveScene().getViewBounds();
                 InteractionManager interactions(cameraController);
                 interactions.setObjects(scenes.getActiveScene().getInteractiveObjects());
                 AudioManager audio;
@@ -132,6 +133,7 @@ namespace stranger_things{
                         player.respawn(nextScene.spawnPosition, nextScene.spawnYaw);
                         movement.setBounds(nextScene.bounds);
                         movement.setObstacles(nextScene.getObstacles());
+                        viewBounds = nextScene.getViewBounds();
                         cameraController.resetNavigationCamera(nextScene.spawnYaw, -12.0f);
                     }
                     if (input.isKeyJustPressed(GLFW_KEY_H)) {
@@ -158,7 +160,7 @@ namespace stranger_things{
                         {
                             CameraMode oldMode = cameraController.getCameraMode();
                             panel.handleInput(key);
-                            if (oldMode == CameraMode::ThirdPerson && cameraController.getCameraMode() == CameraMode::FirstPerson)
+                            if (oldMode != CameraMode::FirstPerson && cameraController.getCameraMode() == CameraMode::FirstPerson)
                             {
                                 float yaw = player.getYaw();
                                 cameraController.resetNavigationCamera(yaw, camera.getPitch());
@@ -167,11 +169,6 @@ namespace stranger_things{
                     }
 
                     Scene &scene = scenes.getActiveScene();
-                    float sceneWidth = scene.bounds.maxX - scene.bounds.minX;
-                    float sceneDepth = scene.bounds.maxZ - scene.bounds.minZ;
-                    float sceneHeight = scenes.getActiveIndex() == 0 ? 3.0f : 7.5f;
-                    glm::vec3 sceneSize(sceneWidth, sceneHeight, sceneDepth);
-                    glm::vec3 sceneCenter((scene.bounds.minX + scene.bounds.maxX) / 2.0f, sceneHeight / 2.0f, (scene.bounds.minZ + scene.bounds.maxZ) / 2.0f);
                     double mouseX, mouseY;
                     input.getMousePosition(mouseX, mouseY);
                     bool mouseHeld = input.isMouseButtonPressed(GLFW_MOUSE_BUTTON_RIGHT);
@@ -193,7 +190,7 @@ namespace stranger_things{
                             pitch += static_cast<float>(lastMouseY - mouseY) * 0.12f;
                         }
                         cameraController.rotateCamera(yaw, pitch);
-                        if (cameraController.getCameraMode() == CameraMode::ThirdPerson)
+                        if (cameraController.getCameraMode() != CameraMode::FirstPerson)
                             player.turn(yaw);
                         if (cameraController.getCameraMode() == CameraMode::FirstPerson) {
                             glm::vec3 forward = camera.getNormalizedDirection();
@@ -214,7 +211,7 @@ namespace stranger_things{
 
                     movement.setObstacles(obstacles);
                     movement.setEnabled(!interactions.isBusy());
-                    movement.update(keys, time.deltaTime);
+                    movement.update(keys, time.deltaTime, cameraController.getMovementForward(player.getFront()));
                     lastMouseX = mouseX;
                     lastMouseY = mouseY;
                     mouseWasHeld = mouseHeld;
@@ -234,7 +231,7 @@ namespace stranger_things{
                     if (!alphabetPlaying) {
                         interactions.update(time.deltaTime);
                     }
-                    cameraController.update(player.getPosition(), player.getFront(), sceneCenter);
+                    cameraController.update(player.getPosition(), player.getFront(), viewBounds.center, viewBounds.size);
                     if (cameraController.getCameraMode() == CameraMode::ThirdPerson && !interactions.isBusy()) {
                         camera.setPosition(scene.bounds.clampPosition(camera.getPosition()));
                         camera.lookAtTarget(player.getPosition() + glm::vec3(0.0f, 1.0f, 0.0f));
@@ -267,7 +264,7 @@ namespace stranger_things{
                     glfwGetFramebufferSize(window, &width, &height);
                     if (width > 0 && height > 0)
                     {
-                        glm::mat4 projection = cameraController.getProjectionMatrix(static_cast<float>(width) / height, sceneSize);
+                        glm::mat4 projection = cameraController.getProjectionMatrix(static_cast<float>(width) / height, viewBounds.size);
                         glm::vec3 originalEye = camera.getPosition();
                         camera.setPosition(originalEye + cameraController.applyCameraShake(
                                                              scenes.horrorMode, time.elapsedTime, 13.0f, 0.025f));

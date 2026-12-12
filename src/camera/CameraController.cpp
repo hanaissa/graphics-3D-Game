@@ -24,13 +24,28 @@ void CameraController::setCameraMode(CameraMode mode){
 }
     }
     currentMode = mode;
+    if (mode == CameraMode::FirstPerson || mode == CameraMode::ThirdPerson)
+        lastPerspective = mode;
 }
 
 CameraMode CameraController::getCameraMode() const {
     return currentMode;
 }
 
-void CameraController::update(glm::vec3 playerPosition,glm::vec3 playerFront,glm::vec3 sceneCenter){
+glm::vec3 CameraController::getMovementForward(glm::vec3 playerFront) const {
+    switch (currentMode) {
+    case CameraMode::Top:
+    case CameraMode::Front:
+        return {0.0f, 0.0f, -1.0f};
+    case CameraMode::Side:
+        return {-1.0f, 0.0f, 0.0f};
+    default:
+        return playerFront;
+    }
+}
+
+void CameraController::update(glm::vec3 playerPosition, glm::vec3 playerFront,
+                              glm::vec3 sceneCenter, glm::vec3 sceneSize) {
     if (isFocusing)
         return;
     switch (currentMode) {
@@ -47,15 +62,15 @@ void CameraController::update(glm::vec3 playerPosition,glm::vec3 playerFront,glm
     camera.updateThirdPerson(playerPosition, distance, height,1.0f, playerFront); break;}
     
     case CameraMode::Top:
-        camera.setTopView(sceneCenter, 15.0f);
+        camera.setTopView(sceneCenter, sceneSize.y * 0.5f + 1.0f);
         break;
     
     case CameraMode::Front:
-        camera.setFrontView(sceneCenter, 15.0f);
+        camera.setFrontView(sceneCenter, sceneSize.z * 0.5f + 1.0f);
         break;
     
     case CameraMode::Side:
-        camera.setSideView(sceneCenter, 15.0f);
+        camera.setSideView(sceneCenter, sceneSize.x * 0.5f + 1.0f);
         break;
     
   
@@ -72,7 +87,7 @@ void CameraController::toggleCameraMode() {
         setCameraMode(CameraMode::FirstPerson);
     }
     else {
-        setCameraMode(CameraMode::ThirdPerson);
+        setCameraMode(lastPerspective);
     }
 }
 
@@ -160,7 +175,9 @@ if (!std::isfinite(width) || !std::isfinite(height) ||width <= 0.0f || height <=
     height *= 1.1f;
 
 
-     return camera.getOrthographicMatrix(-width / 2.0f, width / 2.0f, -height / 2.0f,height / 2.0f,0.1f, 100.0f);
+     return camera.getOrthographicMatrix(-width / 2.0f, width / 2.0f,
+                                         -height / 2.0f, height / 2.0f,
+                                         0.1f, glm::length(sceneSize) + 2.0f);
 }
 
 

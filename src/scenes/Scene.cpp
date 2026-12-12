@@ -7,6 +7,27 @@
 
 namespace stranger_things
 {
+    SceneViewBounds Scene::getViewBounds() const {
+        // Include the floor and walls even when there are no imported models.
+        glm::vec3 minimum(bounds.minX - 0.1f, -0.2f, bounds.minZ - 0.1f);
+        glm::vec3 maximum(bounds.maxX + 0.1f, outdoor ? 0.6f : 3.0f, bounds.maxZ + 0.1f);
+        for (const auto& object : objects) {
+            if (!object.visible || !object.model)
+                continue;
+
+            const glm::mat4 model = object.startTransform.getModelMatrix();
+            const glm::vec3 low = object.model->minBounds;
+            const glm::vec3 high = object.model->maxBounds;
+            const glm::vec3 center(model * glm::vec4((low + high) * 0.5f + object.modelOffset, 1.0f));
+            const glm::vec3 halfSize = (high - low) * 0.5f;
+            const glm::vec3 extent = glm::abs(glm::vec3(model[0])) * halfSize.x
+                                   + glm::abs(glm::vec3(model[1])) * halfSize.y
+                                   + glm::abs(glm::vec3(model[2])) * halfSize.z;
+            minimum = glm::min(minimum, center - extent);
+            maximum = glm::max(maximum, center + extent);
+        }
+        return {(minimum + maximum) * 0.5f, maximum - minimum};
+    }
 
     void Scene::addObject(const std::string &objectName, const std::string &path,glm::vec3 position, float height, bool interactive,ObjectMotion animation, float yaw, bool horrorAnimated, float importRotationX){
         WorldObject object;

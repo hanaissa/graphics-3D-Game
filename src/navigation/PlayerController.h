@@ -21,6 +21,7 @@ public:
     bool isEnabled() const;
 
     void update(const MovementInput& in, float dt);
+    void update(const MovementInput& in, float dt, glm::vec3 forward);
     glm::vec3 computeMoveDirection(const MovementInput& in) const;
 
     bool hitBoundaryThisFrame() const;
@@ -29,7 +30,8 @@ public:
     void setObstacles(const std::vector<Obstacle>& obs); 
 
 private:
-    void applyMovement(const MovementInput& in, float dt);
+    glm::vec3 computeMoveDirection(const MovementInput& in, glm::vec3 forward) const;
+    void applyMovement(glm::vec3 direction, float dt);
 
     Player& player;
     WorldBounds bounds;

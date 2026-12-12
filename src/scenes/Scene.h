@@ -13,6 +13,11 @@
 namespace stranger_things {
 class ShaderProgram;
 
+struct SceneViewBounds {
+    glm::vec3 center;
+    glm::vec3 size;
+};
+
 class Scene {
 public:
     std::string name;
@@ -38,6 +43,7 @@ public:
     void setupInteractions();
     std::vector<InteractiveObject*> getInteractiveObjects() const;
     std::vector<Obstacle> getObstacles() const;
+    SceneViewBounds getViewBounds() const;
     void resetAnimations();
     glm::vec3 getObjectCenter(int index) const;
     glm::vec3 getInteractionCameraPosition(int index) const;
