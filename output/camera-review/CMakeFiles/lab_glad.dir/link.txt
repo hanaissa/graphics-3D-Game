@@ -1,2 +1,0 @@
-C:\msys64\ucrt64\bin\ar.exe qc liblab_glad.a CMakeFiles/lab_glad.dir/vendor/glad/src/glad.c.obj
-C:\msys64\ucrt64\bin\ranlib.exe liblab_glad.a

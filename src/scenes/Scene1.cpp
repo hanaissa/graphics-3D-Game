@@ -14,7 +14,6 @@ void Scene1::load()
     spawnYaw = -65.0f;
     backgroundColor = {0.12f,0.10f,0.08f};
     // One game variant of each available prop. Heights are close to their real sizes.
-    // Keep the telephone first so the existing interaction smoke test can use it.
     addObject("Telephone", PROJECT_ROOT "/assets/scene1/telephone/game/Vintage_Rotary_Telephone.obj",
               {2.35f,0.0f,-2.65f}, 0.865f, true, ObjectMotion::None);
     objects.back().cameraOffset = glm::vec3(0.0f, 0.5f, 1.5f);

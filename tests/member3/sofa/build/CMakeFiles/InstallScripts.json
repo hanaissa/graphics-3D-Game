@@ -1,9 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"C:/Users/hossa/Desktop/graphics-3D-Game/tests/member3/sofa/build/cmake_install.cmake",
-		"C:/Users/hossa/Desktop/graphics-3D-Game/tests/member3/sofa/build/glfw/cmake_install.cmake",
-		"C:/Users/hossa/Desktop/graphics-3D-Game/tests/member3/sofa/build/glfw/src/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

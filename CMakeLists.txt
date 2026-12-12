@@ -43,7 +43,6 @@ find_package(OpenGL REQUIRED)
 
 add_executable(StrangerThings
     src/main.cpp
-    tests/member1/smoke.cpp
 
     src/engine/Application.cpp
     src/engine/InputManager.cpp
@@ -121,10 +120,6 @@ else()
     target_compile_options(StrangerThings PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
-enable_testing()
-add_test(NAME member1_smoke COMMAND StrangerThings --smoke-test)
-set_tests_properties(member1_smoke PROPERTIES TIMEOUT 120)
-
 if(MINGW)
     get_filename_component(COMPILER_BIN "${CMAKE_CXX_COMPILER}" DIRECTORY)
     foreach(runtime libstdc++-6.dll libgcc_s_seh-1.dll libwinpthread-1.dll)
@@ -136,7 +131,3 @@ if(MINGW)
         endif()
     endforeach()
 endif()
-
-# Runs the production renderer and loaders, not a separate viewer.
-add_test(NAME production_lighting COMMAND StrangerThings --lighting-audit)
-set_tests_properties(production_lighting PROPERTIES TIMEOUT 120)

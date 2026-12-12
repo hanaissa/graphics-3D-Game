@@ -1,3 +1,0 @@
-camera_contract 2 0.0084618
-camera_extended_regression 1 0.380884
----

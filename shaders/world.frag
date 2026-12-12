@@ -57,6 +57,7 @@ uniform bool hasDiffuseMap;
 uniform bool hasSpecularMap;
 uniform bool textureOnly;
 uniform vec3 objectTint = vec3(1.0);
+uniform float lightLevel = 1.0;
 
 vec3 Albedo()
 {
@@ -141,5 +142,5 @@ void main()
         result += CalcSpotLight(spotLight, normal, FragPos, viewDir, albedo, specularMap);
 
     vec3 emission = material.emissionColor * max(material.emissionIntensity, 0.0);
-    FragColor = vec4(result + emission, 1.0);
+    FragColor = vec4(result * lightLevel + emission, 1.0);
 }
