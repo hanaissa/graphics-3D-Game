@@ -206,11 +206,11 @@ namespace stranger_things{
                         obstacles.push_back({-3.2386f, -6.7386f, 3.2386f, -0.261405f});
                     }
                     else if (scenes.getActiveIndex() == 1) {
-                        obstacles.push_back({-3.24f, -6.74f, 3.24f, -6.24f});   
-                        obstacles.push_back({-3.24f, -6.74f, -2.74f, -0.26f});  
-                        obstacles.push_back({2.74f, -6.74f, 3.24f, -0.26f});    
-                        obstacles.push_back({-3.24f, -0.76f, -0.6f, -0.26f});  
-                        obstacles.push_back({0.6f, -0.76f, 3.24f, -0.26f});     
+                        obstacles.push_back({-1.55f, -5.40f,  1.95f, -5.05f});
+                        obstacles.push_back({-1.55f, -5.40f, -1.25f, -2.05f});
+                        obstacles.push_back({ 1.65f, -5.40f,  1.95f, -2.05f});
+                        obstacles.push_back({-1.55f, -2.35f, -0.60f, -2.05f});
+                        obstacles.push_back({ 0.75f, -2.35f,  1.95f, -2.05f});   
                     }
 
                     movement.setObstacles(obstacles);
